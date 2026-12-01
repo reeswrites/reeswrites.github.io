@@ -25,7 +25,14 @@ const QUESTIONS = JSON.parse(
 const SITE = "https://reeswrites.com";
 
 /** Where the template points a data URL: own-site URLs become root-relative. */
-const expectedHref = (u) => (u.toLowerCase().startsWith(SITE) ? u.slice(SITE.length) || "/" : u);
+const SITE_HOST = new URL(SITE).host;
+const expectedHref = (u) => {
+  // Compare parsed hosts, not a string prefix: "https://reeswrites.com.evil.example"
+  // must not count as this site (mirrors the "/"-or-end check in _includes/site-href.html).
+  const parsed = new URL(u);
+  if (parsed.protocol !== "https:" || parsed.host.toLowerCase() !== SITE_HOST) return u;
+  return u.slice(SITE.length) || "/";
+};
 const isPublic = (u) => typeof u === "string" && /^https?:\/\//i.test(u) && !/notion\./i.test(u);
 
 test.describe("big questions page", () => {
