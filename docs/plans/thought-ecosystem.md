@@ -95,6 +95,14 @@ JSON-LD, or a per-page "email me" affordance.
 - Footer on every thought: "Email me about this" (mailto with the page title prefilled), also
   emitted as JSON-LD so agents can find it.
 - Frontmatter gains `voice_layers: [...]` so indexes can badge mixed pages.
+- **Look — decided Dec 1 (Rees picked "margin rules"):** Rees verbatim is plain text, no
+  mark. Each other layer gets a 3px left rule, square corners: *edited by Claude* teal
+  (#1D9E75), *Claude* purple (#7F77DD) with slightly muted text, *source* gray (#B4B2A9) in
+  italics with the citation. A one-line legend at the foot of any page that has marked
+  layers. This extends the existing `blockquote.ai-span` purple rule in `_layouts/thought.html`
+  rather than replacing it; keep dark-mode variants.
+- Taste hubs from Notion come over too, but only after Rees rewrites their AI-written text
+  closer to his voice; until then that text carries the *Claude* rule.
 
 ### C. Agent layer
 - A plain Markdown copy of each thought and post (e.g. `/thought/:name/index.md`).
@@ -129,5 +137,5 @@ JSON-LD, or a per-page "email me" affordance.
 
 ## 7. Open questions for Rees
 1. ~~Saves as one page or per-domain hubs?~~ **Decided Dec 1: per-domain taste hubs** (§5A).
-2. Should the Notion Film/Recipes hubs come to the site too, or stay private?
-3. Voice-layer look: margin color, small label, or both?
+2. ~~Notion Film/Recipes hubs on the site?~~ **Yes, after he rewrites them closer to his voice** (§5B).
+3. ~~Voice-layer look?~~ **Decided Dec 1: margin rules** (§5B).
