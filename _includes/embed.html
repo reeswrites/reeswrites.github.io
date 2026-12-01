@@ -17,7 +17,18 @@
 {%- endcomment -%}
 {%- assign provider = include.provider | default: "youtube" -%}
 {%- assign label = include.title | default: "Watch" -%}
+{%- if md_copy -%}
+{%- comment -%} Plain-Markdown copies (_includes/garden/markdown-entry.html): a link, not a player. {%- endcomment -%}
+{%- if include.url -%}{%- assign md_href = include.url -%}
+{%- elsif provider == "twitter" -%}{%- assign md_href = include.id | prepend: "https://twitter.com/i/status/" -%}
+{%- elsif provider == "tiktok" -%}{%- assign md_href = include.id | prepend: "https://www.tiktok.com/embed/v2/" -%}
+{%- else -%}{%- assign md_href = include.id | prepend: "https://www.youtube.com/watch?v=" -%}{%- endif -%}
 {%- if provider == "twitter" -%}
+Embedded post on X by [{{ label | strip_html }}]({{ md_href }}){% if include.text %}: "{{ include.text | strip_html }}"{% endif %}
+{%- else -%}
+Embedded {% if provider == "tiktok" %}TikTok{% else %}YouTube{% endif %} video: [{{ label | strip_html }}]({{ md_href }})
+{%- endif -%}
+{%- elsif provider == "twitter" -%}
 <figure class="embed embed--tweet">
   <blockquote class="twitter-tweet" data-dnt="true">
     {%- if include.text %}

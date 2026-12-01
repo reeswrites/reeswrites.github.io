@@ -1,0 +1,32 @@
+---
+# Agent layer for posts (thought-ecosystem plan §5C, workstream G): an index
+# of every post, served at /posts/index.md, pointing at one plain-Markdown
+# copy per year (/posts/<year>/index.md, from posts-as-markdown-<year>.txt).
+#
+# Split by year because all posts in one file is ~1.6 MB, too much for an
+# agent to fetch to read one post; a year is at most ~0.4 MB. One file per
+# post is not possible: GitHub Pages builds in safe mode (no generator
+# plugins), and a post can only be output once. A NEW YEAR NEEDS A NEW
+# posts-as-markdown-<year>.txt (copy last year's); until then the index
+# below says so and tests/garden.spec.js fails.
+layout: null
+permalink: /posts/index.md
+sitemap: false
+---
+# Posts, by {{ site.author }} — index of the plain-Markdown copies
+
+Every post on {{ site.url }}, newest first, with a plain-Markdown copy of the full text per year. Posts are the finished, "evergreen" end of the same garden as Rees's thoughts ({{ "/thought/index.md" | absolute_url }}); a post marked "superseded by" is one he has since changed his mind about.
+
+{% include garden/markdown-voice-key.html what="post" %}
+{% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{%- for year in years %}
+{%- assign md_url = "/posts/" | append: year.name | append: "/index.md" -%}
+{%- assign md_page = site.pages | where: "url", md_url | first %}
+
+## {{ year.name }} ({{ year.items.size }} posts)
+
+{% if md_page %}Full text: {{ md_url | absolute_url }}{% else %}Full text: MISSING — add posts-as-markdown-{{ year.name }}.txt{% endif %}
+{% for post in year.items %}
+- [{{ post.title }}]({{ post.url | absolute_url }}) — {{ post.date | date: "%Y-%m-%d" }} · {{ post.type | default: "post" }} · {{ post.maturity }}{% if post.superseded_by %} · superseded{% endif %}{% if post.description and post.description != "" %} · {{ post.description }}{% endif %}
+{%- endfor %}
+{%- endfor %}

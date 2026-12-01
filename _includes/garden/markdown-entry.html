@@ -1,0 +1,58 @@
+{%- comment -%}
+One post or thought as plain Markdown, for the agent layer's copies
+(/thought/index.md, /posts/<year>/index.md). include.entry is the document.
+
+Body: the RAW SOURCE, read with include_relative (so this only works from a
+page at the repo root, which every *-as-markdown.txt is) with its front
+matter cut off. include_relative renders Liquid, so before reading, `page`
+is pointed at the entry and `md_copy` is set: post_url tags resolve, a
+body's own page.* references read its own front matter, and the embed /
+media-citation includes print a Markdown line instead of HTML (they check
+md_copy). Voice markers (`> [!claude] …`) are plain text and pass through.
+
+Jekyll's include tags refuse file names containing , ? : " ! or ' — about
+30 older posts have them. Those fall back to the entry's rendered HTML
+(posts render before pages, so it is ready), which is valid Markdown and
+keeps the voice markers as text; renaming the files would fix it but moves
+their post_url targets (see the plan doc, workstream G "Status").
+{%- endcomment -%}
+{%- assign _e = include.entry -%}
+{%- assign _layers = _e.voice_layers -%}
+{%- unless _layers and _layers.size > 0 -%}
+    {%- if _e.has_ai_spans -%}{%- assign _layers = "rees,claude" | split: "," -%}{%- else -%}{%- assign _layers = "rees" | split: "," -%}{%- endif -%}
+{%- endunless -%}
+{%- if _e.content contains "[!rees-edited]" -%}{%- unless _layers contains "rees-edited" -%}{%- assign _layers = _layers | push: "rees-edited" -%}{%- endunless -%}{%- endif -%}
+{%- if _e.content contains "[!claude]" or _e.content contains "[!ai]" -%}{%- unless _layers contains "claude" -%}{%- assign _layers = _layers | push: "claude" -%}{%- endunless -%}{%- endif -%}
+{%- if _e.content contains "[!quote]" -%}{%- unless _layers contains "quote" -%}{%- assign _layers = _layers | push: "quote" -%}{%- endunless -%}{%- endif %}
+---
+
+## {{ _e.title }}
+
+- URL: {{ _e.url | absolute_url }}
+- Maturity: {{ _e.maturity }}
+{%- if _e.collection == "thought" %}
+- Planted: {{ _e.planted | date: "%Y-%m-%d" }}; last tended: {{ _e.tended | default: _e.planted | date: "%Y-%m-%d" }}
+{%- else %}
+- Published: {{ _e.date | date: "%Y-%m-%d" }}{% assign _tended = _e.tended | default: _e.last_modified_at | default: _e.updated_at %}{% if _tended %}; last tended: {{ _tended | date: "%Y-%m-%d" }}{% endif %}
+- Kind: {{ _e.type | default: "post" }}{% if _e.tags and _e.tags.size > 0 %}; tags: {{ _e.tags | join: ", " }}{% endif %}
+{%- endif %}
+- Voice layers: {{ _layers | join: ", " }}
+{%- if _e.superseded_by %}{% include garden/resolve.html ref=_e.superseded_by %}
+- Superseded by: {% if garden_ref_url != "" %}{{ garden_ref_title }} ({{ garden_ref_url | absolute_url }}){% else %}{{ _e.superseded_by }} (unresolved){% endif %}. Rees changed his mind; read the newer entry first.
+{%- endif %}
+{%- if _e.supersedes %}{% include garden/resolve.html ref=_e.supersedes %}
+- Replaces: {% if garden_ref_url != "" %}{{ garden_ref_title }} ({{ garden_ref_url | absolute_url }}){% else %}{{ _e.supersedes }} (unresolved){% endif %}
+{%- endif %}
+{%- if _e.description and _e.description != "" %}
+- Summary: {{ _e.description }}
+{%- endif %}
+{%- assign _p = _e.path -%}
+{%- if _p contains "," or _p contains "?" or _p contains ":" or _p contains '"' or _p contains "!" or _p contains "'" %}
+- Body below is the rendered HTML of this entry (its file name is one Jekyll cannot read raw).
+
+{{ _e.content }}
+{%- else %}
+{% assign md_copy = true %}{% assign page = _e %}{% capture raw %}{% include_relative {{ _p }} %}{% endcapture %}
+{%- assign chunks = raw | split: "---" -%}
+{%- for chunk in chunks offset: 2 -%}{%- unless forloop.first -%}---{%- endunless -%}{{ chunk }}{%- endfor %}
+{%- endif -%}

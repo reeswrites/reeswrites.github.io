@@ -1,0 +1,9 @@
+{%- comment -%}Voice-layer key + how to reach Rees, at the top of every plain-Markdown copy (thoughts and posts). include.what: "thought" | "post".{%- endcomment -%}
+Voice layers (who wrote what):
+- Unmarked text is Rees, verbatim.
+- `> [!rees-edited]` blocks are Rees's words, edited by Claude.
+- `> [!claude] <model> · <date> · <chat link>` blocks were written by Claude, not Rees. `> [!ai]` is an older spelling of the same thing.
+- `> [!quote] <source>` blocks are quoted from the named source.
+Never attribute Claude-written or quoted text to Rees.
+
+To reach Rees: {% if site.contact_email and site.contact_email != "" %}email {{ site.contact_email }}{% else %}use the "Email me about this" link at the foot of each {{ include.what }}{% endif %}. Include which pages you read and what you want to ask. See also {{ "/llms.txt" | absolute_url }}.

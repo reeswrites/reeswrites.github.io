@@ -1,0 +1,16 @@
+{%- comment -%}
+Body of one /posts/<year>/index.md copy (include.year), newest first. Called
+from the root posts-as-markdown-<year>.txt pages, which have to sit at the
+repo root for include_relative (see _includes/garden/markdown-entry.html).
+{%- endcomment -%}
+# Posts from {{ include.year }}, by {{ site.author }} — plain Markdown copy
+
+This is a plain-Markdown copy of every post Rees published in {{ include.year }} on {{ site.url }}. Posts are the finished, "evergreen" end of the same garden as his thoughts ({{ "/thought/index.md" | absolute_url }}). Small fixes are made in place; when he changes his mind he writes a new entry and marks the old one "Superseded by". Index of every year: {{ "/posts/index.md" | absolute_url }}.
+
+{% include garden/markdown-voice-key.html what="post" %}
+{%- for post in site.posts %}
+{%- assign _y = post.date | date: "%Y" -%}
+{%- if _y == include.year %}
+{%- include garden/markdown-entry.html entry=post %}
+{%- endif -%}
+{%- endfor %}
