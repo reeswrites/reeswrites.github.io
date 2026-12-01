@@ -537,4 +537,38 @@ nav.navbar {
 .taste-card:hover .card { transform: translateY(-2px); }
 .taste-card__icon { font-size: 1.75rem; line-height: 1; }
 .taste-thread { padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+
+/* Saves on a taste hub ("Things I saved", _includes/taste/saves.html) */
+.taste-saves__group { margin-bottom: 1.25rem; }
+.taste-saves__reaction { font-size: 1.05rem; margin-bottom: 0.4rem; }
+.taste-saves__list { columns: 18rem; column-gap: 1.5rem; margin-bottom: 0; }
+.taste-save {
+  break-inside: avoid;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.taste-save__title { display: block; }
+/* muted but kept at 6:1+ contrast: small type */
+.taste-save__meta { display: block; color: #555; }
+[data-bs-theme="dark"] .taste-save__meta { color: #bdbdbd; }
+.taste-saves__pins {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 160px));
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.taste-save--pin { padding: 0; border-bottom: 0; }
+.taste-save__pin { display: block; }
+.taste-save__pin img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 0.35rem;
+  background: var(--bg-surface);
+}
+.taste-save__pin-fallback { display: block; font-size: 0.9rem; }
+.taste-save__pin-fallback[hidden] { display: none; }
 .taste-thread:last-child { border-bottom: 0; }

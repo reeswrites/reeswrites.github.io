@@ -1,0 +1,54 @@
+{% comment %}
+  "Things I saved" for one taste hub, from _data/saves.json (Raindrop, plan §5A).
+
+  Parameters:
+    key — hub key; matches site.data.saves.saves[].domain
+
+  Saves are grouped by reaction, in the order of site.data.saves.reactions,
+  newest first inside each group (the file is already sorted). Saves are links
+  Rees kept, not his words, so no voice-layer rule. Renders nothing when the
+  hub has no saves.
+
+  Image saves (image: true, mostly pins) render as a grid of lazy thumbnails:
+  no JS, no preload, fixed width/height so nothing shifts. A broken image is
+  swapped for its title by the inline onerror handler.
+{% endcomment %}
+{%- assign hub_saves = site.data.saves.saves | where: "domain", include.key -%}
+{%- if hub_saves.size > 0 -%}
+<section class="taste-saves" data-hub="{{ include.key }}">
+  <h4 class="mt-5">Things I saved <span class="text-muted fs-6 fw-normal">({{ hub_saves.size }})</span></h4>
+  <p class="small text-muted mb-3">Links I kept, grouped by how they hit me.</p>
+  {%- for reaction in site.data.saves.reactions -%}
+  {%- assign group = hub_saves | where: "reaction", reaction.slug -%}
+  {%- if group.size > 0 %}
+  <div class="taste-saves__group" data-reaction="{{ reaction.slug }}">
+    <h5 class="taste-saves__reaction">{{ reaction.label }} <span class="text-muted fs-6 fw-normal">({{ group.size }})</span></h5>
+    {%- assign pins = group | where: "image", true -%}
+    {%- assign links = group | where_exp: "s", "s.image != true" -%}
+    {%- if pins.size > 0 %}
+    <ul class="taste-saves__pins list-unstyled">
+      {%- for s in pins %}
+      <li class="taste-save taste-save--pin">
+        <a class="taste-save__pin" href="{{ s.url }}" target="_blank" rel="noopener" title="{{ s.title | escape }} · {{ s.saved }}">
+          <img src="{{ s.url }}" alt="{{ s.title | escape }}" width="160" height="160" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="taste-save__pin-fallback" hidden>{{ s.title }}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endif -%}
+    {%- if links.size > 0 %}
+    <ul class="taste-saves__list list-unstyled">
+      {%- for s in links %}
+      <li class="taste-save">
+        <a class="taste-save__title" href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a>
+        <span class="taste-save__meta small"><span class="taste-save__host">{{ s.host }}</span> · <time datetime="{{ s.saved }}">{{ s.saved }}</time></span>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+  {%- endif -%}
+  {%- endfor %}
+</section>
+{%- endif -%}

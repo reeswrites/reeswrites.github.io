@@ -143,6 +143,20 @@
                             </ul>
                         </li>
                         {%- endfor -%}
+
+                        {%- comment -%} Saves-only hubs (front matter `saves_hub: true`), listed flat after the groups. {%- endcomment -%}
+                        {%- assign saves_hubs = site.pages | where: "saves_hub", true | sort: "title" -%}
+                        {%- if saves_hubs.size > 0 -%}
+                        <li>
+                            <hr class="dropdown-divider text-white">
+                        </li>
+                        {%- for hub in saves_hubs -%}
+                        <li>
+                            <a class="dropdown-item text-white {% if include.permalink == hub.permalink %}active{% endif %}"
+                                href="{{ hub.permalink }}">{{ hub.icon }} {{ hub.title | downcase }}</a>
+                        </li>
+                        {%- endfor -%}
+                        {%- endif -%}
                     </ul>
                 </li>
 
@@ -495,10 +509,19 @@
             });
         }
 
+        var openedByHover = false;
         toggle.addEventListener('click', function(e) {
             e.preventDefault();
             e.stopPropagation();
             closeSiblings();
+            // First mouse click after a hover-open keeps the flyout open (the
+            // hover already did what the click means); later clicks toggle.
+            if (openedByHover && e.pointerType === 'mouse') {
+                openedByHover = false;
+                setOpen(true);
+                return;
+            }
+            openedByHover = false;
             setOpen(!sub.classList.contains('open'));
         });
 
@@ -510,6 +533,7 @@
             if (e.pointerType !== 'mouse') return;
             if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
             closeSiblings();
+            openedByHover = !sub.classList.contains('open');
             setOpen(true);
         });
 
@@ -574,6 +598,20 @@
             _hideTimers.set(this, timerId);
         });
     });
+
+    // A mouse click on a top-level toggle always follows a hover that already
+    // opened the menu (pointerenter above), so letting Bootstrap's click toggle
+    // run would immediately close it again. Swallow mouse clicks on an open
+    // menu; touch (pointerType 'touch') and keyboard (pointerType '') clicks
+    // still toggle through Bootstrap. Click outside / Escape still close it.
+    // Capture phase on window so it runs before Bootstrap's own click handler.
+    window.addEventListener('click', function(e) {
+        if (e.pointerType !== 'mouse' || !e.target.closest) return;
+        var toggleBtn = e.target.closest('.navbar .dropdown > [data-bs-toggle="dropdown"]');
+        if (!toggleBtn || !toggleBtn.classList.contains('show')) return;
+        e.preventDefault();
+        e.stopPropagation();
+    }, true);
 
     document.querySelectorAll('.nav-item:not(.dropdown)').forEach(function(plainItem) {
         plainItem.addEventListener('pointerenter', function(e) {

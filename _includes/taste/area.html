@@ -23,7 +23,7 @@
   {%- assign claude_principles = area.principles | where_exp: "p", "p.authorship != 'rees'" -%}
   <h4 class="mt-4">Principles</h4>
   {% if claude_principles.size > 0 %}
-  <p class="voice-legend">Voices: plain text is mine, verbatim · <span class="voice-legend__item voice-legend__item--claude" data-voice-layer="claude"><span class="voice-legend__rule" aria-hidden="true"></span>written by Claude</span>.</p>
+  <p class="voice-legend">Voices: plain text is mine, verbatim · <span class="voice-legend__item voice-legend__item--claude" data-voice-layer="claude"><span class="voice-legend__rule" aria-hidden="true"></span>my view, worded by Claude</span>.</p>
   {% endif %}
   <ol class="taste-principles list-unstyled">
     {% for p in area.principles %}
@@ -32,7 +32,7 @@
     <li class="taste-principle{% if by_claude %} voice-span voice-span--claude{% endif %}"{% if by_claude %} data-voice-layer="claude"{% endif %}>
       <span class="taste-principle__n">{{ forloop.index }}</span>
       <div>
-        {% if by_claude %}<div class="voice-span__label">Written by Claude</div>{% endif %}
+        {% if by_claude %}<div class="voice-span__label">My view · worded by Claude</div>{% endif %}
         <strong class="taste-principle__title">{{ p.title }}</strong>
         {% if p.body and p.body != "" %}<span class="taste-principle__body">{{ p.body }}</span>{% endif %}
       </div>

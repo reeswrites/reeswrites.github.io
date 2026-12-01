@@ -132,7 +132,7 @@ test("opening one submenu closes the other", async ({ page }) => {
 test("fitness page marks misc + fitness active; media page marks things i consumed active", async ({
   page,
 }) => {
-  await page.goto("/data/lifting/");
+  await page.goto("/data/lifting.html");
   const misc = page.locator(".navbar .nav-item.dropdown", {
     has: page.locator("> .nav-link", { hasText: /^\s*misc\s*$/ }),
   });
@@ -143,7 +143,7 @@ test("fitness page marks misc + fitness active; media page marks things i consum
   const consumed = page.locator(".navbar .nav-item.dropdown", { hasText: "things i consumed" });
   await expect(consumed.locator("> .nav-link")).not.toHaveClass(/active/);
 
-  await page.goto("/data/movies/");
+  await page.goto("/data/movies.html");
   await expect(consumed.locator("> .nav-link")).toHaveClass(/active/);
   await expect(misc.locator("> .nav-link")).not.toHaveClass(/active/);
 });

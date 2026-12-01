@@ -102,6 +102,13 @@ from .letterboxd import (
     transform_letterboxd,
 )
 from .ownership import link_ownership
+from .raindrop import (
+    SAVES_OUTPUT_NAME,
+    assign_domain,
+    build_saves,
+    fetch_raindrop_cache,
+    get_raindrop_data,
+)
 from .related import generate_related
 from .taste import (
     TASTE_OUTPUT_NAME,
@@ -178,6 +185,8 @@ SOURCE_MAP: dict[str, Source | Callable] = {
     "music_api": get_lastfm_music_api,
     # Notion-backed: Life Dashboard taste hubs → _data/taste.json
     "taste": get_taste_data,
+    # Raindrop Liked collections → _data/saves.json (saves on the taste hubs)
+    "raindrop": get_raindrop_data,
 }
 
 DEFAULT_SOURCES = [
