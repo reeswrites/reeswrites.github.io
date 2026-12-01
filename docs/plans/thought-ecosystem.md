@@ -259,6 +259,36 @@ At planning time: 9 Positions rows (6 Current·Public, 1 Superseded·Public, 2 S
 3. Belief timeline + Beliefs refresh.
 4. Big Questions refresh + agent layer + menu.
 
+## Posts are the evergreen end of one garden (decided Dec 1, 2026)
+
+Decided by Rees in a claude.ai chat on 2026-12-01. Where this conflicts with anything above
+(e.g. §3 treating posts as a separate "dated, finished" surface), this section wins.
+
+- **One garden, different maturity.** Posts and thoughts are the same garden at different
+  stages: seedling → budding → evergreen. Posts are the evergreen end. They get everything
+  thoughts get: maturity badges, voice layers (margin rules, §5B), the agent layer (JSON-LD,
+  `llms.txt`, `/index.md` copies, "Email me about this"; §5C), and links to their
+  Beliefs/Concepts lineage (§5F).
+- **Notion is the only editing source, for posts too.** All 325 posts were copied into a
+  Notion garden database on Dec 1 (Source = "Site import"). The site becomes push-only
+  output: once the push pipeline lands, nobody edits `_posts/` by hand.
+- **Revision rule.** In Rees's words: *"there could be some revisions in place, but if
+  there's a larger update, I would probably just create a new document or something, or like
+  my belief would change and the lineage would be different."* So: small fixes are made in
+  place; a change of mind is a **new entry**, and the old entry stays up, marked
+  "superseded by" with a link to the new one (lineage records the change).
+
+### G. Unify posts and thoughts (Claude Code)
+- One rendering path for `_posts/` and `_thought/`: maturity badge, voice layers (margin
+  rules), and a "superseded by" banner linking the newer entry.
+- Extend the agent layer (§5C) to posts: JSON-LD, `/index.md` copies, `llms.txt` entries,
+  "Email me about this".
+- Keep URLs stable: every existing `/posts/…` URL keeps resolving; no redirect is broken.
+- Tests: Playwright coverage for a post with a maturity badge, a voice-layered block and a
+  superseded-by banner; a URL-stability check against the current sitemap.
+- Open question: does the Notion push for posts **overwrite** existing `_posts/` files in
+  place, or **generate** them from scratch each time? (Also §7 Q7.)
+
 ## 6. Constraints for whoever builds this
 - Tests: Playwright spec per new page, pytest per new ETL source (match `tests/` and
   `lib/tests/`). Not done until green.
@@ -277,3 +307,5 @@ At planning time: 9 Positions rows (6 Current·Public, 1 Superseded·Public, 2 S
 5. Dormant concepts: show them (marked dormant) or hide until revived? Plan shows them.
 6. Lineage page prose: wait for your rewrite (plan default), or show it now under the
    *Claude* rule?
+7. Notion push for posts: overwrite existing `_posts/` files in place, or generate them from
+   scratch? (See "Posts are the evergreen end of one garden", workstream G.)
