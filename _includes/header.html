@@ -3,7 +3,24 @@
 
 <link rel="icon" type="image/x-icon" href="{{include.baseurl}}/static/favicon.ico">
 
+{%- if page.collection == "thought" -%}
+{%- comment -%}
+  Thoughts are undated docs, so jekyll-seo-tag falls back to site.time and
+  emits a BlogPosting whose datePublished/dateModified are the BUILD time,
+  plus a matching article:published_time. _layouts/thought.html already
+  emits the real CreativeWork JSON-LD (planted/tended), so keep seo's meta
+  tags but drop its JSON-LD and replace the published time with planted.
+{%- endcomment -%}
+{%- capture seo_tags -%}{% seo %}{%- endcapture -%}
+{%- assign seo_head = seo_tags | split: '<script type="application/ld+json">' | first -%}
+{%- assign seo_parts = seo_head | split: '<meta property="article:published_time"' -%}
+{{ seo_parts[0] }}<meta property="article:published_time" content="{{ page.planted | date_to_xmlschema }}" />
+<meta property="article:modified_time" content="{{ page.tended | default: page.planted | date_to_xmlschema }}" />
+{%- if seo_parts.size > 1 -%}{%- assign seo_rest = seo_parts[1] | split: '/>' -%}{%- for chunk in seo_rest offset:1 -%}{{ chunk }}{%- unless forloop.last -%}/>{%- endunless -%}{%- endfor -%}{%- endif %}
+<!-- End Jekyll SEO tag (thought JSON-LD comes from _layouts/thought.html) -->
+{%- else %}
 {% seo %}
+{%- endif %}
 
 <!-- No-flash theme: mirrors system preference -->
 <script>

@@ -140,6 +140,29 @@ test.describe("thought page", () => {
     expect(ld.encoding.encodingFormat).toBe("text/markdown");
   });
 
+  test("is the only JSON-LD on the page, and head dates are planted/tended, not build time", async ({
+    page,
+  }) => {
+    // jekyll-seo-tag would otherwise add a BlogPosting dated at build time
+    // (thoughts have no `date`), contradicting the CreativeWork above.
+    await page.goto(FIXTURE);
+    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+    await expect(page.locator('meta[property="article:published_time"]')).toHaveAttribute(
+      "content",
+      /^2026-08-23/,
+    );
+    await expect(page.locator('meta[property="article:modified_time"]')).toHaveAttribute(
+      "content",
+      /^2026-08-23/,
+    );
+  });
+
+  test("email link goes to the configured contact address", async ({ page }) => {
+    await page.goto(FIXTURE);
+    const href = await page.locator("#email-about-this").getAttribute("href");
+    expect(href).toMatch(/^mailto:talk@reeswrites\.com\?/);
+  });
+
   test("warns in the meta box when a note contains AI spans", async ({ page }) => {
     await page.goto(FIXTURE);
     await expect(page.locator(".ai-notice")).toContainText("written by an AI assistant");
