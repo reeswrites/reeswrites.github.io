@@ -15,11 +15,9 @@ Param: row.
 <li class="belief" data-id="{{ r.id }}">
 {%- unless r.label_is_quote -%}<p class="belief__label">{{ r.label | escape }}</p>{%- endunless -%}
 {%- if r.quote -%}
-<p class="belief__words"><q class="belief__quote">{{ r.quote | escape | newline_to_br | strip_newlines }}</q>
-{%- include site-href.html url=r.source -%}
-{%- if safe_href != "" %} <a class="belief__source" href="{{ safe_href }}">(I wrote about this)</a>{%- endif -%}
-</p>
+<p class="belief__words"><q class="belief__quote">{{ r.quote | escape | newline_to_br | strip_newlines }}</q></p>
 {%- endif -%}
+{%- include belief-source.html row=r -%}
 {%- if r.date or r.confidence -%}
 <p class="belief__meta">
 {%- if r.date -%}<time datetime="{{ r.date }}">{{ r.date | date: "%b %Y" }}</time>{%- endif -%}

@@ -178,7 +178,17 @@
             "date": "2026-12-01",
             "confidence": "low",
             "source": null,
-            "history": []
+            "history": [
+                {
+                    "id": "bca15a751cf",
+                    "label": "Amusement is the right target for a theory of humor",
+                    "quote": "i think amusement is the right target",
+                    "label_is_quote": false,
+                    "date": null,
+                    "confidence": null,
+                    "source": null
+                }
+            ]
         },
         {
             "id": "b35469861a0",
@@ -533,6 +543,56 @@
                     "source": null
                 }
             ]
+        },
+        {
+            "id": "bbbbb6832cf",
+            "label": "We should give up the idea of moral responsibility and meet things with a knowing compassion.",
+            "quote": "We should give up the idea of moral responsibility, and instead meet things with a knowing compassion.",
+            "label_is_quote": false,
+            "date": "2023-03-06",
+            "confidence": "low",
+            "source": "https://reeswrites.com/posts/uprooting-the-flame/",
+            "history": []
+        },
+        {
+            "id": "bd389ddf9f5",
+            "label": "How can we connect to people (at scale)?",
+            "quote": "How can we connect to people (at scale)?",
+            "label_is_quote": true,
+            "date": null,
+            "confidence": null,
+            "source": "https://reeswrites.com/about-big-questions/",
+            "history": []
+        },
+        {
+            "id": "b097e6a3051",
+            "label": "How can we get more people to eat plant-based?",
+            "quote": "How can we get more people to eat plant-based?",
+            "label_is_quote": true,
+            "date": null,
+            "confidence": null,
+            "source": "https://reeswrites.com/about-big-questions/",
+            "history": []
+        },
+        {
+            "id": "b344bbb3fb3",
+            "label": "How can we teach children ethical principles in order to accelerate their own moral development and/or help them be the best members of a polite society?",
+            "quote": "How can we teach children ethical principles in order to accelerate their own moral development and/or help them be the best members of a polite society?",
+            "label_is_quote": true,
+            "date": null,
+            "confidence": null,
+            "source": "https://reeswrites.com/about-big-questions/",
+            "history": []
+        },
+        {
+            "id": "bd0a1e14bc0",
+            "label": "What are the possibilities of non-monogamy in transforming the way that we connect and relate to others?",
+            "quote": "What are the possibilities of non-monogamy in transforming the way that we connect and relate to others?",
+            "label_is_quote": true,
+            "date": null,
+            "confidence": null,
+            "source": "https://reeswrites.com/about-big-questions/",
+            "history": []
         }
     ],
     "last_updated": "2026-12-01"

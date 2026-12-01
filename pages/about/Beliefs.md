@@ -27,7 +27,8 @@ lines are labels, never styled as his words. See _includes/belief.html.
             .belief__label { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 600; font-size: 0.88em; }
             .belief__label + .belief__words { margin-top: 0.15rem; }
             .belief__quote { font-style: normal; }
-            .belief__meta, .belief__was, .belief__source { font-size: 0.85em; }
+            .belief__meta, .belief__was, .belief__sources { font-size: 0.85em; }
+            .belief__sources { margin-top: 0.15rem; margin-bottom: 0; }
             .belief__meta { color: #555; margin-top: 0.15rem; }
             .belief__was { margin-top: 0.3rem; padding-left: 0.9rem; border-left: 2px solid #ccc; }
             .belief__was .belief__label { font-size: 1em; }

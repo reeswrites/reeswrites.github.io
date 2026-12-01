@@ -156,8 +156,45 @@ test.describe("beliefs page", () => {
 
     const hrefs = await page.locator("#content li.belief a[href^='/']").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
     for (const href of hrefs) {
-      const head = await request.head(href);
+      const path = href.split("#")[0];
+      let head = await request.head(path);
+      // Extensionless permalinks (the anthologies) are served by GitHub Pages
+      // but not by the local http.server, which only finds the .html file.
+      // Same fallback as tests/big-questions.spec.js.
+      if (head.status() === 404 && !path.endsWith("/")) head = await request.head(`${path}.html`);
       expect(head.status(), href).toBe(200);
+    }
+  });
+
+  test("sources show the linked page's title, and Big Questions rows link that question's writing", async ({
+    page,
+  }) => {
+    await page.goto(PAGE);
+    await expect(page.locator("#content")).not.toContainText(/I wrote about this/i);
+    await expect(page.locator("#content [data-unresolved]")).toHaveCount(0);
+
+    const rowsWithSource = [...DATA.held, ...DATA.taste, ...DATA.open].filter(
+      (r) => r.source && /^https?:\/\//i.test(r.source) && !/notion\./i.test(r.source),
+    );
+    const sources = page.locator("#content li.belief > .belief__sources");
+    await expect(sources).toHaveCount(rowsWithSource.length);
+
+    // Every link reads as a title, never a bare URL or path.
+    for (const text of await sources.locator("a").allInnerTexts()) {
+      expect(text.trim(), text).not.toMatch(/^(https?:|\/)/);
+      expect(text.trim().length).toBeGreaterThan(0);
+    }
+
+    // A Big Questions source never links the page as a whole: it links the
+    // question's own writing, then that question's anchor on the page.
+    const bqLinks = page.locator("#content .belief__source--bq");
+    const anchors = await bqLinks.evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    expect(anchors.length).toBe(rowsWithSource.filter((r) => /\/about-big-questions\/?$/.test(r.source)).length);
+    await page.goto("/about-big-questions/");
+    for (const href of anchors) {
+      const id = href.split("#")[1];
+      expect(id, href).toBeTruthy();
+      await expect(page.locator(`section.big-question[id="${id}"]`), href).toHaveCount(1);
     }
   });
 });
