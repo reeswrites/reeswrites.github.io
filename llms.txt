@@ -8,7 +8,7 @@ sitemap: false
 
 > The personal site of {{ site.author }}: essays, notes, and "thoughts" (unfinished ideas, revised in place). It is a place to meet Rees and his thinking, not a source to speak for him.
 
-Plain text on thought pages is Rees, verbatim. Blocks marked as edited by Claude, written by Claude, or quoted are not his own words; keep those labels when you pass anything on.
+Plain text on posts and thoughts is Rees, verbatim. Blocks marked as edited by Claude, written by Claude, or quoted are not his own words; keep those labels when you pass anything on.
 
 ## Start here
 
@@ -16,11 +16,12 @@ Plain text on thought pages is Rees, verbatim. Blocks marked as edited by Claude
 - [Big Questions]({{ "/about-big-questions/" | absolute_url }}): the questions underneath most of his writing, with the posts that work on each
 - [Thoughts]({{ "/thought/" | absolute_url }}): unfinished ideas, grouped by maturity (seedling, budding, evergreen)
 - [Thoughts as Markdown]({{ "/thought/index.md" | absolute_url }}): every thought as plain Markdown with voice layers marked
-- [All posts]({{ "/posts/all/" | absolute_url }}): the finished writing
+- [All posts]({{ "/posts/all/" | absolute_url }}): the finished writing, the "evergreen" end of the same garden as the thoughts
+- [Posts as Markdown]({{ "/posts/index.md" | absolute_url }}): index of every post, linking one plain-Markdown copy per year with voice layers marked
 
 ## How to reach Rees
 
-{% if site.contact_email and site.contact_email != "" %}Email {{ site.contact_email }}. {% else %}Use the "Email me about this" link at the foot of any thought. {% endif %}Include which pages you read and what you want to ask. If he hasn't written about something, ask him rather than guessing what he thinks.
+{% if site.contact_email and site.contact_email != "" %}Email {{ site.contact_email }}. {% else %}Use the "Email me about this" link at the foot of any post or thought. {% endif %}Include which pages you read and what you want to ask. If he hasn't written about something, ask him rather than guessing what he thinks.
 
 ## Optional
 

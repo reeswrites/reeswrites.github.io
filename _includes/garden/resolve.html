@@ -1,0 +1,37 @@
+{%- comment -%}
+Resolve a garden reference (front matter `superseded_by` / `supersedes`) to
+a title and URL. Assigns garden_ref_title and garden_ref_url; both are empty
+when include.ref is empty OR cannot be resolved (the caller tells those apart
+by whether it passed a ref, and _includes/garden/supersession.html renders an
+unresolved ref as a visible error that tests/garden.spec.js fails on).
+
+include.ref may be:
+  - a site-relative URL:        /posts/what-is-play/  ·  /thought/foo/  ·  /about-beliefs/
+  - a post's slug:              what-is-play
+  - a post_url target / path:   2025-08-24-What-is-play  ·  _posts/2025-08-24-What-is-play.md
+  - a thought's name or path:   foo  ·  _thought/foo.md
+{%- endcomment -%}
+{%- assign garden_ref_title = "" -%}
+{%- assign garden_ref_url = "" -%}
+{%- assign _ref = include.ref | default: "" | strip -%}
+{%- if _ref != "" -%}
+    {%- assign _hit = nil -%}
+    {%- assign _first = _ref | slice: 0 -%}
+    {%- if _first == "/" -%}
+        {%- assign _hit = site.posts | where: "url", _ref | first -%}
+        {%- unless _hit -%}{%- assign _hit = site.thought | where: "url", _ref | first -%}{%- endunless -%}
+        {%- unless _hit -%}{%- assign _hit = site.pages | where: "url", _ref | first -%}{%- endunless -%}
+    {%- else -%}
+        {%- assign _stem = _ref | remove_first: "_posts/" | remove_first: "_thought/" | remove: ".md" -%}
+        {%- assign _post_path = _stem | prepend: "_posts/" | append: ".md" -%}
+        {%- assign _thought_path = _stem | prepend: "_thought/" | append: ".md" -%}
+        {%- assign _hit = site.posts | where: "path", _post_path | first -%}
+        {%- unless _hit -%}{%- assign _hit = site.posts | where: "slug", _stem | first -%}{%- endunless -%}
+        {%- unless _hit -%}{%- assign _hit = site.thought | where: "path", _thought_path | first -%}{%- endunless -%}
+        {%- unless _hit -%}{%- assign _hit = site.thought | where: "slug", _stem | first -%}{%- endunless -%}
+    {%- endif -%}
+    {%- if _hit -%}
+        {%- assign garden_ref_title = _hit.title | default: _hit.url -%}
+        {%- assign garden_ref_url = _hit.url -%}
+    {%- endif -%}
+{%- endif -%}

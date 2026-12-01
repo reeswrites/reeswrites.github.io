@@ -12,80 +12,13 @@
         {% include icons-css.html %}
 
         {%- comment -%}
-        Voice layers (thought-ecosystem plan §5B). Vocabulary: rees (verbatim,
-        unmarked), rees-edited, claude, quote. Frontmatter `voice_layers` is the
-        declared set; without it, fall back to what `has_ai_spans` already says,
-        and never assume more of the page is his than that.
+        One rendering path with _layouts/post.html (workstream G): voice
+        layers, mailto, supersession and JSON-LD live in _includes/garden/.
         {%- endcomment -%}
-        {%- if page.voice_layers and page.voice_layers.size > 0 -%}
-            {%- assign voice_layers = page.voice_layers -%}
-        {%- elsif page.has_ai_spans -%}
-            {%- assign voice_layers = "rees,claude" | split: "," -%}
-        {%- else -%}
-            {%- assign voice_layers = "rees" | split: "," -%}
-        {%- endif -%}
+        {%- include garden/setup.html %}
 
-        {%- comment -%}
-        "Email me about this": subject is the title; the body asks for the two
-        things llms.txt asks agents for (which pages, what you want to ask).
-        url_encode turns spaces into "+", which mailto takes literally, so swap
-        them for %20 (a literal "+" in the title is already %2B by then).
-        {%- endcomment -%}
-        {%- assign mail_subject = page.title | url_encode | replace: "+", "%20" -%}
-        {%- capture mail_body_raw %}I read: {{ page.url | absolute_url }}
-
-What I want to ask:
-{% endcapture -%}
-        {%- assign mail_body = mail_body_raw | url_encode | replace: "+", "%20" -%}
-        {%- capture mailto -%}mailto:{{ site.contact_email }}?subject={{ mail_subject }}&body={{ mail_body }}{%- endcapture -%}
-
-        <link rel="alternate" type="text/markdown" href="/thought/index.md" title="All thoughts as plain Markdown">
-
-        <script type="application/ld+json" id="thought-jsonld">
-        {
-            "@context": "https://schema.org",
-            "@type": "CreativeWork",
-            "@id": {{ page.url | absolute_url | append: "#thought" | jsonify }},
-            "url": {{ page.url | absolute_url | jsonify }},
-            "name": {{ page.title | jsonify }},
-            "headline": {{ page.title | jsonify }},
-            "description": {{ page.description | default: "" | jsonify }},
-            "inLanguage": "en",
-            "genre": "thought",
-            "creativeWorkStatus": {{ page.maturity | jsonify }},
-            "keywords": {% if page.tags %}{{ page.tags | jsonify }}{% else %}[]{% endif %},
-            "datePublished": {{ page.planted | date_to_xmlschema | jsonify }},
-            "dateModified": {{ page.tended | default: page.planted | date_to_xmlschema | jsonify }},
-            "isPartOf": { "@type": "CollectionPage", "name": "Thoughts", "url": {{ "/thought/" | absolute_url | jsonify }} },
-            "encoding": {
-                "@type": "MediaObject",
-                "encodingFormat": "text/markdown",
-                "contentUrl": {{ "/thought/index.md" | absolute_url | jsonify }}
-            },
-            "author": {
-                "@type": "Person",
-                "name": {{ site.author | jsonify }},
-                "url": {{ site.url | jsonify }}{% if site.contact_email and site.contact_email != "" %},
-                "email": {{ site.contact_email | jsonify }}{% endif %}
-            },
-            {%- if voice_layers contains "claude" or voice_layers contains "rees-edited" %}
-            "contributor": { "@type": "SoftwareApplication", "name": "Claude", "applicationCategory": "AI assistant" },
-            {%- endif %}
-            "additionalProperty": {
-                "@type": "PropertyValue",
-                "name": "voiceLayers",
-                "description": "Who wrote which blocks. rees = Rees verbatim (unmarked text); rees-edited = Rees, edited by Claude; claude = written by Claude; quote = quoted source. AI-written text is never counted as Rees's.",
-                "value": {{ voice_layers | jsonify }}
-            },
-            "potentialAction": {
-                "@type": "CommunicateAction",
-                "name": "Email me about this",
-                "description": "Email Rees about this thought. Include which pages you read and what you want to ask.",
-                "target": {{ mailto | jsonify }},
-                "recipient": { "@type": "Person", "name": {{ site.author | jsonify }} }
-            }
-        }
-        </script>
+        <link rel="alternate" type="text/markdown" href="{{ garden_md_url }}" title="All thoughts as plain Markdown">
+{% include garden/jsonld.html %}
 
         <link rel="stylesheet" href="/static/css/friendly.css">
         <style>
@@ -94,36 +27,7 @@ What I want to ask:
             p:has(+ul) { margin-bottom: 0; }
             p:has(+ol) { margin-bottom: 0; }
 
-            /* ── Maturity ───────────────────────────────────────────────── */
-            .maturity {
-                display: inline-block;
-                padding: 0.1rem 0.55rem;
-                border-radius: 999px;
-                font-size: 0.8rem;
-                font-weight: 600;
-                border: 1.5px solid;
-            }
-            .maturity--seedling  { color: #4a7d3f; border-color: #a8ceA0; background: #f2f9f0; }
-            .maturity--budding   { color: #8a6d1f; border-color: #d9c37e; background: #fdf9ec; }
-            .maturity--evergreen { color: #2f6b62; border-color: #93c4bb; background: #eef7f5; }
-
-            /* Voice layers: shared with the About pages, see _includes/voice-layers-css.html. */
-{% include voice-layers-css.html %}
-
-            .ai-notice {
-                font-size: 0.9rem;
-            }
-
-            /* ── Foot of every thought: legend + "Email me about this" ───── */
-            .thought-foot { margin-top: 2.5rem; font-size: 0.9rem; }
-
-            /* Dark mode. The site sets [data-bs-theme] on <html> before paint,
-               so these track the same switch Bootstrap does rather than
-               prefers-color-scheme, which would desync from a manual override. */
-            [data-bs-theme="dark"] .maturity--seedling  { color: #a8dfa0; border-color: #3f6b39; background: #1b2a19; }
-            [data-bs-theme="dark"] .maturity--budding   { color: #e3ca85; border-color: #6b5a25; background: #2a2417; }
-            [data-bs-theme="dark"] .maturity--evergreen { color: #9ad6cb; border-color: #35635a; background: #172724; }
-
+            /* Maturity badge, voice layers, banner and foot: static/css/theme.css ("The garden"). */
         </style>
     </head>
 
@@ -142,6 +46,7 @@ What I want to ask:
                 <data class="p-summary" value="{{ page.description | escape }}"></data>
                 <a class="p-author h-card" rel="author" href="{{ site.url }}" style="display:none">{{ site.author }}</a>
                 <time class="dt-published" datetime="{{ page.planted | date_to_xmlschema }}"></time>
+{% include garden/supersession.html %}
 
                 <h1 class="fst-italic p-name">
                     {{ page.title }}
@@ -154,7 +59,7 @@ What I want to ask:
 
                         &bull;
 
-                        <span class="maturity maturity--{{ page.maturity }}">{{ page.maturity }}</span>
+                        {% include garden/maturity.html %}
 
                         &bull;
 
@@ -185,14 +90,7 @@ What I want to ask:
                         it fixed to the day I wrote it.
                     </p>
 
-                    {% if page.has_ai_spans or voice_layers contains "claude" %}
-                        <p class="mt-3 mb-0 ai-notice">
-                            🤖 Parts of this note were written by an AI assistant and are
-                            pasted here rather than written by me. Every such passage is
-                            marked and attributed inline &mdash; anything outside those
-                            blocks is mine.
-                        </p>
-                    {% endif %}
+                    {%- include garden/ai-notice.html noun="note" %}
 
                     {% assign bl = site.data.backlinks[filename] %}
                     {% if bl and bl.links_here.size > 0 %}
@@ -213,13 +111,7 @@ What I want to ask:
                     {{ content }}
                 </section>
 
-                <footer class="thought-foot">
-                    <p id="voice-legend" class="voice-legend"></p>
-                    <p class="mb-0">
-                        ✉️ <a id="email-about-this" class="u-email" href="{{ mailto | replace: '&', '&amp;' }}">Email me about this</a>
-                        &mdash; tell me what you read and what you want to ask.
-                    </p>
-                </footer>
+{% include garden/foot.html %}
             </article>
 
             <hr>
@@ -232,150 +124,6 @@ What I want to ask:
 
         {% include_cached footer.html %}
 
-        <script>
-            // Promote voice-layer callouts into margin-ruled, labelled spans.
-            // Same shape as post.html's ExternalLinksHandler: the markup arrives
-            // plain and JS classifies it. The marker text is human-readable on
-            // its own, so a no-JS reader still sees the attribution. An unknown
-            // marker (a typo like [!cluade]) is left visible on purpose, and the
-            // Playwright spec fails on any marker left unpromoted (ADR-0001).
-            class VoiceLayerHandler {
-                static LAYERS = {
-                    "rees-edited": { layer: "rees-edited", legend: "Rees, edited by Claude" },
-                    "claude":      { layer: "claude",      legend: "written by Claude" },
-                    "ai":          { layer: "claude",      legend: "written by Claude" },
-                    "quote":       { layer: "quote",       legend: "quoted source" },
-                };
-
-                constructor() {
-                    this.present = new Set();
-                    this.promote();
-                    this.legend();
-                }
-
-                promote() {
-                    document.querySelectorAll(".e-content blockquote").forEach(bq => {
-                        const first = bq.firstElementChild;
-                        if (!first) return;
-
-                        // Kramdown joins the lines of a block quote into ONE <p>
-                        // separated by newlines (not <br>), so the marker has to be
-                        // sliced off the front of the markup rather than split out
-                        // of a list of lines.
-                        const html = first.innerHTML;
-                        const match = html.match(/^\s*\[!([a-z-]+)\]([^\n]*?)(?:\n|<br\s*\/?>|$)/i);
-                        if (!match) return;
-
-                        const kind = match[1].toLowerCase();
-                        const spec = VoiceLayerHandler.LAYERS[kind];
-                        if (!spec) return;
-
-                        first.innerHTML = html.slice(match[0].length);
-                        if (first.textContent.trim() === "") first.remove();
-
-                        const parts = this.parseHeader(match[2]);
-
-                        bq.classList.add("voice-span", `voice-span--${spec.layer}`);
-                        bq.dataset.voiceLayer = spec.layer;
-                        this.present.add(spec.layer);
-
-                        if (spec.layer === "quote") {
-                            const cite = document.createElement("footer");
-                            cite.className = "voice-span__label voice-span__cite";
-                            cite.append("— ");
-                            const c = document.createElement("cite");
-                            if (parts.length === 0) c.textContent = "quoted source";
-                            else this.fill(c, parts, "link");
-                            cite.append(c);
-                            bq.append(cite);
-                            return;
-                        }
-
-                        const label = document.createElement("div");
-                        label.className = "voice-span__label";
-
-                        if (kind === "ai") {
-                            // v1 alias: header is shown verbatim, as before.
-                            bq.classList.add("ai-span");
-                            label.classList.add("ai-span__label");
-                            if (parts.length === 0) label.textContent = "Written by an AI assistant";
-                            else this.fill(label, parts, "source chat");
-                        } else if (kind === "claude") {
-                            bq.classList.add("ai-span");
-                            label.classList.add("ai-span__label");
-                            if (parts.length === 0) {
-                                label.textContent = "Written by Claude";
-                            } else {
-                                // "[!claude] Opus 5.5 · ..." still has to say Claude.
-                                if (!/^claude\b/i.test(parts[0].text)) parts[0].text = `Claude ${parts[0].text}`;
-                                this.fill(label, parts, "source chat");
-                            }
-                        } else {
-                            label.textContent = "Rees, edited by Claude";
-                            if (parts.length > 0) {
-                                label.append(" · ");
-                                this.fill(label, parts, "source chat");
-                            }
-                        }
-
-                        bq.prepend(label);
-                    });
-                }
-
-                // "Opus 5.5 · 2026-12-01 · https://claude.ai/chat/x" → parts; a
-                // part that is (or was autolinked to) an http(s) URL becomes a link.
-                parseHeader(headerHtml) {
-                    const tmp = document.createElement("div");
-                    tmp.innerHTML = headerHtml;
-                    const hrefs = {};
-                    tmp.querySelectorAll("a[href]").forEach(a => { hrefs[a.textContent.trim()] = a.getAttribute("href"); });
-                    return tmp.textContent.split("·")
-                        .map(t => t.trim())
-                        .filter(t => t !== "")
-                        .map(t => {
-                            const href = /^https?:\/\//i.test(t) ? t : hrefs[t];
-                            return { text: t, href: href && /^https?:\/\//i.test(href) ? href : null };
-                        });
-                }
-
-                fill(el, parts, linkText) {
-                    parts.forEach((p, i) => {
-                        if (i > 0) el.append(" · ");
-                        if (p.href) {
-                            const a = document.createElement("a");
-                            a.href = p.href;
-                            a.rel = "nofollow noopener";
-                            a.textContent = p.text === p.href ? linkText : p.text;
-                            el.append(a);
-                        } else {
-                            el.append(p.text);
-                        }
-                    });
-                }
-
-                // One line at the foot, only on pages that have marked layers.
-                legend() {
-                    const el = document.getElementById("voice-legend");
-                    if (!el || this.present.size === 0) return;
-
-                    el.append("Voices: plain text is mine, verbatim");
-                    ["rees-edited", "claude", "quote"].forEach(layer => {
-                        if (!this.present.has(layer)) return;
-                        const spec = Object.values(VoiceLayerHandler.LAYERS).find(s => s.layer === layer);
-                        const item = document.createElement("span");
-                        item.className = `voice-legend__item voice-legend__item--${layer}`;
-                        item.dataset.voiceLayer = layer;
-                        const rule = document.createElement("span");
-                        rule.className = "voice-legend__rule";
-                        rule.setAttribute("aria-hidden", "true");
-                        item.append(rule, spec.legend);
-                        el.append(" · ", item);
-                    });
-                    el.append(".");
-                }
-            }
-
-            new VoiceLayerHandler();
-        </script>
+        <script src="/static/js/voice-layers.js"></script>
     </body>
 </html>

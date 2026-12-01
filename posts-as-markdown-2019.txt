@@ -1,0 +1,8 @@
+---
+# Plain-Markdown copy of every 2019 post; see posts-as-markdown.txt.
+layout: null
+permalink: /posts/2019/index.md
+sitemap: false
+year: "2019"
+---
+{% include garden/posts-markdown.html year=page.year %}

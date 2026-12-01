@@ -1,0 +1,30 @@
+{%- comment -%}
+Revision rule (Rees, Dec 1 2026): small fixes are made in place; a change of
+mind is a NEW entry, and the old one stays up with this banner pointing at
+it. Values come from _includes/garden/setup.html. A ref that resolves to
+nothing renders a visible error rather than vanishing; tests/garden.spec.js
+fails the build check on it.
+{%- endcomment -%}
+{%- if superseded_ref and superseded_ref != "" -%}
+    {%- if superseded_url != "" %}
+<aside id="superseded-banner" class="garden-banner" role="note">
+    This {{ garden_kind }} has been superseded by <a href="{{ superseded_url }}" rel="successor-version">{{ superseded_title }}</a>.
+    It stays up as a record of what I thought then.
+</aside>
+    {%- else %}
+<aside id="superseded-banner" class="garden-banner garden-banner--unresolved" role="note" data-unresolved="{{ superseded_ref | escape }}">
+    This {{ garden_kind }} has been superseded, but its <code>superseded_by: {{ superseded_ref | escape }}</code> matches no post, thought or page.
+</aside>
+    {%- endif -%}
+{%- endif -%}
+{%- if supersedes_ref and supersedes_ref != "" -%}
+    {%- if supersedes_url != "" %}
+<p id="supersedes-line" class="garden-supersedes text-body-secondary mb-2">
+    Replaces <a href="{{ supersedes_url }}" rel="predecessor-version">{{ supersedes_title }}</a>
+</p>
+    {%- else %}
+<p id="supersedes-line" class="garden-supersedes garden-banner garden-banner--unresolved" data-unresolved="{{ supersedes_ref | escape }}">
+    <code>supersedes: {{ supersedes_ref | escape }}</code> matches no post, thought or page.
+</p>
+    {%- endif -%}
+{%- endif -%}

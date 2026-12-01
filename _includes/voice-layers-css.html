@@ -1,70 +1,7 @@
 {%- comment -%}
-Voice-layer look (ADR-0001, thought-ecosystem plan §5B), shared by
-_layouts/thought.html and the data-driven About pages (Beliefs, Big
-Questions). CSS only: the caller wraps it in <style>.
-
-"Margin rules": text that is Rees verbatim carries no mark. Every other layer
-gets a 3px square-cornered left rule and a small label: rees-edited teal,
-claude purple with slightly muted text, quote gray italic. On thoughts the
-rule sits on a block quote promoted by JS from a `> [!layer]` marker; the
-About pages render the same classes server-side from the data's authorship.
-Selectors are class-only (not `blockquote.`) so either element can carry them.
-Dark variants follow [data-bs-theme] on <html>, which the site sets before
-paint, rather than prefers-color-scheme, so a manual override stays in sync.
+DEPRECATED, intentionally empty. The voice-layer look moved to its one home,
+static/css/theme.css ("The garden" section), which every page loads through
+_includes/header.html. Kept only so pages that still include it inside their
+<style> (pages/about/Beliefs.md, rebuilt on another branch) keep building;
+delete this file once nothing includes it.
 {%- endcomment -%}
-            .voice-span {
-                border-left: 3px solid var(--voice-rule);
-                border-radius: 0;
-                background: none;
-                padding: 0.1rem 0 0.1rem 1rem;
-                margin: 1.5rem 0;
-            }
-
-            .voice-span--rees-edited { --voice-rule: #1D9E75; --voice-label: #157a5a; }
-            .voice-span--claude      { --voice-rule: #7F77DD; --voice-label: #5b52b8; color: var(--voice-muted, #55536a); }
-            .voice-span--quote       { --voice-rule: #B4B2A9; --voice-label: #6f6d66; font-style: italic; }
-
-            .voice-span__label {
-                font-size: 0.78rem;
-                font-weight: 600;
-                font-style: normal;
-                letter-spacing: 0.02em;
-                text-transform: uppercase;
-                color: var(--voice-label);
-                margin-bottom: 0.4rem;
-            }
-
-            .voice-span__label a { color: inherit; text-decoration: underline; }
-
-            .voice-span__cite {
-                text-transform: none;
-                letter-spacing: 0;
-                font-weight: 400;
-                margin: 0.4rem 0 0;
-            }
-
-            .voice-span > *:last-child { margin-bottom: 0; }
-
-            /* One-line legend on any page with marked layers. */
-            .voice-legend { color: #666; margin-bottom: 0.6rem; }
-            .voice-legend:empty { display: none; }
-
-            .voice-legend__rule {
-                display: inline-block;
-                width: 3px;
-                height: 0.9em;
-                margin: 0 0.3rem 0 0.15rem;
-                vertical-align: -0.1em;
-                background: var(--voice-rule);
-            }
-            .voice-legend__item--rees-edited { --voice-rule: #1D9E75; }
-            .voice-legend__item--claude      { --voice-rule: #7F77DD; }
-            .voice-legend__item--quote       { --voice-rule: #B4B2A9; }
-
-            [data-bs-theme="dark"] .voice-span--rees-edited { --voice-rule: #3fbf93; --voice-label: #6fd6b0; }
-            [data-bs-theme="dark"] .voice-span--claude      { --voice-rule: #9b94ea; --voice-label: #bdb7f5; --voice-muted: #bdbacb; }
-            [data-bs-theme="dark"] .voice-span--quote       { --voice-rule: #8a887f; --voice-label: #b9b7ae; }
-            [data-bs-theme="dark"] .voice-legend { color: #a9a9a9; }
-            [data-bs-theme="dark"] .voice-legend__item--rees-edited { --voice-rule: #3fbf93; }
-            [data-bs-theme="dark"] .voice-legend__item--claude      { --voice-rule: #9b94ea; }
-            [data-bs-theme="dark"] .voice-legend__item--quote       { --voice-rule: #8a887f; }

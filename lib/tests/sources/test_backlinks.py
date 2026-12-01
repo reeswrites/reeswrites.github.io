@@ -197,3 +197,33 @@ def test_big_questions_data_file_feeds_the_big_questions_bucket(tmp_path, monkey
     assert data["2024-01-01-Long-Filename-Title"]["big_questions"] == [ref]
     assert data["2024-02-01-Linked-From-Sub"]["big_questions"] == [ref]
     assert "no-such-post" not in json.dumps(data)
+
+
+def test_unpublished_sources_never_become_backlinks(tmp_path, monkeypatch):
+    """A `published: false` fixture (posts or thoughts) is absent from the
+    production build, so its links must not show up on real pages."""
+    out = tmp_path / "_data"
+    out.mkdir()
+    monkeypatch.setattr(config, "SITE_ROOT", str(tmp_path))
+    monkeypatch.setattr(config, "OUTPUT_DATA_DIR", str(out))
+
+    _write(
+        tmp_path / "_posts" / "2024-01-01-Target.md",
+        ["title: Target", "slug: target"],
+        "nothing here",
+    )
+    _write(
+        tmp_path / "_posts" / "2026-11-30-fixture-post.md",
+        ["title: Fixture", "slug: fixture", "published: false"],
+        "cites {% post_url 2024-01-01-Target %}",
+    )
+    _write(
+        tmp_path / "_thought" / "fixture-note.md",
+        ["title: Fixture Note", "slug: fixture-note", "published: false"],
+        "cites {% post_url 2024-01-01-Target %}",
+    )
+
+    generate_backlinks()
+    data = load_output(out, "backlinks")
+
+    assert "2024-01-01-Target" not in data

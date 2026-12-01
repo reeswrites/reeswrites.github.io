@@ -1,0 +1,58 @@
+{%- comment -%}
+One garden (thought-ecosystem plan, "Posts are the evergreen end of one
+garden", workstream G): the per-page values _layouts/post.html and
+_layouts/thought.html share. Include once in <head>; it assigns, and Jekyll
+includes share the page's scope, so later includes and the layout read:
+
+  garden_kind      "post" | "thought"
+  voice_layers     who wrote which blocks (rees, rees-edited, claude, quote)
+  mailto           the "Email me about this" link
+  garden_md_url    where this entry's plain-Markdown copy lives
+  superseded_ref / superseded_title / superseded_url   (page.superseded_by)
+  supersedes_ref   / supersedes_title   / supersedes_url    (page.supersedes)
+
+Voice layers: front matter `voice_layers` is the declared set; without it,
+fall back to what `has_ai_spans` says. Either way, any marker found in the
+body is added, so a page can never claim more of itself is his than it is.
+{%- endcomment -%}
+{%- if page.collection == "thought" -%}
+    {%- assign garden_kind = "thought" -%}
+    {%- assign garden_md_url = "/thought/index.md" -%}
+{%- else -%}
+    {%- assign garden_kind = "post" -%}
+    {%- assign garden_md_url = page.date | date: "%Y" | prepend: "/posts/" | append: "/index.md" -%}
+{%- endif -%}
+
+{%- if page.voice_layers and page.voice_layers.size > 0 -%}
+    {%- assign voice_layers = page.voice_layers -%}
+{%- elsif page.has_ai_spans -%}
+    {%- assign voice_layers = "rees,claude" | split: "," -%}
+{%- else -%}
+    {%- assign voice_layers = "rees" | split: "," -%}
+{%- endif -%}
+{%- if content contains "[!rees-edited]" -%}{%- unless voice_layers contains "rees-edited" -%}{%- assign voice_layers = voice_layers | push: "rees-edited" -%}{%- endunless -%}{%- endif -%}
+{%- if content contains "[!claude]" or content contains "[!ai]" -%}{%- unless voice_layers contains "claude" -%}{%- assign voice_layers = voice_layers | push: "claude" -%}{%- endunless -%}{%- endif -%}
+{%- if content contains "[!quote]" -%}{%- unless voice_layers contains "quote" -%}{%- assign voice_layers = voice_layers | push: "quote" -%}{%- endunless -%}{%- endif -%}
+
+{%- comment -%}
+"Email me about this": subject is the title; the body asks for the two
+things llms.txt asks agents for (which pages, what you want to ask).
+url_encode turns spaces into "+", which mailto takes literally, so swap
+them for %20 (a literal "+" in the title is already %2B by then).
+{%- endcomment -%}
+{%- assign mail_subject = page.title | url_encode | replace: "+", "%20" -%}
+{%- capture mail_body_raw %}I read: {{ page.url | absolute_url }}
+
+What I want to ask:
+{% endcapture -%}
+{%- assign mail_body = mail_body_raw | url_encode | replace: "+", "%20" -%}
+{%- capture mailto -%}mailto:{{ site.contact_email }}?subject={{ mail_subject }}&body={{ mail_body }}{%- endcapture -%}
+
+{%- include garden/resolve.html ref=page.superseded_by -%}
+{%- assign superseded_ref = page.superseded_by -%}
+{%- assign superseded_title = garden_ref_title -%}
+{%- assign superseded_url = garden_ref_url -%}
+{%- include garden/resolve.html ref=page.supersedes -%}
+{%- assign supersedes_ref = page.supersedes -%}
+{%- assign supersedes_title = garden_ref_title -%}
+{%- assign supersedes_url = garden_ref_url -%}

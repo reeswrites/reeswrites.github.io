@@ -18,6 +18,14 @@
 <meta property="article:modified_time" content="{{ page.tended | default: page.planted | date_to_xmlschema }}" />
 {%- if seo_parts.size > 1 -%}{%- assign seo_rest = seo_parts[1] | split: '/>' -%}{%- for chunk in seo_rest offset:1 -%}{{ chunk }}{%- unless forloop.last -%}/>{%- endunless -%}{%- endfor -%}{%- endif %}
 <!-- End Jekyll SEO tag (thought JSON-LD comes from _layouts/thought.html) -->
+{%- elsif page.collection == "posts" -%}
+{%- comment -%}
+  Posts (workstream G): keep seo's meta tags (their dates are already the
+  post date) but drop its BlogPosting JSON-LD; _includes/garden/jsonld.html
+  emits the one record per post, with voice layers and the contact action.
+{%- endcomment -%}
+{%- capture seo_tags -%}{% seo %}{%- endcapture %}
+{{ seo_tags | split: '<script type="application/ld+json">' | first }}<!-- End Jekyll SEO tag (post JSON-LD comes from _includes/garden/jsonld.html) -->
 {%- else %}
 {% seo %}
 {%- endif %}

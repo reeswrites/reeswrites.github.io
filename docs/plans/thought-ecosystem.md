@@ -87,9 +87,10 @@ JSON-LD, or a per-page "email me" affordance.
   in Chrome).
 
 ### B. Thoughts v2
-*Built 2026-12-01 (draft PR, branch `thoughts-v2-agent-layer`): callouts, margin rules + dark
-variants, legend, "Email me about this" (address in `_config.yml` `contact_email`, empty until
-Rees picks one), `voice_layers` + "mixed voices" index badge, fixture with all four layers.
+*Built 2026-12-01 (merged, #11): callouts, margin rules + dark variants, legend, "Email me
+about this" (`_config.yml` `contact_email` = talk@reeswrites.com), `voice_layers` + "mixed
+voices" index badge, fixture with all four layers. Since workstream G the same rendering
+serves posts (`_includes/garden/`, `static/js/voice-layers.js`, CSS in `static/css/theme.css`).
 Not done: taste hubs from Notion (waits on Rees's rewrite).*
 - Extend the `[!ai]` callout grammar to the four voice layers, e.g. `> [!rees-edited]`,
   `> [!claude] <model> · <date> · <chat link?>`, `> [!quote] <source>`; unmarked text = Rees
@@ -109,11 +110,12 @@ Not done: taste hubs from Notion (waits on Rees's rewrite).*
   closer to his voice; until then that text carries the *Claude* rule.
 
 ### C. Agent layer
-*Built 2026-12-01 for thoughts (same draft PR): `/thought/index.md` (one combined Markdown copy,
+*Built 2026-12-01 for thoughts (merged, #11): `/thought/index.md` (one combined Markdown copy,
 since GitHub Pages' safe mode allows no per-document generator plugin; built from the raw
 source via `include_relative` in root `thoughts-as-markdown.txt`), CreativeWork JSON-LD with a
-`CommunicateAction` (schema.org has no `ContactAction`), `/llms.txt`. Not done: Markdown copies
-of posts, saves in llms.txt (A not built), Beliefs/Big Questions linking into thoughts.*
+`CommunicateAction` (schema.org has no `ContactAction`), `/llms.txt`. Extended to posts in
+workstream G (see its Status). Not done: saves in llms.txt (A not built), Beliefs/Big
+Questions linking into thoughts.*
 - A plain Markdown copy of each thought and post (e.g. `/thought/:name/index.md`).
 - JSON-LD on thoughts: `CreativeWork` with `author`, `dateModified` (last tended), voice
   layers, and the contact action.
@@ -298,6 +300,31 @@ Decided by Rees in a claude.ai chat on 2026-12-01. Where this conflicts with any
   superseded-by banner; a URL-stability check against the current sitemap.
 - Open question: does the Notion push for posts **overwrite** existing `_posts/` files in
   place, or **generate** them from scratch each time? (Also §7 Q7.)
+
+**Status (built 2026-12-01, draft PR "Posts join the garden"):**
+- One rendering path: `_includes/garden/` (setup, jsonld, maturity, ai-notice, foot,
+  supersession, resolve) used by `_layouts/post.html` and `_layouts/thought.html`;
+  `static/js/voice-layers.js`; one CSS home in `static/css/theme.css` ("The garden").
+- Agent layer for posts: one `BlogPosting` JSON-LD per post (seo-tag's dropped),
+  "Email me about this", `/posts/index.md` + one copy per year at `/posts/<year>/index.md`
+  (root `posts-as-markdown*.txt`; all posts in one file would be ~1.6 MB). **A new year
+  needs a new `posts-as-markdown-<year>.txt`** (the spec fails until it exists). ~30 posts
+  whose file names contain `, ? : " ! '` (refused by Jekyll's include tags) appear in the
+  copies as rendered HTML; the push can fix this by writing safe file names.
+- URL stability: `tests/fixtures/sitemap-urls.json` (400 sitemap paths + 12 redirects from
+  pre-G master) checked by `tests/url-stability.spec.js`.
+- **Front matter for the Notion push** (one place; also commented in `_config.yml`):
+  - `maturity`: seedling | budding | evergreen. Posts default to evergreen.
+  - `voice_layers`: `[rees, rees-edited, claude, quote]`. Markers found in the body are
+    added even if undeclared, so attribution never degrades to "his".
+  - `superseded_by`: the newer entry — a site URL (`/posts/x/`, `/thought/y/`), a post
+    slug, a `post_url` target (`2025-08-24-What-is-play`) or a thought name. Shows a banner
+    at the top and goes into JSON-LD as `additionalProperty` `supersededBy` (schema.org has
+    no creative-work term for it). An unresolvable value fails `tests/garden.spec.js`.
+  - `supersedes`: the older entry, same forms; a "Replaces" line and JSON-LD `isBasedOn`.
+  - `tended`: last meaningful revision → JSON-LD `dateModified` (else `last_modified_at`,
+    `updated_at`, then the post date).
+- Not done: the Notion → `_posts/` push itself; Q7 stays open.
 
 ## 6. Constraints for whoever builds this
 - Tests: Playwright spec per new page, pytest per new ETL source (match `tests/` and

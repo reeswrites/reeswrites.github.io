@@ -74,7 +74,13 @@
   {% assign _mcc_icon     = "📺" %}
 {% endif %}
 
-{% if _mcc_item %}
+{% if _mcc_item and md_copy %}
+  {%- comment -%} Plain-Markdown copies (_includes/garden/markdown-entry.html): one cited line. {%- endcomment -%}
+  {%- assign _mcc_url = "/data/" | append: _mcc_page | append: "?item=" | append: _mcc_id | absolute_url -%}
+{{ _mcc_icon }} Cited: [{{ _mcc_title }}]({{ _mcc_url }}){% if _mcc_sub %} — {{ _mcc_sub }}{% endif %}{% if _mcc_rating %} — Rees's rating: {{ _mcc_rating }}/5{% endif %}{% if _mcc_quote %}
+
+{{ _mcc_quote | strip }}{% endif %}
+{% elsif _mcc_item %}
   {% assign _mcc_url = "/data/" | append: _mcc_page | append: "?item=" | append: _mcc_id %}
 
   <div class="mcc">

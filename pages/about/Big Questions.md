@@ -26,7 +26,7 @@ hand-written. Per question:
 {%- endfor -%}
 
 <style>
-{% include voice-layers-css.html %}
+            /* Voice-layer look: static/css/theme.css ("The garden"). */
             .big-question { margin: 0 0 2rem; }
             .big-question__question { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.2rem; }
             .big-question__was { font-size: 0.85rem; margin-bottom: 0.5rem; }

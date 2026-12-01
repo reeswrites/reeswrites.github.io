@@ -5,10 +5,9 @@ author: "Rees D."
 description: "Where I blog about my various interests and things that I am working on."
 permalink: /posts/:title/
 timezone: "America/New_York"
-# Where "Email me about this" (thought footers), the thought JSON-LD and
-# /llms.txt send people and their agents. EMPTY UNTIL REES PICKS AN ADDRESS:
-# while empty, the mailto links still open a draft with the subject filled in,
-# just with no recipient. Set it once, every surface picks it up.
+# Where "Email me about this" (post and thought footers), their JSON-LD and
+# /llms.txt send people and their agents. If emptied, the mailto links still
+# open a draft with the subject filled in, just with no recipient.
 contact_email: talk@reeswrites.com
 plugins:
   - jekyll-feed
@@ -29,6 +28,20 @@ collections:
     permalink: /thought/:name/
 
 defaults:
+  # Posts are the evergreen end of the same garden as thoughts (plan doc
+  # docs/plans/thought-ecosystem.md, workstream G). Garden front matter, any
+  # of which a post or thought may set (documented in G "Status"):
+  #   maturity       seedling | budding | evergreen (posts default evergreen)
+  #   voice_layers   [rees, rees-edited, claude, quote]: who wrote which blocks
+  #   superseded_by  the newer entry: a URL, post slug, post_url target or
+  #                  thought name; shows a banner and goes in JSON-LD
+  #   supersedes     the older entry, same forms; shows a "Replaces" line
+  #   tended         last meaningful revision; JSON-LD dateModified
+  - scope:
+      path: ""
+      type: posts
+    values:
+      maturity: evergreen
   - scope:
       path: ""
       type: thought
