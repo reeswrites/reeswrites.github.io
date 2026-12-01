@@ -277,6 +277,15 @@ Decided by Rees in a claude.ai chat on 2026-12-01. Where this conflicts with any
   my belief would change and the lineage would be different."* So: small fixes are made in
   place; a change of mind is a **new entry**, and the old entry stays up, marked
   "superseded by" with a link to the new one (lineage records the change).
+- **Publishing rule.** Otto may synthesize and draft, but nothing goes live without Rees. In
+  his words: *"things can be synthesized and stuff like that, but it'll never be published
+  without me, right?"* So:
+  - `Publish` in the Notion garden database is ticked only by Rees. AI-made or AI-edited
+    entries always start with `Publish` unticked.
+  - The push pipeline (§5D) only pushes entries with `Publish` ticked by Rees.
+  - Republishing counts as publishing: any change to an already-published entry whose last
+    editor isn't Rees (or that Otto touched) is held, not pushed, until he approves it in chat.
+  - Mirrors the Trust ladder row "Publishing to the live site" (Never climbs).
 
 ### G. Unify posts and thoughts (Claude Code)
 - One rendering path for `_posts/` and `_thought/`: maturity badge, voice layers (margin
