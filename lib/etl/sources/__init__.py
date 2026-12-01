@@ -14,6 +14,7 @@ from .apple import (
     get_latest_apple_workouts_data,
 )
 from .backlinks import generate_backlinks
+from .beliefs import get_beliefs_data
 from .github import (
     EXCLUDED_REPOS,
     GITHUB_CACHE_FILENAME,
@@ -187,6 +188,8 @@ SOURCE_MAP: dict[str, Source | Callable] = {
     "taste": get_taste_data,
     # Raindrop Liked collections → _data/saves.json (saves on the taste hubs)
     "raindrop": get_raindrop_data,
+    # Notion Beliefs register export (input/beliefs-register-*.json) → _data/beliefs.json
+    "beliefs": get_beliefs_data,
 }
 
 DEFAULT_SOURCES = [

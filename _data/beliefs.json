@@ -1,0 +1,539 @@
+{
+    "held": [
+        {
+            "id": "bcdd53e147c",
+            "label": "The world is real but we have no way of proving it.",
+            "quote": "The world is real but we have no way of proving it.",
+            "label_is_quote": true,
+            "date": null,
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b43fe7c2928",
+            "label": "A little is better than nothing.",
+            "quote": "A little is better than nothing.",
+            "label_is_quote": true,
+            "date": null,
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b6ad53dd30d",
+            "label": "A self-driving car is really just a train and cities should be designed for walkability and public transit.",
+            "quote": "A self-driving car is really just a train and cities should be designed for walkability and public transit.",
+            "label_is_quote": true,
+            "date": null,
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "bed792388a2",
+            "label": "There are times when killing and/or eating animals is acceptable, but factory farming must come to an end.",
+            "quote": "There are times when killing and/or eating animals is acceptable, but factory farming must come to an end.",
+            "label_is_quote": true,
+            "date": null,
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b090b770c19",
+            "label": "There are times when death is the best option, but systematizing suicide to be handled by the state is a bad idea that shouldn't be done.",
+            "quote": "There are times when death is the best option, but systematizing suicide to be handled by the state is a bad idea that shouldn't be done.",
+            "label_is_quote": true,
+            "date": null,
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b11e19730eb",
+            "label": "There is no free will, but that fact shouldn't change how we live.",
+            "quote": "There is no free will, but that fact shouldn't change how we live.",
+            "label_is_quote": true,
+            "date": null,
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b4e99d55400",
+            "label": "Capitalism cannot be rehabilitated to be fair enough.",
+            "quote": "Capitalism cannot be rehabilitated to be fair enough.",
+            "label_is_quote": true,
+            "date": null,
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b2e8b18c8a1",
+            "label": "Technology addiction does exist, but in most cases it is just bad habits.",
+            "quote": "Technology addiction does exist, but in most cases it is just bad habits.",
+            "label_is_quote": true,
+            "date": null,
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "bb717116275",
+            "label": "Organized religion has outgrown its usefulness.",
+            "quote": "Organized religion has outgrown its usefulness.",
+            "label_is_quote": true,
+            "date": null,
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b455c927ed5",
+            "label": "We should fight to reduce suffering in the short term while fighting for long-term change at the same time.",
+            "quote": "We should fight to reduce suffering in the short term while fighting for long-term change at the same time.",
+            "label_is_quote": true,
+            "date": null,
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b7811662fc2",
+            "label": "Imagination does not entail possibility.",
+            "quote": "Imagination does not entail possibility.\nFaster than light travel, time travel, and instantaneous teleportation are impossible.",
+            "label_is_quote": true,
+            "date": null,
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "bd7c7d6f0e8",
+            "label": "Not everyone should be parents or pet owners.",
+            "quote": "Not everyone should be parents or pet owners.",
+            "label_is_quote": true,
+            "date": null,
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "bd8e3de9b70",
+            "label": "Manifestation is just the result of cognitive biases.",
+            "quote": "Manifestation is just the result of cognitive biases.\nSelf affirmations have some effect per se but also results are partly from cognitive biases.",
+            "label_is_quote": true,
+            "date": null,
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b3863e2c687",
+            "label": "A teleporter does kill you in a meaningful way, because it breaks the unbroken stream of experience",
+            "quote": "i only belief in gradual replacement with artiicial neurons for immortality for instance",
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": [
+                {
+                    "id": "b3fd46eb529",
+                    "label": "A teleporter doesn't kill you in any meaningful way.",
+                    "quote": "A teleporter doesn't kill you in any meaningful way.",
+                    "label_is_quote": true,
+                    "date": null,
+                    "confidence": null,
+                    "source": null
+                }
+            ]
+        },
+        {
+            "id": "b082b26ccec",
+            "label": "Addiction as anesthesia (using something to numb) is one form of misalignment; tech addiction can happen this way, while online gambling addiction is gambling rather than tech per se.",
+            "quote": "i think addicfion as anesthesia and tech hapenns or like could maybe be addicted to online gmabnling but that isnt tech per se",
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b0a02a67657",
+            "label": "Gradual replacement with artificial neurons is the only route to immortality that preserves you",
+            "quote": "i only belief in gradual replacement with artiicial neurons for immortality for instance",
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b26f7cd312a",
+            "label": "Humor is a mechanism for creating amusement; amusement also comes from other things",
+            "quote": "i dont think a theory of humor should explain amusmenet bc amusement is maybe shared by other things / i think humoir might be a mechanism for creating amusmenet",
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": "low",
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b35469861a0",
+            "label": "Relationships are both hedonic technology and coordination technology: they create pleasure and split the burden of life",
+            "quote": "I still stand by this, but I was incredibly ignorant to the wide arrays of ways that relationships also just exist to manage and split the burden of life, which helps reduce suffering, which is also very important to hedonism.",
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": [
+                {
+                    "id": "b1762021168",
+                    "label": "Relationships are a hedonic technology: they can amplify, store, or start pleasure",
+                    "quote": "a reliable way for us to create pleasure / My main thesis was that relationships can amplify, store, or start pleasure for people in the relationship",
+                    "label_is_quote": false,
+                    "date": null,
+                    "confidence": null,
+                    "source": null
+                }
+            ]
+        },
+        {
+            "id": "b6da0b41cbf",
+            "label": "Talking ideas through (even with AI) is how I develop opinions; two-sided discussion sharpens ideas but isn't required",
+            "quote": "my thinking definitely is in talking / developing theories by talking through them, I'm actually pretty happy with",
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": [
+                {
+                    "id": "bf661ab1748",
+                    "label": "Philosophical discussion is necessary for the sharpening of ideas but it is not needed for learning or developing your own opinions.",
+                    "quote": "Philosophical discussion is necessary for the sharpening of ideas but it is not needed for learning or developing your own opinions.",
+                    "label_is_quote": true,
+                    "date": null,
+                    "confidence": null,
+                    "source": null
+                }
+            ]
+        },
+        {
+            "id": "b16ec564274",
+            "label": "When alternatives exist (lab-grown meat, plant-based), we ought not to kill animals.",
+            "quote": "but if we have the ability to we really ought not to kill animals like lab frown meat plant based etc",
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b570fb3aa63",
+            "label": "The revolution cannot be joyless.",
+            "quote": "the revolution cannot be joyless but the more privileged people must understand the suffering of their comrades",
+            "label_is_quote": false,
+            "date": "2026-09-30",
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "bbf69b526a5",
+            "label": "A life has three main goals: feel good, expand the ways you can feel good, extend your quality lifespan",
+            "quote": "I think you have three main goals: doing what makes you feel good, expanding the ways that you can feel good, or extending your quality lifespan.",
+            "label_is_quote": false,
+            "date": "2026-09-18",
+            "confidence": null,
+            "source": "https://reeswrites.com/posts/what-would-life-look-like-when-prioritizing-pleasure/",
+            "history": []
+        },
+        {
+            "id": "b355d7c2cdf",
+            "label": "Addiction is better framed as misalignment; \"screen addiction\" and \"porn addiction\" are misuses of the term.",
+            "quote": "you wouldn't say someone who has to listen to music to focus addicted or even disabled either",
+            "label_is_quote": false,
+            "date": "2026-09-16",
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "ba336b3e53d",
+            "label": "Love is not a finite resource; loving multiple people doesn't take away from the love you have for each.",
+            "quote": "Love is not a finite resource, so loving multiple people does not take away from the amount of love you have for them.",
+            "label_is_quote": false,
+            "date": "2025-06-15",
+            "confidence": null,
+            "source": "https://reeswrites.com/posts/is-non-monogamous-love-shallow/",
+            "history": []
+        },
+        {
+            "id": "b72b9e5cd88",
+            "label": "Killing animals is bad regardless of whether slaughter is nasty to watch.",
+            "quote": "i think killing animals is bad regardless of whether or not slaughter is nasty (we may biologically not like seeing blood or guts as a survival instinct)",
+            "label_is_quote": false,
+            "date": "2025-01-11",
+            "confidence": null,
+            "source": "https://reeswrites.com/posts/eating-animals/",
+            "history": []
+        },
+        {
+            "id": "b0baef01a7c",
+            "label": "Alignment can be hill-climbed even if it can't be proven",
+            "quote": "maybe it's not provable, but surely we can get better over time, like hill climb something maybe, or like good enough",
+            "label_is_quote": false,
+            "date": null,
+            "confidence": "low",
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b351bdec3ae",
+            "label": "Medium friends can be a great thing for community",
+            "quote": "I don't think you need to be besties, but I think being medium friends can be a great thing for community.",
+            "label_is_quote": false,
+            "date": null,
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b212cbb6c0e",
+            "label": "My politics center on freedom and pleasure",
+            "quote": "interested more in freedom and pleasure part of my politics",
+            "label_is_quote": false,
+            "date": null,
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b27d51326ea",
+            "label": "Split anything that can be split, then build back",
+            "quote": "my main philosophy is split literally anything that can and then we can build back from there, but understanding that it's puzzle-y and some things bring in other things tied",
+            "label_is_quote": false,
+            "date": null,
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "bc5aa741c81",
+            "label": "Wanting and liking are separate",
+            "quote": "I want wanting and liking to be separate",
+            "label_is_quote": false,
+            "date": null,
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "bbff2c547ba",
+            "label": "With reliable access, AI is extended cognition",
+            "quote": "AI is not inevitable - nothing is, BUT it does represent the next step in intelligence for sure / i think it's just extended cognition",
+            "label_is_quote": false,
+            "date": null,
+            "confidence": null,
+            "source": null,
+            "history": []
+        }
+    ],
+    "taste": [
+        {
+            "id": "b1fe82cfebd",
+            "label": "Fewer things now: less into storage-as-display; interested in status and taste signals but not clutter; cohesive bookshelves",
+            "quote": "I'm less into storage as display now because I don't really want as many things, but I am interested in like status and taste signals, but also like I don't want things to be too cluttered, but there are probably ways to like bookshelves that are kind of cohesive.",
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "bf3237f294f",
+            "label": "I like things made for a specific person over the default everyone has",
+            "quote": null,
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b8f66e11e12",
+            "label": "Interesting to me: how other people live and work (their lives and workflows), not mainly as aspiration",
+            "quote": "It's not really aspiration. I mean, partially maybe inspiration, but also like it's just interesting to think about various people's like life and workflows and stuff.",
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b7bdabf9d8a",
+            "label": "Pleasing to me: a familiar mid-century form in one off-beat colour",
+            "quote": null,
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": "medium",
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b675f408ba3",
+            "label": "Pleasing to me: an object that is a small joke or a tiny world (fish, little houses, miniatures)",
+            "quote": null,
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b6670b1c5fe",
+            "label": "Pleasing to me: objects that do something with light (stained glass, suncatchers, warm lamps)",
+            "quote": null,
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "bdc18aa0fd3",
+            "label": "Pleasing to me: small furniture that moves, rotates or does two jobs",
+            "quote": null,
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b974656e8fb",
+            "label": "Pleasing to me: the look of visible handwork (crochet, stained glass, carving)",
+            "quote": null,
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b8b9412536a",
+            "label": "Thought-provoking for me: a mechanism-level 'why' for how a big system turned out",
+            "quote": null,
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b6c4dfe8430",
+            "label": "Thought-provoking for me: arguments about what AI does to human thinking and craft (writing, math), not AI industry news",
+            "quote": null,
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b8ad7f882d6",
+            "label": "Thought-provoking for me: getting a name for a concept, or a new concept, reframing or unbundling, not only naming a feeling I already had",
+            "quote": "A name for a concept, not even just a feeling that I couldn't name or didn't know or learning or reframing, unbundling, etc.",
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b67396ae1de",
+            "label": "Thought-provoking for me: how a new kind of mind perceives and thinks",
+            "quote": null,
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "b14ea17b191",
+            "label": "Thought-provoking for me: new frames for love, intimacy or friendship beyond the default script",
+            "quote": null,
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "bb4ccbdb2ef",
+            "label": "Thought-provoking for me: the debate over how ideas get made and kept (writing as thinking, memory as a system), whichever side",
+            "quote": null,
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": []
+        }
+    ],
+    "open": [
+        {
+            "id": "b012c6f4129",
+            "label": "Are beliefs voluntary, and can we hold contradictory beliefs?",
+            "quote": null,
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": [
+                {
+                    "id": "b7133935ebc",
+                    "label": "Beliefs are not voluntary and you cannot hold contradictory beliefs.",
+                    "quote": "Beliefs are not voluntary and you cannot hold contradictory beliefs.",
+                    "label_is_quote": true,
+                    "date": null,
+                    "confidence": null,
+                    "source": null
+                }
+            ]
+        },
+        {
+            "id": "bae3d1d4d02",
+            "label": "Does dreamless sleep or general anesthesia break the stream of experience, and if so, do I survive it?",
+            "quote": "or idk what baout sleep",
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": []
+        },
+        {
+            "id": "bf6bb5af4b8",
+            "label": "Is there objective morality, or is felt pleasure good in itself?",
+            "quote": "I don't think that there's any inherent goodness / it has to be about valence and evolution",
+            "label_is_quote": false,
+            "date": "2026-12-01",
+            "confidence": null,
+            "source": null,
+            "history": [
+                {
+                    "id": "ba3a325a9e2",
+                    "label": "There is no objective morality (\"moral fact\") but there are ways to maximize certain desired consequences from action.",
+                    "quote": "There is no objective morality (\"moral fact\") but there are ways to maximize certain desired consequences from action.",
+                    "label_is_quote": true,
+                    "date": null,
+                    "confidence": null,
+                    "source": null
+                }
+            ]
+        }
+    ],
+    "last_updated": "2026-12-01"
+}
