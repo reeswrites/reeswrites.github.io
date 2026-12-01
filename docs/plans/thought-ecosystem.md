@@ -78,12 +78,13 @@ JSON-LD, or a per-page "email me" affordance.
 - **Not** in batch 1: Gift Ideas, Shopping, Searches, Tattoo Inspiration, Unsorted.
 - Name scan done Dec 1: batch 1 needs no redactions. Re-scan new saves for private people's
   names in his notes before each build; fail closed (hold the item) on a hit.
-- Page `pages/data/saves.html` (or `/taste/`): grouped by reaction, newest first, Masonry like
-  the other data pages. Each item: title, source, his note if any.
+- **Decided (Rees, Dec 1): taste hubs per domain** (Film, Music, Books, Food, Art…), each
+  combining what he consumed (the existing data pages' sources) with what he saved, the saves
+  grouped by reaction. Model the layout on the Notion Film/Recipes hubs (Aug 26,
+  "exploration mapping"). Saves that fit no domain go on a catch-all "elsewhere" hub.
+  Masonry like the other data pages. Each saved item: title, source, his note if any.
 - Raindrop "Public Page" toggles happen **after** this page ships (UI-only; Rees or Claude
   in Chrome).
-- Open: fold into domain taste hubs instead (Film, Music, Food… combining data pages +
-  saves), like the Notion hubs? See §7.
 
 ### B. Thoughts v2
 - Extend the `[!ai]` callout grammar to the four voice layers, e.g. `> [!rees-edited]`,
@@ -127,8 +128,6 @@ JSON-LD, or a per-page "email me" affordance.
 - Rees approves via chat; summarize PRs in chat rather than sending him links.
 
 ## 7. Open questions for Rees
-1. Saves as one "by reaction" page, or folded into per-domain taste hubs (Film, Music, Food)
-   alongside the data pages? (The Notion hubs suggest hubs; the reaction grouping is the
-   distinctive part either way.)
+1. ~~Saves as one page or per-domain hubs?~~ **Decided Dec 1: per-domain taste hubs** (§5A).
 2. Should the Notion Film/Recipes hubs come to the site too, or stay private?
 3. Voice-layer look: margin color, small label, or both?
