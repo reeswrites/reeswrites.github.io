@@ -1,0 +1,2365 @@
+{
+    "areas": [
+        {
+            "key": "coffee",
+            "name": "Coffee",
+            "icon": "☕",
+            "group": "food & drinks",
+            "hidden": false,
+            "principles": [
+                {
+                    "title": "Coffee has mostly been a place and a ritual for me, not a flavor yet",
+                    "body": "Almost everything I've saved about coffee over the years is a coffee shop, a mokapot, or a piece of equipment. I don't think I've ever written down a roaster, an origin, or a specific bean.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "I say I want good coffee more than my record shows",
+                    "body": "When I rank the kinds of places I like going out to, coffee shops come out at the very top, level with bookstores and museums. That's higher than beer, and I have almost two thousand beer check-ins and basically no coffee ones.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "I like espresso more than pour over",
+                    "body": "Espresso is the more bitter and concentrated of the two, and pour over is lighter and more tea-like. I take the concentrated side, so I think I'm past the point of needing to ease into coffee.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Bitter is fine, but a dry mouth is not",
+                    "body": "I used to think of these as the same complaint, but bitterness is a taste and that puckering dryness is a mouthfeel, and I feel very differently about them. In coffee that dryness usually means the shot was under-extracted, so I should fix the grind or the temperature before I give up on the bean.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "If that's right, I should like medium roast espresso the most",
+                    "body": "And very light, Nordic-style roasts made as pour over should be the coffee I like least. I haven't actually tested this, which is kind of the whole problem with this page.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Bitterness is the gate, and sweetness is the ramp",
+                    "body": "Getting into coffee and beer feel similar to me: both are bitter, and you can ease in with sweet versions and slowly work toward the real thing. That worked for beer. I never really tried it with coffee.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "What I actually want is a third place",
+                    "body": "I want a coffee shop where I could be a regular, read, lightly socialize, and people watch outside of my house. The cup matters less than the room.",
+                    "authorship": "claude"
+                }
+            ],
+            "liked": [
+                {
+                    "name": "Breville Bambino espresso maker",
+                    "note": "Current machine (BES450BSS)",
+                    "tags": []
+                },
+                {
+                    "name": "Turin DF54 single-dose flat burr grinder",
+                    "note": "Current grinder",
+                    "tags": []
+                },
+                {
+                    "name": "Coke Latte",
+                    "note": "Published recipe, 2023-09-02",
+                    "tags": []
+                },
+                {
+                    "name": "Creative Grounds",
+                    "note": "Venue weighted 2 in my outing preferences",
+                    "tags": []
+                }
+            ]
+        },
+        {
+            "key": "recipes",
+            "name": "Recipes",
+            "icon": "🥘",
+            "group": "food & drinks",
+            "hidden": false,
+            "principles": [
+                {
+                    "title": "I cook fully vegan at home and eat whatever when I'm out",
+                    "body": "This has been my system since January 2023: no animal products in the apartment, but I keep the \"out\" of eating non-vegan at restaurants and with friends. I like meat and dairy, but not that much, so I can live without good cheese and most meat alternatives taste close enough.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Vegan products are where my nut allergy bites hardest",
+                    "body": "I'm allergic to peanuts and all tree nuts, and a lot of vegan products use nuts because they're a good source of protein and fat. Cashew cream, almond milk, nut cheeses and most vegan desserts are the default in vegan recipe writing, so I read every new label.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Cooking at home opens up the cuisines I avoid at restaurants",
+                    "body": "I stay away from Sichuan, Thai and Chinese restaurants because the nuts tend to be in the cooking oil or the base of the dish, where I can't see them. In my own kitchen I control every ingredient, so those cuisines are actually open to me here and nowhere else.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Everything I've published is fast and easy",
+                    "body": "Ten recipes, all effort 1 or 2, the longest about 40 minutes. I keep saying I want to get into chef-forward, vegetable-forward cooking, but I have never once cooked at that level at home.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Assembly counts as a real tier of cooking",
+                    "body": "Ramen with fried bean curd, a falafel scallion pancake wrap, a bulgogi kimchi rice bowl. I like to cook, but I don't like having to cook all the time, so my lazy vegan meals are a legitimate part of the rotation and not a failure.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "I save way more recipes than I cook",
+                    "body": "One winter I saved twenty-something vegan recipes and cooked one. The cluster I keep saving is comfort food and dough, which matches what I rate highest at vegan restaurants: rich comfort food, not salads.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "My cooking is seasonal, I just never noticed",
+                    "body": "Late summer is when I publish drinks and deep winter is when I make comfort food. Spring is basically empty, and none of the peak summer produce around here (tomatoes, corn, stone fruit) has ever shown up in something I've written up.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Nut risk goes up in the cold months",
+                    "body": "Autumn and winter recipes lean hardest on nuts: dukkah, romesco, praline, and the whole pastry and holiday baking category. I read labels twice from roughly October to February.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Cooking with people solves two problems at once",
+                    "body": "Dumpling making or make-your-own-pizza nights are project-scale cooking and social at the same time. Cooking can definitely be spread out, and that's the version of ambitious cooking I'm most likely to actually do.",
+                    "authorship": "claude"
+                }
+            ],
+            "liked": [
+                {
+                    "name": "Plant-Based Spinach Feta Crispy Gnocchi",
+                    "note": "Italian · 35 min · effort 1",
+                    "tags": [
+                        "Italian"
+                    ]
+                },
+                {
+                    "name": "Ginger and Peach Tea Mocktail",
+                    "note": "Drink · 5 min",
+                    "tags": [
+                        "Drink"
+                    ]
+                },
+                {
+                    "name": "Coke Latte",
+                    "note": "Drink · 5 min",
+                    "tags": [
+                        "Drink"
+                    ]
+                },
+                {
+                    "name": "Smokey Spicy Pineapple Margarita",
+                    "note": "Drink · 5 min",
+                    "tags": [
+                        "Drink"
+                    ]
+                },
+                {
+                    "name": "Honey Ginger Chili Garlic Glazed Carrots",
+                    "note": "Asian · 20 min",
+                    "tags": [
+                        "Asian"
+                    ]
+                },
+                {
+                    "name": "Crispy Pan-Fried Tteokboki",
+                    "note": "Korean · 20 min",
+                    "tags": [
+                        "Korean"
+                    ]
+                },
+                {
+                    "name": "Salad Greens Namul",
+                    "note": "Korean · 10 min",
+                    "tags": [
+                        "Korean"
+                    ]
+                },
+                {
+                    "name": "Tzatziki Mustard Charred Cabbage Salad",
+                    "note": "Greek · 25 min · effort 2",
+                    "tags": [
+                        "Greek"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "restaurants",
+            "name": "Restaurants",
+            "icon": "🍽️",
+            "group": "food & drinks",
+            "hidden": false,
+            "principles": [
+                {
+                    "title": "The allergy comes first",
+                    "body": "I'm severely allergic to peanuts and tree nuts, and the risk depends on how a kitchen uses nuts rather than what's on the menu. Sichuan, Thai, Chinese, mole, pesto, romesco and pastry programs are high risk. Sushi, barbecue, pizza and burgers are low risk. Tasting menus need a call ahead.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "My ratings are generous, so read them against each other",
+                    "body": "The median across my visits is 8.1 out of 10. A 7.5 is a real endorsement and not a shrug, 9.5 and up is exceptional, and below about 5.4 means I didn't enjoy it.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Specialists beat generalists",
+                    "body": "This is the strongest pattern in my data. Places that do one thing rate well at every price, and broad menus that try to cover several cuisines rate badly, without exception.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Price doesn't predict how much I like a place",
+                    "body": "Cheap places and expensive places average about the same for me, and the three most expensive meals I've had are the best-rated group. My objection is never the bill, it's a weak ratio of quality to price.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Plant-based comfort food is my most reliable category",
+                    "body": "Vegetarian and vegan places are my top two categories. The ones I love cook rich comfort food, not salads.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Chef-driven cooking is the lane I want to explore",
+                    "body": "Every ambitious single-vision kitchen I've been to sits at the top of my list. Vegetable-forward fine dining is the sweet spot, and it's something I'm actively trying to do more of.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Drinks are a bonus, never a substitute",
+                    "body": "Bars with a real kitchen do well with me. Bars where the food is an afterthought are some of the worst entries I have.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Explore cheap, exploit expensive",
+                    "body": "Under $30 a person, a miss costs nothing, so I should try new things freely. Above $50, I get maybe three shots a year, so those should go to places I'm confident in, spread across the seasons.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Closer is better",
+                    "body": "I live in Columbia Heights, so Petworth, Mt. Pleasant, Adams Morgan, U Street, Shaw and the green/yellow line come first. Up to about 30 minutes by Metro is fine, but I'd rather exhaust the neighborhood.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "What actually earns a top score is the food",
+                    "body": "Specifically a standout dish that nowhere else does. A beautiful room won't rescue mediocre food, and a plain room costs a great kitchen nothing.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "I should write down the season, not just the date",
+                    "body": "The kitchens at the top of my list rewrite their menus with the season, so an undated 9.8 is really a rating of a menu that doesn't exist anymore.",
+                    "authorship": "claude"
+                }
+            ],
+            "liked": [
+                {
+                    "name": "Oyster Oyster",
+                    "note": "10 · American · Washington · Vegetable tasting menu",
+                    "tags": [
+                        "American"
+                    ]
+                },
+                {
+                    "name": "Terry Black's Barbecue",
+                    "note": "10 · Barbecue · Dallas",
+                    "tags": [
+                        "Barbecue"
+                    ]
+                },
+                {
+                    "name": "YELLOW Georgetown",
+                    "note": "9.9 · Palestinian · Washington",
+                    "tags": [
+                        "Palestinian"
+                    ]
+                },
+                {
+                    "name": "Ellie Bird",
+                    "note": "9.9 · American · Falls Church · American / Asian fusion, chef-driven",
+                    "tags": [
+                        "American"
+                    ]
+                },
+                {
+                    "name": "Love, Makoto",
+                    "note": "9.8 · Japanese · Washington · Omakase",
+                    "tags": [
+                        "Japanese"
+                    ]
+                },
+                {
+                    "name": "Blue Duck Tavern",
+                    "note": "9.8 · American · Washington · Refined American",
+                    "tags": [
+                        "American"
+                    ]
+                },
+                {
+                    "name": "Monster Vegan",
+                    "note": "9.8 · Vegan · Philadelphia · Plant-based comfort food",
+                    "tags": [
+                        "Vegan"
+                    ]
+                },
+                {
+                    "name": "Hot Lola's",
+                    "note": "9.7 · Fried Chicken · Arlington · One-dish Sichuan-style counter; the allergy exception",
+                    "tags": [
+                        "Fried Chicken"
+                    ]
+                },
+                {
+                    "name": "Kajiken Ramen Falls Church",
+                    "note": "9.7 · Japanese · Falls Church · Abura soba specialist",
+                    "tags": [
+                        "Japanese"
+                    ]
+                },
+                {
+                    "name": "Andy's Pizza Fairfax",
+                    "note": "9.6 · Pizza · Fairfax",
+                    "tags": [
+                        "Pizza"
+                    ]
+                },
+                {
+                    "name": "Tomo Sushi & Ramen",
+                    "note": "9.6 · Japanese · Philadelphia",
+                    "tags": [
+                        "Japanese"
+                    ]
+                },
+                {
+                    "name": "Meokja Meokja",
+                    "note": "9.5 · Korean BBQ · Fairfax",
+                    "tags": [
+                        "Korean BBQ"
+                    ]
+                },
+                {
+                    "name": "Pho 75",
+                    "note": "9.5 · Vietnamese · Arlington · Pho specialist; hold the peanut garnish",
+                    "tags": [
+                        "Vietnamese"
+                    ]
+                },
+                {
+                    "name": "Emmy Squared Pizza: Old Town",
+                    "note": "9.5 · Pizza · Alexandria",
+                    "tags": [
+                        "Pizza"
+                    ]
+                },
+                {
+                    "name": "DC Vegan",
+                    "note": "9.4 · Vegetarian · Washington",
+                    "tags": [
+                        "Vegetarian"
+                    ]
+                },
+                {
+                    "name": "North Park Beer Company - Bankers Hill",
+                    "note": "9.4 · Bar Food · San Diego · Best brewery kitchen in the set",
+                    "tags": [
+                        "Bar Food"
+                    ]
+                },
+                {
+                    "name": "Sen Organic Small Plate",
+                    "note": "9.3 · French · Richmond",
+                    "tags": [
+                        "French"
+                    ]
+                },
+                {
+                    "name": "Little Donna's",
+                    "note": "9.3 · American · Baltimore",
+                    "tags": [
+                        "American"
+                    ]
+                },
+                {
+                    "name": "El Chingon Philly",
+                    "note": "9.3 · Mexican · Philadelphia",
+                    "tags": [
+                        "Mexican"
+                    ]
+                },
+                {
+                    "name": "Black Salt & Black Sugar",
+                    "note": "9.2 · Burgers · Falls Church",
+                    "tags": [
+                        "Burgers"
+                    ]
+                },
+                {
+                    "name": "Sushi Cho",
+                    "note": "9.1 · Japanese · Fairfax",
+                    "tags": [
+                        "Japanese"
+                    ]
+                },
+                {
+                    "name": "Tortas Y Tacos La Chiquita III",
+                    "note": "9.1 · Mexican · Arlington · Counter service",
+                    "tags": [
+                        "Mexican"
+                    ]
+                },
+                {
+                    "name": "Ambar Clarendon",
+                    "note": "8.8 · Bosnian · Arlington",
+                    "tags": [
+                        "Bosnian"
+                    ]
+                },
+                {
+                    "name": "Sushi By Bou - L'Enfant Plaza",
+                    "note": "8.8 · Sushi · Washington",
+                    "tags": [
+                        "Sushi"
+                    ]
+                },
+                {
+                    "name": "Medium Rare",
+                    "note": "8.7 · Steakhouse · Washington · Single-dish specialist",
+                    "tags": [
+                        "Steakhouse"
+                    ]
+                },
+                {
+                    "name": "Hong Kong Pearl Seafood Restaurant",
+                    "note": "8.7 · Dim Sum · Falls Church",
+                    "tags": [
+                        "Dim Sum"
+                    ]
+                },
+                {
+                    "name": "Galaxy Hut",
+                    "note": "8.6 · Vegan · Arlington · A bar with a real kitchen",
+                    "tags": [
+                        "Vegan"
+                    ]
+                },
+                {
+                    "name": "Puzukan Tan Korean Grill",
+                    "note": "8.6 · Korean · Falls Church",
+                    "tags": [
+                        "Korean"
+                    ]
+                },
+                {
+                    "name": "Kramers",
+                    "note": "8.6 · Coffee Shop · Washington · The only coffee entry",
+                    "tags": [
+                        "Coffee Shop"
+                    ]
+                },
+                {
+                    "name": "Spacebar",
+                    "note": "8.5 · Sandwiches · Falls Church · A bar with a real kitchen",
+                    "tags": [
+                        "Sandwiches"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "snacks",
+            "name": "Snacks",
+            "icon": "🍿",
+            "group": "food & drinks",
+            "hidden": false,
+            "principles": [
+                {
+                    "title": "I think what I want in a snack is crunch, savory over sweet, and nothing that coats my hands",
+                    "body": "Early guess. I haven't tracked enough snacks to be sure.",
+                    "authorship": "claude"
+                }
+            ],
+            "liked": [
+                {
+                    "name": "LesserEvil Moonions, Hyperspace Hot Onion",
+                    "note": "Onion-ring shaped corn puffs. Funyuns, but with a real spice blend behind it. Vegan, gluten free, made with avocado oil.",
+                    "tags": [
+                        "Corn puffs"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "tea",
+            "name": "Tea",
+            "icon": "🍵",
+            "group": "food & drinks",
+            "hidden": false,
+            "principles": [
+                {
+                    "title": "Bitter yes, drying no",
+                    "body": "The one real tasting note I've written about tea asks for more earthy bitterness in a matcha, and my complaint about black tea is the dry mouth, not the taste. Same as espresso over pour over and white wine over red. One rule covers all four drinks.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Fruit yes, flowers no",
+                    "body": "I like jasmine tea but it tips over into perfume for me. The smells I've written down loving are newspaper, sharpie, coffee brewing, a fresh IPA, orange oil and white rice: sharp, toasted, citrusy things and not one flower.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Tea is already a party format for me",
+                    "body": "\"Teas and Tees\": try different teas while everyone wears a silly graphic tee. Tea entered my notes as an event before it entered as a drink.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Track the dry mouth separately from the taste",
+                    "body": "One column for bitterness, one for drying. If they were the same thing I wouldn't need this page.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "There are cheap ways to lower the astringency before giving up on a tea",
+                    "body": "Brew cooler and shorter, put milk in black tea, pick roasted teas over raw ones within a category, and pick teas with enough umami to mask it, like sencha or gyokuro.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "The jasmine problem is probably a dose problem",
+                    "body": "Cheap jasmine tea is sprayed with flavoring rather than scented with blossoms, and the \"imperial\" grades are scented seven-plus rounds. Fewer rounds, brewed cooler and shorter, might be the jasmine I actually like.",
+                    "authorship": "claude"
+                }
+            ],
+            "liked": [
+                {
+                    "name": "Green tea",
+                    "note": "Preferred to black; the anchor everything is tasted against",
+                    "tags": [
+                        "Green"
+                    ]
+                },
+                {
+                    "name": "Jasmine tea",
+                    "note": "Liked, but it can go too floral and perfumey",
+                    "tags": [
+                        "Green",
+                        "Scented"
+                    ]
+                },
+                {
+                    "name": "Matcha",
+                    "note": "Wants more earthy bitterness, not less",
+                    "tags": [
+                        "Green"
+                    ]
+                },
+                {
+                    "name": "Ginger and Peach Tea Mocktail",
+                    "note": "Published recipe; tea inside a drink",
+                    "tags": [
+                        "Drink"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "wine",
+            "name": "Wine",
+            "icon": "🍷",
+            "group": "food & drinks",
+            "hidden": false,
+            "principles": [
+                {
+                    "title": "I prefer white wine to red",
+                    "body": "I've said this twice, years apart, so I think it's a real preference. But I've never named a red bottle I disliked, so it's a preference and not a rule.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Tannin is the thing I'm avoiding, not redness",
+                    "body": "The dry mouth I get from black tea is the same sensation from the same mechanism, so I'm fairly confident tannin is the axis. That doesn't rule out low-tannin reds like Beaujolais or a cool-climate Pinot Noir, which I still haven't tried.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Acidity and body are the axes I'd rate on",
+                    "body": "Sauvignon Blanc is my reference point for acidity and Chardonnay for weight and texture. I haven't actually tested either against a bottle I drank and wrote down.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Fruit, not flowers",
+                    "body": "The same rule as tea. The wines everyone recommends to someone who likes Sauvignon Blanc and wants \"more aromatic\" (Gewürztraminer, Muscat, Torrontés, Viognier) are probably the wine version of the jasmine I already don't like. Albariño, Vermentino and Chenin are fruit and should be safe.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "My beer data makes a prediction about wine",
+                    "body": "My favorite beers cluster on New Zealand hops, which get described with the same words as Marlborough Sauvignon Blanc: gooseberry, passionfruit, cut grass. So a Marlborough should land for me and a Loire Sancerre should land a bit less.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Pick a rating scale before rating anything",
+                    "body": "Beer is out of 5 and dining is out of 10. If I don't pick one now, the bottles I've logged just stay rows without a number.",
+                    "authorship": "claude"
+                }
+            ],
+            "liked": [
+                {
+                    "name": "Sauvignon Blanc",
+                    "note": "Loved; the acidity reference",
+                    "tags": [
+                        "White"
+                    ]
+                },
+                {
+                    "name": "Chardonnay",
+                    "note": "Loved; the body reference",
+                    "tags": [
+                        "White"
+                    ]
+                },
+                {
+                    "name": "Aveleda Fonte, Vinho Verde 2024",
+                    "note": "Owned. Light, crisp, slightly fizzy. My acidity axis with no body and no tannin; the baseline bottle.",
+                    "tags": [
+                        "White",
+                        "Owned"
+                    ]
+                },
+                {
+                    "name": "Bojo do Luar Luiza pét-nat",
+                    "note": "Owned. 80% Espadeiro on skins for three days: the tannin question, asked gently.",
+                    "tags": [
+                        "Rosé",
+                        "Owned"
+                    ]
+                },
+                {
+                    "name": "Acolytes by OLG Chardonnay 2024",
+                    "note": "Owned. Leads with white jasmine and orange blossom, so it tests the floral rule and the body axis at once.",
+                    "tags": [
+                        "White",
+                        "Owned"
+                    ]
+                },
+                {
+                    "name": "Cruz Alta Reserve Malbec 2024",
+                    "note": "Owned. Full-tannin oaked red in a house where red is ruled out twice. Drink last, with food.",
+                    "tags": [
+                        "Red",
+                        "Owned"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "anime",
+            "name": "Anime",
+            "icon": "👺",
+            "group": "media",
+            "hidden": false,
+            "principles": [
+                {
+                    "title": "I like shows where a rule-set does the work",
+                    "body": "My favorites are dense with shows built on some legible system: a game that decides judgment, a procedure, a quiz, romance run as a war game, rebuilding civilization in order. The plot delivers the theme but the structure is what carries the meaning.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "What I need is symmetry, not stakes",
+                    "body": "The first arc of Death Note is genuinely good because it's a pure logic puzzle where both sides are legible. Once you lose the symmetry it's just Light winning, and that isn't interesting. The death note works better as a constraint than as a power.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Sincere, not mean",
+                    "body": "Mob Psycho, Saiki K, Aoyama-kun, Tanaka-kun, Senko-san, Nanbaka. The dealbreaker for me is a show being mean or hollow, not it being unironic. It's the same filter I use for YouTube.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "I've seen the long shonen, but I don't love them",
+                    "body": "Naruto, One Piece, Bleach, Demon Slayer, My Hero Academia, Hunter x Hunter and Tokyo Ghoul are all catalogued in a separate tier from the favorites. Jujutsu Kaisen is the one long shonen that actually made it.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Isekai works for me when the world has mechanics",
+                    "body": "Slime, Ascendance of a Bookworm, Log Horizon, Cautious Hero, Villainess. Each one is a system or a parody of the rules, not a power fantasy.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Sports is one of my main lanes, and my old lists undersold it",
+                    "body": "My tier lists stopped updating around 2021. My actual scores have Run with the Wind and Blue Lock at 10, Burning Kabaddi at 9, Yuri on Ice and Kuroko at 8, and I liked Aoashi. It's one of the strongest lanes I have.",
+                    "authorship": "claude"
+                }
+            ],
+            "liked": [
+                {
+                    "name": "Death Parade",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Psychological"
+                    ]
+                },
+                {
+                    "name": "ID:Invaded",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Mystery",
+                        "Psychological"
+                    ]
+                },
+                {
+                    "name": "The Promised Neverland (S1)",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Psychological",
+                        "Mystery"
+                    ]
+                },
+                {
+                    "name": "Erased",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Mystery"
+                    ]
+                },
+                {
+                    "name": "Balance: Unlimited",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Mystery"
+                    ]
+                },
+                {
+                    "name": "Kaguya-sama: Love is War",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Romance"
+                    ]
+                },
+                {
+                    "name": "Your Lie in April",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Romance"
+                    ]
+                },
+                {
+                    "name": "Science Fell in Love, So I Tried to Prove It",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Romance"
+                    ]
+                },
+                {
+                    "name": "Rascal Does Not Dream of Bunny Girl Senpai",
+                    "note": "Certified Fresh",
+                    "tags": []
+                },
+                {
+                    "name": "Mob Psycho 100",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Action",
+                        "Comedy"
+                    ]
+                },
+                {
+                    "name": "Assassination Classroom",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Action",
+                        "Comedy"
+                    ]
+                },
+                {
+                    "name": "Dr. Stone",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Action",
+                        "Comedy"
+                    ]
+                },
+                {
+                    "name": "Kill la Kill",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Action",
+                        "Comedy"
+                    ]
+                },
+                {
+                    "name": "Clean Freak! Aoyama-kun",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Comedy"
+                    ]
+                },
+                {
+                    "name": "Devilman Crybaby",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Action"
+                    ]
+                },
+                {
+                    "name": "Akudama Drive",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Action"
+                    ]
+                },
+                {
+                    "name": "DECA-DENCE",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Action"
+                    ]
+                },
+                {
+                    "name": "Jujutsu Kaisen",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Action"
+                    ]
+                },
+                {
+                    "name": "Tower of God",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Action"
+                    ]
+                },
+                {
+                    "name": "God of Highschool",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Action"
+                    ]
+                },
+                {
+                    "name": "That Time I Got Reincarnated as a Slime",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Isekai",
+                        "Action",
+                        "Comedy"
+                    ]
+                },
+                {
+                    "name": "Ascendance of a Bookworm",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Isekai"
+                    ]
+                },
+                {
+                    "name": "No Game No Life",
+                    "note": "Certified Fresh",
+                    "tags": []
+                },
+                {
+                    "name": "Kuroko's Basketball",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Sports"
+                    ]
+                },
+                {
+                    "name": "Fastest Finger First",
+                    "note": "Certified Fresh",
+                    "tags": [
+                        "Slice of Life"
+                    ]
+                },
+                {
+                    "name": "Run with the Wind",
+                    "note": "MyAnimeList 10",
+                    "tags": [
+                        "Sports"
+                    ]
+                },
+                {
+                    "name": "Blue Lock",
+                    "note": "MyAnimeList 10",
+                    "tags": [
+                        "Sports"
+                    ]
+                },
+                {
+                    "name": "Burning Kabaddi",
+                    "note": "MyAnimeList 9",
+                    "tags": [
+                        "Sports"
+                    ]
+                },
+                {
+                    "name": "Aoashi",
+                    "note": "Watched and liked",
+                    "tags": [
+                        "Sports"
+                    ]
+                },
+                {
+                    "name": "The Helpful Fox Senko-san",
+                    "note": "Underrated",
+                    "tags": [
+                        "Slice of Life"
+                    ]
+                },
+                {
+                    "name": "Tanaka-kun is Always Listless",
+                    "note": "Underrated",
+                    "tags": [
+                        "Slice of Life",
+                        "Comedy"
+                    ]
+                },
+                {
+                    "name": "Love is Hard for Otaku",
+                    "note": "Underrated",
+                    "tags": [
+                        "Romance",
+                        "Slice of Life",
+                        "Comedy"
+                    ]
+                },
+                {
+                    "name": "Nanbaka",
+                    "note": "Underrated",
+                    "tags": [
+                        "Comedy"
+                    ]
+                },
+                {
+                    "name": "Maid-sama",
+                    "note": "Underrated",
+                    "tags": [
+                        "Romance"
+                    ]
+                },
+                {
+                    "name": "Yona Princess of the Dawn",
+                    "note": "Underrated",
+                    "tags": []
+                },
+                {
+                    "name": "Kakegurui",
+                    "note": "Underrated",
+                    "tags": []
+                },
+                {
+                    "name": "Devil's a Part-Timer",
+                    "note": "Underrated",
+                    "tags": []
+                },
+                {
+                    "name": "Magi: Labyrinth of Magic",
+                    "note": "Underrated",
+                    "tags": []
+                },
+                {
+                    "name": "Akame ga Kill",
+                    "note": "Underrated",
+                    "tags": []
+                },
+                {
+                    "name": "Log Horizon",
+                    "note": "Underrated",
+                    "tags": [
+                        "Isekai"
+                    ]
+                },
+                {
+                    "name": "One Punch Man",
+                    "note": "Fun to watch",
+                    "tags": []
+                },
+                {
+                    "name": "The Disastrous Life of Saiki K",
+                    "note": "Fun to watch",
+                    "tags": [
+                        "Comedy"
+                    ]
+                },
+                {
+                    "name": "My Next Life as a Villainess",
+                    "note": "Fun to watch",
+                    "tags": [
+                        "Isekai"
+                    ]
+                },
+                {
+                    "name": "Cautious Hero",
+                    "note": "Fun to watch",
+                    "tags": [
+                        "Isekai"
+                    ]
+                },
+                {
+                    "name": "Food Wars",
+                    "note": "Fun to watch",
+                    "tags": []
+                },
+                {
+                    "name": "How Heavy are the Dumbbells You Lift?",
+                    "note": "Fun to watch",
+                    "tags": []
+                }
+            ]
+        },
+        {
+            "key": "books",
+            "name": "Books",
+            "icon": "📚",
+            "group": "media",
+            "hidden": false,
+            "principles": [
+                {
+                    "title": "The test: is something unstable underneath, or is the writing an ornament on a frame I already know?",
+                    "body": "Piranesi passed because the unreliability is a real epistemics problem and not a trick. Chess Story passed because the frame narrative does work. The Housekeeper and the Professor passed because the math is woven in rather than decorative.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "It's not about plain prose and it's not about difficulty",
+                    "body": "Dense prose is fine whenever the style is load-bearing: Lispector, Bachmann, Adler and Kavan all landed and those sentences are heavy. What fails is a known situation with good writing laid over the top: a catalogue, a boarding school, an affair, a man reassessing his youth.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "If a famous film exists, I'll watch it instead",
+                    "body": "So I shouldn't queue the book. This removed Silence, Roadside Picnic and Small Things Like These.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Quiet historical realism doesn't land for me",
+                    "body": "Even when the moral content is strong.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "The shelf label predicts nothing",
+                    "body": "YA, translated, genre and literary are all eligible.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "I have aphantasia, so I bounce off lush visual description",
+                    "body": "I can't visualize, so books that lean on purple prose lose me. Good prose is nice but not required. (Visual richness in film is a completely different story.)",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "I don't read YA, I read books where the structure carries the idea",
+                    "body": "And some of those are shelved as YA, which tells you about the shelf and not the book. Prestige adult fiction installs unearned machinery constantly (the marriage plot, the late trauma reveal) and gets the benefit of the doubt because of the shelf.",
+                    "authorship": "claude"
+                }
+            ],
+            "liked": [
+                {
+                    "name": "Piranesi",
+                    "note": "The unreliability is a real epistemics problem, not a trick",
+                    "tags": []
+                },
+                {
+                    "name": "Chess Story",
+                    "note": "The frame narrative does work; short, plain, rated 5",
+                    "tags": []
+                },
+                {
+                    "name": "The Housekeeper and the Professor",
+                    "note": "The math is woven in, not decorative",
+                    "tags": []
+                },
+                {
+                    "name": "I Who Have Never Known Men",
+                    "note": "Short, plain, rated 5",
+                    "tags": []
+                },
+                {
+                    "name": "Little Brother / Homeland",
+                    "note": "Cory Doctorow. Real cryptography, real civil-liberties argument. The politics is the plot.",
+                    "tags": [
+                        "Smart YA"
+                    ]
+                },
+                {
+                    "name": "Gleanings",
+                    "note": "Shusterman. The Scythe book with no romance engine.",
+                    "tags": [
+                        "Smart YA"
+                    ]
+                },
+                {
+                    "name": "Insignia",
+                    "note": "S.J. Kincaid",
+                    "tags": [
+                        "Smart YA"
+                    ]
+                },
+                {
+                    "name": "The Compound",
+                    "note": "S.A. Bodeen. One premise, tightly built.",
+                    "tags": [
+                        "Smart YA"
+                    ]
+                },
+                {
+                    "name": "Numbers",
+                    "note": "Rachel Ward",
+                    "tags": [
+                        "Smart YA"
+                    ]
+                },
+                {
+                    "name": "iBoy",
+                    "note": "Kevin Brooks",
+                    "tags": [
+                        "Smart YA"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "film",
+            "name": "Film",
+            "icon": "🎬",
+            "group": "media",
+            "hidden": false,
+            "principles": [
+                {
+                    "title": "I already wrote the manifesto, and I still agree with it",
+                    "body": "A good movie uses its formal elements to make us feel something or think about something in a new way. I love movies that could not be anything else other than a movie. Everything else on this page is really just evidence for that.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "I don't see narrative as the point of film, mostly as a means to an end",
+                    "body": "Plot is a thematic delivery mechanism. When I write about a movie I love I tend to name the obvious theme and then set it aside for the layer under it: Parasite is about the vertical staging, The Menu is about the death of craft, and the multiverse is the least interesting part of Everything Everywhere.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "I like slow cinema, but there's a limit",
+                    "body": "You wouldn't get mad at a poem for not developing characters, but you would be a bit peeved if nothing of import is happening. Jeanne Dielman is the exact floor: I understand what makes it formally excellent, but I can't separate the boredom from my rating.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "My scale runs high, so read it relatively",
+                    "body": "My average is about 3.9 out of 5. A 3.5 is a shrug for me. 4.5 and 5 are the real endorsements.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Some things I look for: slice-of-life, the surreal and absurd, love and connection, and dialogue-heavy walk-and-talks",
+                    "body": "Those are the four I named in the essay. Two of my most recent fives are documentaries, which I didn't name, so I probably owe the essay a fifth bullet.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Structural comedy and satire",
+                    "body": "Parasite, The Menu, Palm Springs. I put satire in my stated preferences and then left it out of the essay.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "I watch the bottom of my favorite directors list and neglect the top",
+                    "body": "Bergman, Linklater and Wes Anderson are easy to find, so they get watched. Hamaguchi, Celine Song and Roy Andersson are at the top of the list with almost no recent record, which is backwards.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Repertory screenings and 35mm are the kind of event I most want to go to",
+                    "body": "Suns Cinema and Rhizome are the venues I rate highest, and Suns is about nine blocks from me with no recorded visit.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "My DVD shelf doesn't match my taste",
+                    "body": "It's a 2000s household shelf, not a collection. I say I love video stores and physical media, but the discs I actually own are inherited.",
+                    "authorship": "claude"
+                }
+            ],
+            "liked": [
+                {
+                    "name": "Perfect Days",
+                    "note": "5 · slice-of-life anchor",
+                    "tags": [
+                        "Slice of life"
+                    ]
+                },
+                {
+                    "name": "Yi Yi",
+                    "note": "4.5 · I was waiting for something to happen before I realized it was already happening",
+                    "tags": [
+                        "Slice of life"
+                    ]
+                },
+                {
+                    "name": "Petite Maman",
+                    "note": "4.5",
+                    "tags": [
+                        "Slice of life"
+                    ]
+                },
+                {
+                    "name": "Everything Everywhere All at Once",
+                    "note": "5 · the bagel is a better nihilism image than most films manage",
+                    "tags": [
+                        "Surreal"
+                    ]
+                },
+                {
+                    "name": "Beyond the Infinite Two Minutes",
+                    "note": "5",
+                    "tags": [
+                        "Surreal"
+                    ]
+                },
+                {
+                    "name": "Hundreds of Beavers",
+                    "note": "5",
+                    "tags": [
+                        "Surreal"
+                    ]
+                },
+                {
+                    "name": "The Worst Person in the World",
+                    "note": "5",
+                    "tags": [
+                        "Love and connection"
+                    ]
+                },
+                {
+                    "name": "Before Midnight",
+                    "note": "5",
+                    "tags": [
+                        "Love and connection",
+                        "Walk-and-talk"
+                    ]
+                },
+                {
+                    "name": "Scenes from a Marriage",
+                    "note": "5",
+                    "tags": [
+                        "Love and connection"
+                    ]
+                },
+                {
+                    "name": "My Dinner with Andre",
+                    "note": "5",
+                    "tags": [
+                        "Walk-and-talk"
+                    ]
+                },
+                {
+                    "name": "The End of the Tour",
+                    "note": "4.5",
+                    "tags": [
+                        "Walk-and-talk"
+                    ]
+                },
+                {
+                    "name": "Before Sunset",
+                    "note": "4.5",
+                    "tags": [
+                        "Walk-and-talk"
+                    ]
+                },
+                {
+                    "name": "Parasite",
+                    "note": "5 · genre as a delivery mechanism",
+                    "tags": [
+                        "Satire"
+                    ]
+                },
+                {
+                    "name": "The Menu",
+                    "note": "5 · about the death of craft under money",
+                    "tags": [
+                        "Satire"
+                    ]
+                },
+                {
+                    "name": "Palm Springs",
+                    "note": "5 · two of them in the loop, so it's about being stuck together",
+                    "tags": [
+                        "Satire"
+                    ]
+                },
+                {
+                    "name": "Columbus",
+                    "note": "5 · a rare film where I understood most of the artistic choices",
+                    "tags": [
+                        "Slice of life"
+                    ]
+                },
+                {
+                    "name": "Secret Mall Apartment",
+                    "note": "5",
+                    "tags": [
+                        "Documentary"
+                    ]
+                },
+                {
+                    "name": "Fiume o Morte!",
+                    "note": "5",
+                    "tags": [
+                        "Documentary"
+                    ]
+                },
+                {
+                    "name": "Goodbye, Dragon Inn",
+                    "note": "5 · a film about watching films in an empty cinema",
+                    "tags": [
+                        "Slow cinema"
+                    ]
+                },
+                {
+                    "name": "Ghost World",
+                    "note": "5",
+                    "tags": [
+                        "Deadpan"
+                    ]
+                },
+                {
+                    "name": "Blue Heron",
+                    "note": "5",
+                    "tags": [
+                        "Slow cinema"
+                    ]
+                },
+                {
+                    "name": "The Love That Remains",
+                    "note": "5",
+                    "tags": [
+                        "Slow cinema"
+                    ]
+                },
+                {
+                    "name": "A Useful Ghost",
+                    "note": "5",
+                    "tags": []
+                },
+                {
+                    "name": "The Feeling That the Time for Doing Something Has Passed",
+                    "note": "5",
+                    "tags": []
+                },
+                {
+                    "name": "Blue Giant",
+                    "note": "4.5",
+                    "tags": [
+                        "Animation"
+                    ]
+                },
+                {
+                    "name": "The Grand Budapest Hotel",
+                    "note": "4.5",
+                    "tags": [
+                        "Wes Anderson"
+                    ]
+                },
+                {
+                    "name": "Moonrise Kingdom",
+                    "note": "4.5",
+                    "tags": [
+                        "Wes Anderson"
+                    ]
+                },
+                {
+                    "name": "The Seventh Seal",
+                    "note": "4.5",
+                    "tags": [
+                        "Bergman"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "music",
+            "name": "Music",
+            "icon": "🎧",
+            "group": "media",
+            "hidden": false,
+            "principles": [
+                {
+                    "title": "One principle across all of it: immersion",
+                    "body": "Production matters to me because production is what builds immersion, and a world matters because a world is something you can be inside. It's also why Rhizome rates so highly and why a drone all-nighter appeals: being in the room is the medium.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Most of my listening is the default, and the occasions are departures from it",
+                    "body": "Bladee, Adrianne Lenker and most of my play counts are just what's on. If I ever build a recommender it should only fire on the occasions, because suggesting into the default is how a feed starts manufacturing its own evidence.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Chill, winding up",
+                    "body": "Morning-shaped but not clock-bound. My language budget is still intact, so lyrics are welcome. Vince Guaraldi, Lenker's songs, Dana and Alden.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Chill, winding down",
+                    "body": "Toward rest, ends the day. Full attention but the words are gone, so it's usually jazz or instrumental. \"Up and down\" beats \"morning and night\" because a wind-down can happen at 4pm after a bad day, and the direction explains why lyrics become load.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Catharsis, slow",
+                    "body": "After stress, and it's release rather than accompaniment. Long songs, low tunings, sink in and stay. The duration is the point, and it asks for an hour I have to actually have.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Catharsis, fast",
+                    "body": "Ninety-second songs and twenty-minute records, over before I've settled. It fits the gap after work, which is probably why the stress trigger lands here more often, since stress rarely leaves an hour.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Hype",
+                    "body": "Goes hard. Rap, screamo, electronic. The words are there but delivered as force, not parsed as sentences.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Presence",
+                    "body": "When I'm too tired to listen to music but still want something on: brain-tired, mid-day, between two things. This isn't the far end of winding down, because winding down ends the day and this holds it open. It's triggered by position rather than mood, which means you could detect it from a calendar.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Company",
+                    "body": "Someone else is in the room. These are the ones you don't have to explain to anybody: the Cranberries, Lorde, Tame Impala, Chappell Roan. Not a mood at all, a third axis next to attention and language.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Wistful is a quality that crosses occasions, not an occasion",
+                    "body": "Longing for ordinary time while it passes. Bladee's 333, Duster, quannnic, Snail Mail, Joji. My film and TV preferences already say \"slice of life,\" which is the wistfulness genre; I named it on the film side years before I had a word for it in music.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Genre doesn't map to occasion",
+                    "body": "I've had to kill this idea four times: Bladee's 333 versus the rest of Bladee, screamo split between hype and catharsis, \"instrumental\" split between presence and wind-down, and drone the same way.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "I rate every film and almost no music",
+                    "body": "608 films, 608 rated. 41,061 scrobbles, zero verdicts. Rating forces a position; scrobbling only records that I was in the room. The fix is instrumentation (the timestamps already exist), not trying to make music behave like film.",
+                    "authorship": "claude"
+                }
+            ],
+            "liked": [
+                {
+                    "name": "Bladee",
+                    "note": "Default; 333 is the wistful anchor",
+                    "tags": [
+                        "Default",
+                        "Wistful"
+                    ]
+                },
+                {
+                    "name": "Adrianne Lenker, songs",
+                    "note": "Default and wind up; the maximum of language load",
+                    "tags": [
+                        "Default",
+                        "Wind up"
+                    ]
+                },
+                {
+                    "name": "Vince Guaraldi, It's The Great Pumpkin, Charlie Brown",
+                    "note": "",
+                    "tags": [
+                        "Wind up"
+                    ]
+                },
+                {
+                    "name": "Dana and Alden, Quiet Music For Young People",
+                    "note": "",
+                    "tags": [
+                        "Wind up"
+                    ]
+                },
+                {
+                    "name": "Alabaster DePlume, To Cy & Lee: Instrumentals Vol. 1",
+                    "note": "",
+                    "tags": [
+                        "Wind down"
+                    ]
+                },
+                {
+                    "name": "Danish String Quartet, Last Leaf",
+                    "note": "",
+                    "tags": [
+                        "Wind down"
+                    ]
+                },
+                {
+                    "name": "Felix Rösch, Piano",
+                    "note": "",
+                    "tags": [
+                        "Wind down"
+                    ]
+                },
+                {
+                    "name": "Ragana, Desolation's Flower",
+                    "note": "",
+                    "tags": [
+                        "Catharsis: slow"
+                    ]
+                },
+                {
+                    "name": "Vile Creature, Glory Glory! Apathy Took Helm!",
+                    "note": "",
+                    "tags": [
+                        "Catharsis: slow"
+                    ]
+                },
+                {
+                    "name": "Have a Nice Life, Deathconsciousness",
+                    "note": "",
+                    "tags": [
+                        "Catharsis: slow"
+                    ]
+                },
+                {
+                    "name": "Big Brave, Vital",
+                    "note": "",
+                    "tags": [
+                        "Catharsis: slow"
+                    ]
+                },
+                {
+                    "name": "Ostraca, Enemy",
+                    "note": "",
+                    "tags": [
+                        "Catharsis: fast"
+                    ]
+                },
+                {
+                    "name": "Orchid, Chaos Is Me",
+                    "note": "",
+                    "tags": [
+                        "Catharsis: fast"
+                    ]
+                },
+                {
+                    "name": "Foxtails, fawn",
+                    "note": "",
+                    "tags": [
+                        "Catharsis: fast"
+                    ]
+                },
+                {
+                    "name": "Merchant Ships, I Want To Remember",
+                    "note": "",
+                    "tags": [
+                        "Catharsis: fast"
+                    ]
+                },
+                {
+                    "name": "Playboi Carti, Whole Lotta Red",
+                    "note": "",
+                    "tags": [
+                        "Hype"
+                    ]
+                },
+                {
+                    "name": "Sematary, Rainbow Bridge 3",
+                    "note": "",
+                    "tags": [
+                        "Hype"
+                    ]
+                },
+                {
+                    "name": "City Morgue, VOL 2: AS GOOD AS DEAD",
+                    "note": "",
+                    "tags": [
+                        "Hype"
+                    ]
+                },
+                {
+                    "name": "Crystal Castles, Crystal Castles",
+                    "note": "",
+                    "tags": [
+                        "Hype"
+                    ]
+                },
+                {
+                    "name": "Duster, Stratosphere",
+                    "note": "",
+                    "tags": [
+                        "Presence",
+                        "Wistful"
+                    ]
+                },
+                {
+                    "name": "Parannoul, After the Magic",
+                    "note": "",
+                    "tags": [
+                        "Presence"
+                    ]
+                },
+                {
+                    "name": "Alora Crucible, Oak Lace Apparition",
+                    "note": "",
+                    "tags": [
+                        "Presence"
+                    ]
+                },
+                {
+                    "name": "Wisp, If Not Winter",
+                    "note": "",
+                    "tags": [
+                        "Presence"
+                    ]
+                },
+                {
+                    "name": "The Cranberries, Everybody Else Is Doing It So Why Can't We?",
+                    "note": "",
+                    "tags": [
+                        "Company"
+                    ]
+                },
+                {
+                    "name": "Lorde, Melodrama",
+                    "note": "",
+                    "tags": [
+                        "Company"
+                    ]
+                },
+                {
+                    "name": "Tame Impala, Currents",
+                    "note": "",
+                    "tags": [
+                        "Company"
+                    ]
+                },
+                {
+                    "name": "Chappell Roan, The Rise and Fall of a Midwest Princess",
+                    "note": "",
+                    "tags": [
+                        "Company"
+                    ]
+                },
+                {
+                    "name": "quannnic, kenopsia",
+                    "note": "",
+                    "tags": [
+                        "Wistful"
+                    ]
+                },
+                {
+                    "name": "Your Arms Are My Cocoon, death of a rabbit",
+                    "note": "",
+                    "tags": [
+                        "Wistful"
+                    ]
+                },
+                {
+                    "name": "Snail Mail, Lush",
+                    "note": "",
+                    "tags": [
+                        "Wistful"
+                    ]
+                },
+                {
+                    "name": "Joji, BALLADS 1",
+                    "note": "",
+                    "tags": [
+                        "Wistful"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "youtube",
+            "name": "YouTube",
+            "icon": "📺",
+            "group": "media",
+            "hidden": false,
+            "principles": [
+                {
+                    "title": "Format as a vehicle, never as the punchline",
+                    "body": "Hot Ones, Actors on Actors, ODG and Interior Motives all use a gimmick to get somewhere real. Shows that stop at the gimmick don't land for me.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "I'm host-dependent, and picky about it",
+                    "body": "I'll follow a person with taste and warmth. I bounce off bro energy and bit-machines. This filter works faster than genre does.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Domestic space as a way into people",
+                    "body": "Never Too Small, benjiplant, Ariel Bissett, Interior Motives. Rooms as evidence about who lives in them.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Sincerity is fine",
+                    "body": "ODG is fully earnest and it works. Las Culturistas is ironic but affectionate. The dealbreaker is mean or hollow, not unironic.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "I have some interest in the machinery",
+                    "body": "Colin and Samir: how this stuff actually gets made.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Authored form, not narrative",
+                    "body": "This is the real organizing principle, and it's the same one as film. Interior Motives has no plot; it's a poem about how objects betray people. Never Too Small is entirely formal, the square footage is the meter. Good stories are still welcome, they're just not the criterion.",
+                    "authorship": "claude"
+                }
+            ],
+            "liked": [
+                {
+                    "name": "ODG",
+                    "note": "Korean; kids in conversation with adults",
+                    "tags": [
+                        "Sincere format"
+                    ]
+                },
+                {
+                    "name": "Interior Motives",
+                    "note": "Ben Mora",
+                    "tags": [
+                        "Homes"
+                    ]
+                },
+                {
+                    "name": "StraightioLab",
+                    "note": "",
+                    "tags": [
+                        "Comedy"
+                    ]
+                },
+                {
+                    "name": "Las Culturistas",
+                    "note": "",
+                    "tags": [
+                        "Comedy"
+                    ]
+                },
+                {
+                    "name": "benjiplant",
+                    "note": "",
+                    "tags": [
+                        "Homes"
+                    ]
+                },
+                {
+                    "name": "Paige Wassel",
+                    "note": "",
+                    "tags": [
+                        "Homes"
+                    ]
+                },
+                {
+                    "name": "Never Too Small",
+                    "note": "",
+                    "tags": [
+                        "Homes"
+                    ]
+                },
+                {
+                    "name": "Ariel Bissett",
+                    "note": "Now the 1850s farmhouse renovation",
+                    "tags": [
+                        "Homes"
+                    ]
+                },
+                {
+                    "name": "Hot Ones",
+                    "note": "",
+                    "tags": [
+                        "Format as vehicle"
+                    ]
+                },
+                {
+                    "name": "Actors on Actors",
+                    "note": "",
+                    "tags": [
+                        "Format as vehicle"
+                    ]
+                },
+                {
+                    "name": "HIVEMIND",
+                    "note": "",
+                    "tags": []
+                },
+                {
+                    "name": "Colin and Samir",
+                    "note": "",
+                    "tags": [
+                        "Machinery"
+                    ]
+                },
+                {
+                    "name": "ContraPoints",
+                    "note": "Thesis and theatricality, not story",
+                    "tags": [
+                        "Authored form"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "board-games",
+            "name": "Board Games",
+            "icon": "🀄",
+            "group": "playing",
+            "hidden": false,
+            "principles": [
+                {
+                    "title": "Do I make real decisions?",
+                    "body": "Flip 7 fails: one call, and then the deck decides the rest. Spot It fails: pure reflex.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Does losing say something about me?",
+                    "body": "If yes, skip it. Zero luck means the better player just wins. I used to apply this as \"no two-player duels,\" which was wrong; the real filter is low luck plus a result that reads as a verdict on you, and most of the duels I cut were abstracts, so the abstractness was doing the work.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Conflict is fine",
+                    "body": "Uno No Mercy, Monopoly Deal and Courtisans are the most aggressive games I own and all three are favorites. Chaotic, funny screwage is welcome. A demonstration of who plays better is not. Nobody loses Uno because they're worse at Uno.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "\"Take that\" is the best predictor of whether I'll like a game",
+                    "body": "Four owned, three are favorites. Courtisans adds the refinement of a hidden agenda: you're targeting people while concealing what you want.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "There are two modes, and both are real",
+                    "body": "Quiet: dense decisions, low interaction (Sagrada, Harmonies, Wyrmspan, Inkwell, and co-ops like Hanabi, Sky Team and Codenames). Loud: chaotic interactive fillers (Uno No Mercy, Monopoly Deal, Courtisans, and the riffing party games).",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "The collection should also bring new people in",
+                    "body": "This is a separate goal from my own taste, and the two disagree in useful ways. Spot It and Flip 7 are two of my lowest-rated games and two of the best onboarding tools I own. Spirit Island is the best thing to buy and one of the worst first games.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "What makes a gateway game",
+                    "body": "Rules you can teach in under five minutes, a short first play, familiar hooks like cards or words or dice, no elimination, scales to whoever shows up, and cooperative beats competitive, because a newbie can be carried without it reading as losing.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Aesthetics are a hard filter, not a tiebreak",
+                    "body": "My shelf is uniformly bright, warm and illustrated. Zero grim, zero muted, zero horror. Grim or brown or horror art is a veto no matter how well the game screens on everything else.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Robust versus group-contingent",
+                    "body": "Courtisans, Uno No Mercy and Monopoly Deal work with whoever's there. Poetry for Neanderthals and Hot Streak are the two performance games and the two I qualify with \"depends on the group.\" Performance games aren't bad, they're unreliable, so I should buy them for a night when I know the crowd.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "The quiet tier is saturated",
+                    "body": "Sagrada, Harmonies, Wyrmspan and Inkwell already cover it, so a fifth pattern-builder gets cut on sight. The real holes are in the loud tier, which is where my favorites live.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Strict upgrade, importantly different, or redundant",
+                    "body": "\"No similar games\" is too blunt. Either the new game beats something I own (buy it, retire the other), or it's similar but importantly different (own both), or it's redundant (skip).",
+                    "authorship": "claude"
+                }
+            ],
+            "liked": [
+                {
+                    "name": "Courtisans",
+                    "note": "Favorite; hidden agenda, robust to any group",
+                    "tags": [
+                        "Loud",
+                        "Take That"
+                    ]
+                },
+                {
+                    "name": "Uno No Mercy",
+                    "note": "Favorite; nobody loses Uno because they're worse at Uno",
+                    "tags": [
+                        "Loud",
+                        "Take That"
+                    ]
+                },
+                {
+                    "name": "Monopoly Deal",
+                    "note": "Favorite",
+                    "tags": [
+                        "Loud",
+                        "Take That"
+                    ]
+                },
+                {
+                    "name": "Sagrada",
+                    "note": "Quiet tier; translucent stained-glass dice",
+                    "tags": [
+                        "Quiet"
+                    ]
+                },
+                {
+                    "name": "Harmonies",
+                    "note": "Quiet tier; pastels",
+                    "tags": [
+                        "Quiet"
+                    ]
+                },
+                {
+                    "name": "Wyrmspan",
+                    "note": "Quiet tier; heavy for a first game",
+                    "tags": [
+                        "Quiet"
+                    ]
+                },
+                {
+                    "name": "Inkwell",
+                    "note": "Quiet tier",
+                    "tags": [
+                        "Quiet"
+                    ]
+                },
+                {
+                    "name": "Hanabi",
+                    "note": "Coop; deceptively hard for newcomers",
+                    "tags": [
+                        "Quiet",
+                        "Coop"
+                    ]
+                },
+                {
+                    "name": "Sky Team",
+                    "note": "Coop, 2p, dice-luck-driven; the best one-on-one onboarding tool owned",
+                    "tags": [
+                        "Quiet",
+                        "Coop"
+                    ]
+                },
+                {
+                    "name": "Codenames",
+                    "note": "Arguably the best gateway ever made",
+                    "tags": [
+                        "Coop",
+                        "Gateway"
+                    ]
+                },
+                {
+                    "name": "Lacuna",
+                    "note": "A minimalist art object; bought partly as an object",
+                    "tags": [
+                        "Quiet"
+                    ]
+                },
+                {
+                    "name": "Poetry for Neanderthals",
+                    "note": "Liked; group-contingent",
+                    "tags": [
+                        "Loud",
+                        "Performance"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "video-games",
+            "name": "Video Games",
+            "icon": "🎮",
+            "group": "playing",
+            "hidden": false,
+            "principles": [
+                {
+                    "title": "Something has to compound",
+                    "body": "A curve that goes up and doesn't come back down. Decisions can compound (Balatro, Slay the Spire), time can compound (Cookie Clicker, merge games), or space can fill (Unpacking, Minecraft, Dorfromantik). This rules out walking sims and pure narrative for me.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "No analog control of a body in space",
+                    "body": "Tapping is fine, even fast, even fatal. Steering is not. Put positively: I like to arrange things and then watch them run without me. Peggle, pinball, Bejeweled, Plague Inc, Balatro, tower defense. This is the shakiest rule on the page because it came from how I describe myself rather than what I've played.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Luck absorbs the loss",
+                    "body": "In a roguelike the run absorbs it: bad seed, bad shop, wrong Joker. Balatro is a slot machine you're allowed to strategize.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Payoff density, not difficulty",
+                    "body": "Beating the game is fun, having beat the game isn't. People like to struggle, and beating the game is tons of little wins. Breath of the Wild is 60 hours paying out at the end; A Short Hike is 90 minutes of constant small favors. I've never finished anything long, and not finishing has never spoiled the liking.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Aesthetics are a hard filter",
+                    "body": "Bright, warm, illustrated, stylized. Zero grim, zero brown, zero horror. I vetoed Arkham Horror on art alone after it passed on every mechanic.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Not competitive",
+                    "body": "The stakes matter zero to me, so it can be hard to feel truly engaged. Asynchronous is not the same as competitive, though, because nobody is watching.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "A blank page or a judge, never both",
+                    "body": "Flow Free hands me the pipes, so I play it daily. Wordle hands me nothing, and I'm not very good at thinking of words. Having to generate is how a game becomes a verdict on you. Minecraft is the pure blank page and I like it, because nothing evaluates it, so the real veto is generation under evaluation.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Persistence is fine as a bank balance, not as an inbox",
+                    "body": "Stardew's relationships decay whether you show up or not, which is why I bounced. A curve that pays out versus a curve that bills you. NPCs aren't the problem, ledgers are.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Four modes: engine, quiet, cozy, idle",
+                    "body": "It's a motivation ladder sorted by how much effort a game demands against how much payoff it guarantees. I should own one thing per band so something always matches the energy I have, because a shelf of only engine games goes unplayed on low days, and most days are low days.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Rotate; don't look for a permanent game",
+                    "body": "Every game in my record ended by running out of new decisions. Many cheap things, not a few deep ones.",
+                    "authorship": "claude"
+                }
+            ],
+            "liked": [
+                {
+                    "name": "Balatro",
+                    "note": "Engine mode; dense combinatorial decisions",
+                    "tags": [
+                        "Engine",
+                        "Roguelike deckbuilder"
+                    ]
+                },
+                {
+                    "name": "Slay the Spire",
+                    "note": "",
+                    "tags": [
+                        "Engine",
+                        "Roguelike deckbuilder"
+                    ]
+                },
+                {
+                    "name": "Solitaire",
+                    "note": "The heaviest current use of anything here",
+                    "tags": [
+                        "Card patience"
+                    ]
+                },
+                {
+                    "name": "Minecraft",
+                    "note": "Quiet mode; the only data point",
+                    "tags": [
+                        "Quiet",
+                        "Sandbox builder"
+                    ]
+                },
+                {
+                    "name": "A Short Hike",
+                    "note": "Cozy; 90 minutes of constant small favours",
+                    "tags": [
+                        "Cozy"
+                    ]
+                },
+                {
+                    "name": "Unpacking",
+                    "note": "Cozy; unfinished and still liked",
+                    "tags": [
+                        "Cozy"
+                    ]
+                },
+                {
+                    "name": "Cookie Clicker",
+                    "note": "Idle; quantitative and it survived",
+                    "tags": [
+                        "Idle"
+                    ]
+                },
+                {
+                    "name": "Bloons TD",
+                    "note": "",
+                    "tags": [
+                        "Tower defence"
+                    ]
+                },
+                {
+                    "name": "Kingdom Rush",
+                    "note": "",
+                    "tags": [
+                        "Tower defence"
+                    ]
+                },
+                {
+                    "name": "Thronefall",
+                    "note": "",
+                    "tags": [
+                        "Tower defence"
+                    ]
+                },
+                {
+                    "name": "Peggle",
+                    "note": "Commit-and-watch",
+                    "tags": [
+                        "Physics launcher"
+                    ]
+                },
+                {
+                    "name": "Pinball",
+                    "note": "",
+                    "tags": [
+                        "Physics launcher"
+                    ]
+                },
+                {
+                    "name": "Bejeweled",
+                    "note": "",
+                    "tags": [
+                        "Match-3"
+                    ]
+                },
+                {
+                    "name": "Flow Free",
+                    "note": "Current; daily",
+                    "tags": [
+                        "Routing puzzle"
+                    ]
+                },
+                {
+                    "name": "Piano Tiles",
+                    "note": "",
+                    "tags": [
+                        "Rhythm"
+                    ]
+                },
+                {
+                    "name": "Polytopia",
+                    "note": "",
+                    "tags": [
+                        "4X-lite"
+                    ]
+                },
+                {
+                    "name": "Plague Inc",
+                    "note": "",
+                    "tags": [
+                        "Systems sim"
+                    ]
+                },
+                {
+                    "name": "Pokémon",
+                    "note": "Decades ago; all three kinds of compounding at once",
+                    "tags": [
+                        "Monster collector"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "accessories",
+            "name": "Accessories",
+            "icon": "⌚",
+            "group": "style",
+            "hidden": false,
+            "principles": [
+                {
+                    "title": "Accessories are the real differentiator",
+                    "body": "Ties, watches and belts are what actually distinguish an outfit.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "They get chosen last, against the outfit",
+                    "body": "These are the things I select rather than rotate.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Probably two pairs of sunglasses",
+                    "body": "One for every day, one that reads as dressed up.",
+                    "authorship": "claude"
+                }
+            ],
+            "liked": [
+                {
+                    "name": "Timex Weekender",
+                    "note": "Styled after field watches: 24-hour inner ring, NATO straps, Indiglo, quartz",
+                    "tags": [
+                        "Watch",
+                        "Owned"
+                    ]
+                },
+                {
+                    "name": "Day Owl Backpack Pro, Midnight Navy",
+                    "note": "21L waxed canvas from recycled bottles; fits a 16-inch laptop",
+                    "tags": [
+                        "Bag",
+                        "Owned"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "clothes",
+            "name": "Clothes",
+            "icon": "👔",
+            "group": "style",
+            "hidden": false,
+            "principles": [
+                {
+                    "title": "Only wear work graphic tees to the gym or around the house",
+                    "body": "",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "When hanging out with friends or going to an event, style yourself",
+                    "body": "",
+                    "authorship": "claude"
+                }
+            ],
+            "liked": [
+                {
+                    "name": "J.Crew piqué polo in stripe",
+                    "note": "Lowkey my L.L.Bean",
+                    "tags": [
+                        "Polo"
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "scent",
+            "name": "Scent",
+            "icon": "🧴",
+            "group": "style",
+            "hidden": false,
+            "principles": [
+                {
+                    "title": "Rice and clean musk is my baseline",
+                    "body": "White Rice is the only fragrance that shows up in all three lists: what I own, what I want, and what I love the raw smell of. That's my signature, not one bottle of seven.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Coffee is the one gourmand with no ceiling",
+                    "body": "I own it, I love the smell of it brewing, and I still want more of it.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "What gives me headaches is intensity, not an ingredient",
+                    "body": "I kept guessing it was sandalwood or sweet bases or creamy wood, and each theory broke. The three that hurt were all strong performers, and the two I wear daily are skin scents. Tonka, milk, sweetness and sandalwood are all cleared.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "Sheer over dense",
+                    "body": "EdT and cologne over EdP and parfum, skin scents over projectors. Apply less. Blotter first, then the back of the hand, then skin.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "I like sweet, with a ceiling",
+                    "body": "I say yes to sweet every time and add a limit every time: not too sweet, not too warm, lightly sweet. Sugar is welcome. Syrup is not.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "The citrus I want is orange oil",
+                    "body": "I own a citrus scent and call it sharp. What I actually want is orange oil cracked open, warmer and rounder. A swap, not an addition.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "I can't decide about smoke",
+                    "body": "I bought a smoky incense scent and kept it, then told my gift list to stay away from smoke, then asked for smoke that isn't a fireplace. Still open.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "I can't decide about pine and moss either",
+                    "body": "I rejected one scent for being pine and wet moss, too earthy, and then bought Hinoki, which is cypress, pine, camphor and moss. Same accord, opposite verdict.",
+                    "authorship": "claude"
+                },
+                {
+                    "title": "I'd rather smell the real thing",
+                    "body": "I dropped \"book and paper\" from the want list. Newspaper and sharpie stay on the list of smells I love, but I don't want to wear them.",
+                    "authorship": "claude"
+                }
+            ],
+            "liked": [
+                {
+                    "name": "D'Annam White Rice",
+                    "note": "Lightly sweet and musky, very clean and pleasant. Love it and can wear almost any time. The signature.",
+                    "tags": [
+                        "Rice",
+                        "Musk",
+                        "Owned"
+                    ]
+                },
+                {
+                    "name": "Snif Me",
+                    "note": "Strong musk scent which I like a lot, but only sometimes in the mood",
+                    "tags": [
+                        "Musk",
+                        "Owned"
+                    ]
+                },
+                {
+                    "name": "Dossier Gourmand Patchouli",
+                    "note": "Caramelly, not too warm or sweet. Love, but not all the time.",
+                    "tags": [
+                        "Sweet",
+                        "Wood",
+                        "Owned"
+                    ]
+                },
+                {
+                    "name": "Maison Margiela Replica Coffee Break",
+                    "note": "Rich creamy coffee, sensual, good for a date. Like it but don't love it.",
+                    "tags": [
+                        "Coffee",
+                        "Owned"
+                    ]
+                },
+                {
+                    "name": "Dossier Musky Rose",
+                    "note": "Strong rose but not too intense. Like it, not all the time.",
+                    "tags": [
+                        "Rose",
+                        "Musk",
+                        "Owned"
+                    ]
+                },
+                {
+                    "name": "Banana Republic M",
+                    "note": "Strong citrus, can be sharp but bright. Only sometimes.",
+                    "tags": [
+                        "Citrus",
+                        "Owned"
+                    ]
+                },
+                {
+                    "name": "One Day Oolong Tea",
+                    "note": "Bought, never logged. Fills the tea-scent-not-too-sweet brief exactly.",
+                    "tags": [
+                        "Tea",
+                        "Owned"
+                    ]
+                },
+                {
+                    "name": "Diptyque Orphéon",
+                    "note": "Bug spray initially, great dry down, expensive. Liked the end, not the start.",
+                    "tags": [
+                        "Sampled"
+                    ]
+                },
+                {
+                    "name": "Coffee brewing",
+                    "note": "Raw smell",
+                    "tags": [
+                        "Raw smell"
+                    ]
+                },
+                {
+                    "name": "Newspaper",
+                    "note": "Raw smell",
+                    "tags": [
+                        "Raw smell"
+                    ]
+                },
+                {
+                    "name": "Sharpie",
+                    "note": "Raw smell; solvent and ink",
+                    "tags": [
+                        "Raw smell"
+                    ]
+                },
+                {
+                    "name": "Orange oil, cracked open",
+                    "note": "Raw smell; the citrus I actually want",
+                    "tags": [
+                        "Raw smell"
+                    ]
+                },
+                {
+                    "name": "Febreze Big Sur",
+                    "note": "Raw smell; clean coastal wood",
+                    "tags": [
+                        "Raw smell"
+                    ]
+                },
+                {
+                    "name": "Gasoline",
+                    "note": "Raw smell, unmatched",
+                    "tags": [
+                        "Raw smell"
+                    ]
+                },
+                {
+                    "name": "Hoppy IPA freshly poured",
+                    "note": "Raw smell, unmatched",
+                    "tags": [
+                        "Raw smell"
+                    ]
+                }
+            ]
+        }
+    ],
+    "groups": [
+        "food & drinks",
+        "media",
+        "playing",
+        "style"
+    ],
+    "last_updated": "2026-09-04"
+}

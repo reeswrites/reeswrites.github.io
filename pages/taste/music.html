@@ -1,0 +1,45 @@
+---
+title: Music
+layout: data
+permalink: /taste/music
+category: Taste
+taste_area: music
+description: "What I like in music: principles, things already liked, things ruled out, and the records behind them."
+---
+
+{% include taste/area.html key=page.taste_area %}
+
+{% assign records = site.data.inventory.records.owned | sort: "date_purchased" | reverse %}
+<h4 class="mt-4">From my records <span class="text-muted fs-6 fw-normal">albums I chose to own on vinyl</span></h4>
+<p class="small text-muted mb-2">Scrobbles record that I was in the room; a record purchase is a verdict. The whole shelf is on <a href="/inventory/records">vinyl records</a>, listening on <a href="/data/listening">music listened</a>.</p>
+{%- include dataFilters.html genres="true" -%}
+<table id="myTable" class="table table-striped display responsive" width="100%">
+    <thead>
+        <tr>
+            <td>Album</td>
+            <td>Artist</td>
+            <td>Genre</td>
+            <td>Released</td>
+            <td>Purchased</td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for record in records %}
+        <tr data-genre="{{ record.genre | downcase }}">
+            <td>{{ record.album_name }}</td>
+            <td>{{ record.artist_name }}</td>
+            <td>{{ record.genre }}</td>
+            <td>{{ record.release_date }}</td>
+            <td>{{ record.date_purchased }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{%- include_cached datatables-cdn.html -%}
+{%
+    include_cached data-table-init.html
+    extra_opts='order: [[4, "desc"]]'
+%}
+
+{% include taste/saves.html key=page.taste_area %}

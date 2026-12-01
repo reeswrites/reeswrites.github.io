@@ -1,0 +1,48 @@
+---
+title: Books
+layout: data
+permalink: /taste/books
+category: Taste
+taste_area: books
+description: "What I like in books: principles, things already liked, things ruled out, and the records behind them."
+---
+
+{% include taste/area.html key=page.taste_area %}
+
+{% assign read = site.data.media.books.read | sort: "date_read" | reverse %}
+<h4 class="mt-4">From my records <span class="text-muted fs-6 fw-normal">books I rated 4 or 5</span></h4>
+<p class="small text-muted mb-2">Everything I have read is on <a href="/data/books-read">books read</a>. Most YA fives are a bulk import from December 2022 and record teenage enthusiasm.</p>
+{%- include dataFilters.html stars="true" genres="true" -%}
+<table id="myTable" class="table table-striped display responsive" width="100%">
+    <thead>
+        <tr>
+            <td>Title</td>
+            <td>Author</td>
+            <td>Rating</td>
+            <td>Date read</td>
+            <td>Search</td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in read %}
+        {% assign r = book.my_rating | plus: 0 %}
+        {% if r >= 4 %}
+        <tr data-rating="{{ book.my_rating }}" data-genre="{{ book.genres | join: '|' | downcase }}">
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td class="text-nowrap" data-order="{{ book.my_rating }}">{% for i in (1..r) %}⭐️{% endfor %}</td>
+            <td>{{ book.date_read }}</td>
+            <td>{{ book.genres | join: ' ' }}</td>
+        </tr>
+        {% endif %}
+        {% endfor %}
+    </tbody>
+</table>
+
+{%- include_cached datatables-cdn.html -%}
+{%
+    include_cached data-table-init.html
+    extra_opts='order: [[3, "desc"]]'
+%}
+
+{% include taste/saves.html key=page.taste_area %}

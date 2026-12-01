@@ -1,0 +1,50 @@
+---
+title: Film
+layout: data
+permalink: /taste/film
+category: Taste
+taste_area: film
+description: "What I like in film: principles, things already liked, things ruled out, and the records behind them."
+---
+
+{% include taste/area.html key=page.taste_area %}
+
+{% assign watched = site.data.media.movies.watched | sort: "date" | reverse %}
+<h4 class="mt-4">From my records <span class="text-muted fs-6 fw-normal">films I rated 4.5 or 5</span></h4>
+<p class="small text-muted mb-2">The scale runs high (mean 3.93), so only 4.5 and 5 count as endorsements. Every film is on <a href="/data/movies">movies watched</a>.</p>
+{%- include dataFilters.html stars="true" genres="true" -%}
+<table id="myTable" class="table table-striped display responsive" width="100%">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Year</td>
+            <td>Director</td>
+            <td>Rating</td>
+            <td>Watch Date</td>
+            <td>Search</td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for movie in watched %}
+        {% assign r = movie.rating | plus: 0 %}
+        {% if r >= 4.5 %}
+        <tr data-rating="{{ movie.rating | default: '0' }}" data-genre="{{ movie.genres | join: '|' | downcase }}">
+            <td><a href="{{ movie.letterboxd_uri }}" target="_blank" rel="noopener">{{ movie.name }}</a></td>
+            <td>{{ movie.year }}</td>
+            <td>{{ movie.director }}</td>
+            <td class="text-nowrap" data-order="{{ movie.rating }}">{% assign roundedRating = movie.rating | floor %}{% for i in (1..roundedRating) %}⭐️{% endfor %}{% if r > roundedRating %}½{% endif %}</td>
+            <td>{{ movie.date }}</td>
+            <td>{{ movie.genres | join: ' ' }}</td>
+        </tr>
+        {% endif %}
+        {% endfor %}
+    </tbody>
+</table>
+
+{%- include_cached datatables-cdn.html -%}
+{%
+    include_cached data-table-init.html
+    extra_opts='order: [[4, "desc"]]'
+%}
+
+{% include taste/saves.html key=page.taste_area %}

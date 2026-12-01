@@ -1,0 +1,42 @@
+---
+title: Scent
+layout: data
+permalink: /taste/scent
+category: Taste
+taste_area: scent
+description: "What I like in scent: principles, things already liked, things ruled out, and the records behind them."
+---
+
+{% include taste/area.html key=page.taste_area %}
+
+<h4 class="mt-4">From my records <span class="text-muted fs-6 fw-normal">the bottles on the shelf</span></h4>
+<p class="small text-muted mb-2">The collection with note pyramids is on <a href="/inventory/fragrance">fragrances</a>.</p>
+{%- include dataFilters.html notes="true" type="true" -%}
+<table id="myTable" class="table table-striped display responsive" width="100%">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Maker</td>
+            <td>Type</td>
+            <td>My thoughts</td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for fragrance in site.data.inventory.fragrance.own %}
+        <tr data-notes="{{ fragrance.top_notes | downcase }} {{ fragrance.heart_notes | downcase }} {{ fragrance.base_notes | downcase }}" data-type="{{ fragrance.type | downcase }}">
+            <td>{% if fragrance.profile %}<a href="{{ fragrance.profile }}" target="_blank" rel="noopener">{{ fragrance.name }}</a>{% else %}{{ fragrance.name }}{% endif %}</td>
+            <td>{{ fragrance.maker }}</td>
+            <td>{{ fragrance.type }}</td>
+            <td>{{ fragrance.my_thoughts }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{%- include_cached datatables-cdn.html -%}
+{%
+    include_cached data-table-init.html
+    extra_opts='order: [[0, "asc"]]'
+%}
+
+{% include taste/saves.html key=page.taste_area %}

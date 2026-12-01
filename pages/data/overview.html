@@ -1,7 +1,8 @@
 ---
-title: Personal Datasets Overview
+title: Things I Consumed
 layout: page
 permalink: /data/overview/
+description: "Records of the media I have consumed: beers, books, movies, music and tv, pulled from the services that track them."
 ---
 
 <p>
@@ -12,23 +13,38 @@ permalink: /data/overview/
   I'm most interested in data ownership and personal data centralization because you can curate your own data and choose to present it if/how you wish.
 </p>
 
+<p>
+  This is the record of what I have consumed. It sits beside <a href="/taste/">things I like</a> (the principles behind
+  the consuming), <a href="/inventory/overview">things I own</a> (the physical shelf), and <a href="/data/fitness">fitness</a>
+  (the body, not the media).
+</p>
+
+{% assign n_beers = site.data.beers.checkins | size %}
 {% assign n_books_read = site.data.media.books.read | size %}
 {% assign n_movies = site.data.media.movies.watched | size %}
-{% assign n_tv = site.data.media.tv.shows | size %}
 {% assign n_scrobbles = site.data.media.music.scrobbles | size %}
-{% assign n_beers = site.data.beers.checkins | size %}
-{% assign n_lifting = site.data.lifting.workouts | size %}
-{% assign n_cardio = site.data.cardio.workouts | size %}
-{% assign n_swimming = site.data.swimming.times | size %}
+{% assign n_tv = site.data.media.tv.shows | size %}
 
-<div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-3 mt-3">
+<div class="row row-cols-2 row-cols-sm-3 row-cols-md-3 g-3 mt-3">
+
+  <div class="col">
+    <a href="/data/beer" class="text-decoration-none">
+      <div class="card h-100 text-center">
+        <div class="card-body d-flex flex-column align-items-center justify-content-center">
+          <div class="fs-2 fw-bold">{% include numberWithCommas.html number=n_beers %}</div>
+          <div class="text-muted small mt-1">beers drank</div>
+          <span class="small text-primary mt-1">view →</span>
+        </div>
+      </div>
+    </a>
+  </div>
 
   <div class="col">
     <a href="/data/books-read" class="text-decoration-none">
       <div class="card h-100 text-center">
         <div class="card-body d-flex flex-column align-items-center justify-content-center">
           <div class="fs-2 fw-bold">{% include numberWithCommas.html number=n_books_read %}</div>
-          <div class="text-muted small">books read</div>
+          <div class="text-muted small mt-1">books read</div>
           <span class="small text-primary mt-1">view →</span>
         </div>
       </div>
@@ -48,18 +64,6 @@ permalink: /data/overview/
   </div>
 
   <div class="col">
-    <a href="/data/tv" class="text-decoration-none">
-      <div class="card h-100 text-center">
-        <div class="card-body d-flex flex-column align-items-center justify-content-center">
-          <div class="fs-2 fw-bold">{% include numberWithCommas.html number=n_tv %}</div>
-          <div class="text-muted small mt-1">tv shows watched</div>
-          <span class="small text-primary mt-1">view →</span>
-        </div>
-      </div>
-    </a>
-  </div>
-
-  <div class="col">
     <a href="/data/listening" class="text-decoration-none">
       <div class="card h-100 text-center">
         <div class="card-body d-flex flex-column align-items-center justify-content-center">
@@ -72,47 +76,11 @@ permalink: /data/overview/
   </div>
 
   <div class="col">
-    <a href="/data/beer" class="text-decoration-none">
+    <a href="/data/tv" class="text-decoration-none">
       <div class="card h-100 text-center">
         <div class="card-body d-flex flex-column align-items-center justify-content-center">
-          <div class="fs-2 fw-bold">{% include numberWithCommas.html number=n_beers %}</div>
-          <div class="text-muted small mt-1">beers tried</div>
-          <span class="small text-primary mt-1">view →</span>
-        </div>
-      </div>
-    </a>
-  </div>
-
-  <div class="col">
-    <a href="/data/lifting" class="text-decoration-none">
-      <div class="card h-100 text-center">
-        <div class="card-body d-flex flex-column align-items-center justify-content-center">
-          <div class="fs-2 fw-bold">{% include numberWithCommas.html number=n_lifting %}</div>
-          <div class="text-muted small mt-1">lifting sessions</div>
-          <span class="small text-primary mt-1">view →</span>
-        </div>
-      </div>
-    </a>
-  </div>
-
-  <div class="col">
-    <a href="/data/cardio" class="text-decoration-none">
-      <div class="card h-100 text-center">
-        <div class="card-body d-flex flex-column align-items-center justify-content-center">
-          <div class="fs-2 fw-bold">{% include numberWithCommas.html number=n_cardio %}</div>
-          <div class="text-muted small mt-1">cardio sessions</div>
-          <span class="small text-primary mt-1">view →</span>
-        </div>
-      </div>
-    </a>
-  </div>
-
-  <div class="col">
-    <a href="/data/swimming-times" class="text-decoration-none">
-      <div class="card h-100 text-center">
-        <div class="card-body d-flex flex-column align-items-center justify-content-center">
-          <div class="fs-2 fw-bold">{% include numberWithCommas.html number=n_swimming %}</div>
-          <div class="text-muted small mt-1">swim times</div>
+          <div class="fs-2 fw-bold">{% include numberWithCommas.html number=n_tv %}</div>
+          <div class="text-muted small mt-1">tv shows watched</div>
           <span class="small text-primary mt-1">view →</span>
         </div>
       </div>
