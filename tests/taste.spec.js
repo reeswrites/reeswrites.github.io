@@ -20,6 +20,7 @@ const path = require("path");
  */
 
 const ROOT = path.join(__dirname, "..");
+const beliefs = JSON.parse(fs.readFileSync(path.join(ROOT, "_data", "beliefs.json"), "utf8"));
 const saves = JSON.parse(fs.readFileSync(path.join(ROOT, "_data", "saves.json"), "utf8"));
 const movies = JSON.parse(
   fs.readFileSync(path.join(ROOT, "_data", "media", "movies.json"), "utf8"),
@@ -306,4 +307,36 @@ test("pins render as lazy fixed-size thumbnails and never hold up the page", asy
   await expect(firstPin.locator(".taste-save__pin-fallback")).toBeVisible();
   await expect(firstPin.locator(".taste-save__pin-fallback")).toHaveText(pins[0].title);
   expect(pinRequests).toBeGreaterThan(0);
+});
+
+test("overview has 'What draws me in': every taste row, labels as labels, quotes verbatim", async ({ page }) => {
+  const rows = beliefs.taste;
+  test.skip(rows.length === 0, "no taste rows in the register export");
+  await page.goto("/taste/");
+  const section = page.locator("section.taste-draws");
+  await expect(section.locator("h4#what-draws-me-in")).toHaveText("What draws me in");
+  await expect(section.locator(".voice-legend")).toHaveText("Headings are short labels; quoted text is mine, verbatim.");
+  const items = section.locator("ul.beliefs > li.belief");
+  expect(await items.evaluateAll((els) => els.map((e) => e.dataset.id))).toEqual(rows.map((r) => r.id));
+  for (const r of rows) {
+    const li = section.locator(`li.belief[data-id="${r.id}"]`);
+    const label = li.locator(":scope > .belief__label");
+    const quote = li.locator(":scope > .belief__words q.belief__quote");
+    if (r.quote) await expect(quote).toHaveText(r.quote, { useInnerText: true });
+    else await expect(li.locator("q")).toHaveCount(0);
+    if (r.label_is_quote) {
+      await expect(label).toHaveCount(0);
+      continue;
+    }
+    await expect(label).toHaveText(r.label);
+    const style = await label.evaluate((el) => ({
+      inQuote: !!el.closest("q, blockquote"),
+      weight: Number(getComputedStyle(el).fontWeight),
+      italic: getComputedStyle(el).fontStyle === "italic",
+    }));
+    expect(style).toEqual({ inQuote: false, weight: style.weight, italic: false });
+    expect(style.weight).toBeGreaterThanOrEqual(600);
+    expect((await label.innerText()).trim()).not.toMatch(/^[“"]/);
+  }
+  await expect(section.locator("[data-unresolved]")).toHaveCount(0);
 });

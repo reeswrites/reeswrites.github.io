@@ -96,3 +96,20 @@ description: "Principles about what I like in each area of life, the things I al
     <span class="text-muted small">→ <a href="/taste/music">music</a>, <a href="/taste/film">film</a></span>
   </li>
 </ul>
+
+{%- comment -%}
+"What draws me in": the Kind = Taste rows of the Notion Beliefs register
+(site.data.beliefs.taste, lib/etl/sources/beliefs.py). They used to be
+"Matters of taste" on the Beliefs page, which now points here. Same row
+include and conventions as that page: labels are labels, quotes are his words.
+{%- endcomment -%}
+{% assign draws = site.data.beliefs.taste %}
+{% if draws.size > 0 %}
+<section class="taste-draws" aria-labelledby="what-draws-me-in">
+<h4 class="mt-5" id="what-draws-me-in">What draws me in</h4>
+{% include belief-legend.html %}
+<ul class="beliefs beliefs--compact" id="taste-draws">
+{%- for r in draws -%}{%- include belief.html row=r -%}{%- endfor -%}
+</ul>
+</section>
+{% endif %}

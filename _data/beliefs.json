@@ -8,6 +8,10 @@
             "date": null,
             "confidence": null,
             "source": null,
+            "areas": [
+                "Metaphysics",
+                "Knowledge"
+            ],
             "history": []
         },
         {
@@ -18,6 +22,9 @@
             "date": null,
             "confidence": null,
             "source": null,
+            "areas": [
+                "Living"
+            ],
             "history": []
         },
         {
@@ -28,6 +35,10 @@
             "date": null,
             "confidence": null,
             "source": null,
+            "areas": [
+                "Technology",
+                "Society"
+            ],
             "history": []
         },
         {
@@ -38,6 +49,10 @@
             "date": null,
             "confidence": null,
             "source": null,
+            "areas": [
+                "Ethics",
+                "Food"
+            ],
             "history": []
         },
         {
@@ -48,6 +63,10 @@
             "date": null,
             "confidence": null,
             "source": null,
+            "areas": [
+                "Ethics",
+                "Politics"
+            ],
             "history": []
         },
         {
@@ -58,6 +77,10 @@
             "date": null,
             "confidence": null,
             "source": null,
+            "areas": [
+                "Metaphysics",
+                "Living"
+            ],
             "history": []
         },
         {
@@ -68,6 +91,9 @@
             "date": null,
             "confidence": null,
             "source": null,
+            "areas": [
+                "Politics"
+            ],
             "history": []
         },
         {
@@ -78,6 +104,10 @@
             "date": null,
             "confidence": null,
             "source": null,
+            "areas": [
+                "Technology",
+                "Mind"
+            ],
             "history": []
         },
         {
@@ -88,6 +118,9 @@
             "date": null,
             "confidence": null,
             "source": null,
+            "areas": [
+                "Society"
+            ],
             "history": []
         },
         {
@@ -98,6 +131,10 @@
             "date": null,
             "confidence": null,
             "source": null,
+            "areas": [
+                "Ethics",
+                "Politics"
+            ],
             "history": []
         },
         {
@@ -108,6 +145,10 @@
             "date": null,
             "confidence": null,
             "source": null,
+            "areas": [
+                "Metaphysics",
+                "Knowledge"
+            ],
             "history": []
         },
         {
@@ -118,6 +159,10 @@
             "date": null,
             "confidence": null,
             "source": null,
+            "areas": [
+                "Ethics",
+                "Living"
+            ],
             "history": []
         },
         {
@@ -128,6 +173,9 @@
             "date": null,
             "confidence": null,
             "source": null,
+            "areas": [
+                "Mind"
+            ],
             "history": []
         },
         {
@@ -138,6 +186,10 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Metaphysics",
+                "Mind"
+            ],
             "history": [
                 {
                     "id": "b3fd46eb529",
@@ -158,6 +210,10 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Technology",
+                "Mind"
+            ],
             "history": []
         },
         {
@@ -168,6 +224,10 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Metaphysics",
+                "Technology"
+            ],
             "history": []
         },
         {
@@ -178,6 +238,10 @@
             "date": "2026-12-01",
             "confidence": "low",
             "source": null,
+            "areas": [
+                "Mind",
+                "Pleasure"
+            ],
             "history": [
                 {
                     "id": "bca15a751cf",
@@ -198,6 +262,10 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Relationships",
+                "Pleasure"
+            ],
             "history": [
                 {
                     "id": "b1762021168",
@@ -218,6 +286,9 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Knowledge"
+            ],
             "history": [
                 {
                     "id": "bf661ab1748",
@@ -238,6 +309,10 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Ethics",
+                "Food"
+            ],
             "history": []
         },
         {
@@ -248,6 +323,10 @@
             "date": "2026-09-30",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Politics",
+                "Pleasure"
+            ],
             "history": []
         },
         {
@@ -258,6 +337,10 @@
             "date": "2026-09-18",
             "confidence": null,
             "source": "https://reeswrites.com/posts/what-would-life-look-like-when-prioritizing-pleasure/",
+            "areas": [
+                "Pleasure",
+                "Living"
+            ],
             "history": []
         },
         {
@@ -268,6 +351,10 @@
             "date": "2026-09-16",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Technology",
+                "Mind"
+            ],
             "history": []
         },
         {
@@ -278,6 +365,9 @@
             "date": "2025-06-15",
             "confidence": null,
             "source": "https://reeswrites.com/posts/is-non-monogamous-love-shallow/",
+            "areas": [
+                "Relationships"
+            ],
             "history": []
         },
         {
@@ -288,6 +378,10 @@
             "date": "2025-01-11",
             "confidence": null,
             "source": "https://reeswrites.com/posts/eating-animals/",
+            "areas": [
+                "Ethics",
+                "Food"
+            ],
             "history": []
         },
         {
@@ -298,6 +392,10 @@
             "date": null,
             "confidence": "low",
             "source": null,
+            "areas": [
+                "Technology",
+                "Ethics"
+            ],
             "history": []
         },
         {
@@ -308,6 +406,10 @@
             "date": null,
             "confidence": null,
             "source": null,
+            "areas": [
+                "Relationships",
+                "Society"
+            ],
             "history": []
         },
         {
@@ -318,6 +420,10 @@
             "date": null,
             "confidence": null,
             "source": null,
+            "areas": [
+                "Politics",
+                "Pleasure"
+            ],
             "history": []
         },
         {
@@ -328,6 +434,10 @@
             "date": null,
             "confidence": null,
             "source": null,
+            "areas": [
+                "Society",
+                "Knowledge"
+            ],
             "history": []
         },
         {
@@ -338,6 +448,10 @@
             "date": null,
             "confidence": null,
             "source": null,
+            "areas": [
+                "Pleasure",
+                "Mind"
+            ],
             "history": []
         },
         {
@@ -348,6 +462,10 @@
             "date": null,
             "confidence": null,
             "source": null,
+            "areas": [
+                "Technology",
+                "Mind"
+            ],
             "history": []
         }
     ],
@@ -360,6 +478,9 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Art and taste"
+            ],
             "history": []
         },
         {
@@ -370,6 +491,9 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Art and taste"
+            ],
             "history": []
         },
         {
@@ -380,6 +504,9 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Art and taste"
+            ],
             "history": []
         },
         {
@@ -390,6 +517,9 @@
             "date": "2026-12-01",
             "confidence": "medium",
             "source": null,
+            "areas": [
+                "Art and taste"
+            ],
             "history": []
         },
         {
@@ -400,6 +530,9 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Art and taste"
+            ],
             "history": []
         },
         {
@@ -410,6 +543,9 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Art and taste"
+            ],
             "history": []
         },
         {
@@ -420,6 +556,9 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Art and taste"
+            ],
             "history": []
         },
         {
@@ -430,6 +569,9 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Art and taste"
+            ],
             "history": []
         },
         {
@@ -440,6 +582,9 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Art and taste"
+            ],
             "history": []
         },
         {
@@ -450,6 +595,9 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Art and taste"
+            ],
             "history": []
         },
         {
@@ -460,6 +608,9 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Art and taste"
+            ],
             "history": []
         },
         {
@@ -470,6 +621,9 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Art and taste"
+            ],
             "history": []
         },
         {
@@ -480,6 +634,9 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Art and taste"
+            ],
             "history": []
         },
         {
@@ -490,6 +647,9 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Art and taste"
+            ],
             "history": []
         }
     ],
@@ -502,6 +662,10 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Mind",
+                "Knowledge"
+            ],
             "history": [
                 {
                     "id": "b7133935ebc",
@@ -522,6 +686,10 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Metaphysics",
+                "Mind"
+            ],
             "history": []
         },
         {
@@ -532,6 +700,10 @@
             "date": "2026-12-01",
             "confidence": null,
             "source": null,
+            "areas": [
+                "Ethics",
+                "Metaphysics"
+            ],
             "history": [
                 {
                     "id": "ba3a325a9e2",
@@ -552,6 +724,10 @@
             "date": "2023-03-06",
             "confidence": "low",
             "source": "https://reeswrites.com/posts/uprooting-the-flame/",
+            "areas": [
+                "Ethics",
+                "Metaphysics"
+            ],
             "history": []
         },
         {
@@ -562,6 +738,10 @@
             "date": null,
             "confidence": null,
             "source": "https://reeswrites.com/about-big-questions/",
+            "areas": [
+                "Relationships",
+                "Society"
+            ],
             "history": []
         },
         {
@@ -572,6 +752,10 @@
             "date": null,
             "confidence": null,
             "source": "https://reeswrites.com/about-big-questions/",
+            "areas": [
+                "Food",
+                "Ethics"
+            ],
             "history": []
         },
         {
@@ -582,6 +766,10 @@
             "date": null,
             "confidence": null,
             "source": "https://reeswrites.com/about-big-questions/",
+            "areas": [
+                "Ethics",
+                "Society"
+            ],
             "history": []
         },
         {
@@ -592,6 +780,9 @@
             "date": null,
             "confidence": null,
             "source": "https://reeswrites.com/about-big-questions/",
+            "areas": [
+                "Relationships"
+            ],
             "history": []
         }
     ],

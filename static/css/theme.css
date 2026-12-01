@@ -604,7 +604,13 @@ nav.navbar {
 .taste-liked__name,
 .taste-ruled-out__name { font-weight: 600; margin-right: 0.35rem; }
 .taste-liked__tag { margin-left: 0.25rem; border: 1px solid var(--border); }
+/* Filter pills: taste-area tags and the Beliefs Area pills (static/js/pill-filter.js). */
+.filter-pill.active,
 .taste-tag.active { background: var(--bg-surface); color: var(--link); border-color: var(--link); }
+/* Unselected pills read as available, not greyed out (body text, not muted grey). */
+.filter-pill { --bs-btn-color: var(--bs-body-color); }
+.filter-pill__count { font-variant-numeric: tabular-nums; margin-left: 0.15rem; }
+.filter-pill:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 .taste-quote { margin-bottom: 1rem; padding-left: 0.75rem; border-left: 3px solid var(--border); }
 .taste-quote .blockquote { font-size: 1rem; }
@@ -652,3 +658,32 @@ nav.navbar {
 .taste-save__pin-fallback { display: block; font-size: 0.9rem; }
 .taste-save__pin-fallback[hidden] { display: none; }
 .taste-thread:last-child { border-bottom: 0; }
+
+/* ── Belief rows ─────────────────────────────────────────────────────────────
+   _includes/belief.html, on the Beliefs page and /taste/ ("What draws me in").
+   Labels are bold sans, never quoted; quotes are his words, plain. */
+.beliefs { list-style: none; padding-left: 0; }
+.belief { margin: 0 0 1.1rem; }
+.belief p { margin-bottom: 0; }
+.belief__label { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 600; font-size: 0.88em; }
+.belief__label + .belief__words { margin-top: 0.15rem; }
+.belief__quote { font-style: normal; }
+.belief__meta, .belief__was, .belief__sources { font-size: 0.85em; }
+.belief__sources { margin-top: 0.15rem; margin-bottom: 0; }
+.belief__meta { color: #555; margin-top: 0.15rem; }
+.belief__was { margin-top: 0.3rem; padding-left: 0.9rem; border-left: 2px solid #ccc; }
+.belief__was .belief__label { font-size: 1em; }
+[data-bs-theme="dark"] .belief__meta { color: #b5b5b5; }
+[data-bs-theme="dark"] .belief__was { border-left-color: #555; }
+
+/* Compact rows (/taste/ "What draws me in"): two columns from md up. */
+.beliefs--compact .belief { margin-bottom: 0.8rem; break-inside: avoid; }
+@media (min-width: 768px) {
+  .beliefs--compact { columns: 2; column-gap: 2rem; }
+}
+
+/* Beliefs page Area pills. */
+.belief-filter { margin: 0.75rem 0 1rem; }
+.belief-filter__pills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.belief-filter__count { font-size: 0.85rem; color: #555; margin: 0.4rem 0 0; }
+[data-bs-theme="dark"] .belief-filter__count { color: #b5b5b5; }

@@ -9,10 +9,16 @@ his-words style). When the quote already says the label word for word
 (`label_is_quote`, the 2024 list) the words are shown once, as his quote. A row
 with no quote shows only its label. Revised rows the ETL hung under this one
 render as "Earlier view" lines, newest first, the same way.
-Param: row.
+Used by the Beliefs page and by /taste/ ("What draws me in").
+`data-areas` carries the row's Area slugs (pipe-joined, plus `extra_keys`)
+for the Beliefs page's Area pills (static/js/beliefs-filter.js).
+Params: row; extra_keys (optional, pipe-joined filter keys to add).
 {%- endcomment -%}
 {%- assign r = include.row -%}
-<li class="belief" data-id="{{ r.id }}">
+{%- assign _b_keys = "" | split: "" -%}
+{%- for a in r.areas -%}{%- assign _b_slug = a | slugify -%}{%- assign _b_keys = _b_keys | push: _b_slug -%}{%- endfor -%}
+{%- if include.extra_keys -%}{%- assign _b_extra = include.extra_keys | split: "|" -%}{%- assign _b_keys = _b_keys | concat: _b_extra -%}{%- endif -%}
+<li class="belief" data-id="{{ r.id }}" data-areas="{{ _b_keys | join: '|' }}">
 {%- unless r.label_is_quote -%}<p class="belief__label">{{ r.label | escape }}</p>{%- endunless -%}
 {%- if r.quote -%}
 <p class="belief__words"><q class="belief__quote">{{ r.quote | escape | newline_to_br | strip_newlines }}</q></p>

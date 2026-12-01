@@ -5,7 +5,7 @@
     key — the area key (e.g. "film"); matches site.data.taste.areas[].key
 
   Renders only principles and "already liked" (tag-filterable via
-  taste-area.js). _data/taste.json is a public projection holding exactly
+  taste-area.js on the shared pill-filter.js). _data/taste.json is a public projection holding exactly
   those fields, so nothing else is available to render. Principles whose
   authorship is not "rees" get the Claude margin rule (voice layers, plan
   §5B; CSS in theme.css) and a legend. Pages append their own "from my
@@ -49,7 +49,7 @@
   {% if all_tags.size > 0 %}
   <div class="taste-tag-bar d-flex flex-wrap gap-1 mb-2" role="group" aria-label="Filter liked items by tag">
     {% for tag in all_tags %}
-    <button type="button" class="btn btn-sm btn-outline-secondary taste-tag" data-tag="{{ tag | downcase }}">{{ tag }}</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary filter-pill taste-tag" data-tag="{{ tag | downcase }}">{{ tag }}</button>
     {% endfor %}
     <button type="button" class="btn btn-sm btn-outline-danger taste-tag-reset d-none">Reset</button>
   </div>
@@ -66,4 +66,5 @@
   {% endif %}
 
 </div>
+<script src="/static/js/pill-filter.js" defer></script>
 <script src="/static/js/taste-area.js" defer></script>
