@@ -5,25 +5,59 @@ layout: playful_page
 started_at: "2024-07-14 12:49:00"
 ---
 
+{%- comment -%}
+Generated from _data/positions.json, a snapshot of the Notion Positions
+database that a later Notion → site push replaces wholesale. Only the intro and
+the credit are hand-written; everything below them comes from the data:
+  - Current rows only. Superseded rows appear solely inside the "I used to
+    think" line of the belief that replaced them; Proposed never renders.
+  - Stance Wondering → "Things I'm unsure about"; every other stance above it.
+  - Voice layers per row: see _includes/belief.html.
+{%- endcomment -%}
+{%- assign current = site.data.positions | where: "status", "Current" -%}
+{%- assign has_edited = false -%}
+{%- assign has_claude = false -%}
+{%- assign n_unsure = 0 -%}
+{%- for r in current -%}
+{%- if r.stance == "Wondering" -%}{%- assign n_unsure = n_unsure | plus: 1 -%}{%- endif -%}
+{%- case r.authorship -%}
+{%- when "Rees" -%}
+{%- when "Mixed" -%}{%- assign has_edited = true -%}
+{%- else -%}{%- assign has_claude = true -%}
+{%- endcase -%}
+{%- endfor -%}
+
+<style>
+{% include voice-layers-css.html %}
+            .beliefs { list-style: none; padding-left: 0; }
+            .belief { margin: 0 0 1.1rem; }
+            .belief > .belief__body { padding-left: calc(1rem + 3px); }
+            .belief > .belief__body.voice-span { margin: 0; padding: 0.1rem 0 0.1rem 1rem; }
+            .belief p { margin-bottom: 0; }
+            .belief__was, .belief__his-words { font-size: 0.88em; margin-top: 0.25rem; }
+            .belief__his-words { padding-left: calc(1rem + 3px); margin-top: 0.3rem; }
+            .belief__stance, .belief__source { font-size: 0.85em; }
+            .voice-legend { font-size: 0.9rem; }
+</style>
+
 Inspired by: [Nat Friedman's](http://nat.org/) "Some things I believe".
 
+{% include voice-legend.html rees_edited=has_edited claude=has_claude %}
+
 In no particular order:
-1. The world is real but we have no way of proving it. 
-2. [A little is better than nothing.]({% post_url 2024-04-13-A-Little-is-Better-Than-Nothing %})
-2. A self-driving car is really just a train and cities should be designed for walkability and public transit. 
-3. There are times when killing and/or eating animals is acceptable, but factory farming must come to an end. 
-4. There are times when death is the best option, but [systematizing suicide to be handled by the state is a bad idea that shouldn’t be done]({% post_url 2024-06-19-Assisted-Suicide-for-Mental-Ill %}).
-5. There is no free will, but that fact shouldn’t change how we live. 
-6. Capitalism cannot be rehabilitated to be fair enough. 
-7. [Technology addiction does exist, but in most cases it is just bad habits.]({% post_url 2023-12-16-Social-media-habit-not-addiction %})
-8. There is no objective morality (“moral fact”) but there are ways to maximize certain desired consequences from action. 
-9. Beliefs are not voluntary and you cannot hold contradictory beliefs. 
-10. Organized religion has outgrown its usefulness. 
-11. We should fight to reduce suffering in the short term while fighting for long-term change at the same time. 
-12. Imagination does not entail possibility. 
-    1. Faster than light travel, time travel, and instantaneous teleportation are impossible. 
-13. A teleporter doesn’t kill you in any meaningful way. 
-14. Not everyone should be parents or pet owners. 
-15. Manifestation is just the result of cognitive biases. 
-    1. Self affirmations have some effect per se but also results are partly from cognitive biases.  
-16. Philosophical discussion is necessary for the sharpening of ideas but it is not needed for learning or developing your own opinions. 
+
+<ul class="beliefs" id="beliefs-current">
+{%- for r in current -%}
+{%- unless r.stance == "Wondering" -%}{%- include belief.html row=r -%}{%- endunless -%}
+{%- endfor -%}
+</ul>
+
+{% if n_unsure > 0 -%}
+<h2 id="things-im-unsure-about" class="h4 mt-4">Things I'm unsure about</h2>
+
+<ul class="beliefs" id="beliefs-unsure">
+{%- for r in current -%}
+{%- if r.stance == "Wondering" -%}{%- include belief.html row=r -%}{%- endif -%}
+{%- endfor -%}
+</ul>
+{%- endif %}

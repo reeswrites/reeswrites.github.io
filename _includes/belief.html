@@ -1,0 +1,53 @@
+{%- comment -%}
+One row of _data/positions.json as a list item on the Beliefs page.
+Voice layer from `authorship` (thought-ecosystem plan §5F1): Rees → plain,
+Mixed → rees-edited, anything else (AI, empty, unknown) → claude, because
+attribution never silently degrades to "his". The rule wraps the claim and the
+"I used to think" line (whose "what moved it" note carries the row's
+authorship); `his_words` sits outside the rule, plain and quoted, because it
+is always his verbatim. When his words are the claim give or take case and a
+full stop (most of the 2024 list), they are shown once, as the claim.
+Param: row.
+{%- endcomment -%}
+{%- assign r = include.row -%}
+{%- case r.authorship -%}
+{%- when "Rees" -%}{%- assign layer = "rees" -%}
+{%- when "Mixed" -%}{%- assign layer = "rees-edited" -%}
+{%- else -%}{%- assign layer = "claude" -%}
+{%- endcase -%}
+{%- assign words_are_claim = false -%}
+{%- if r.his_words and layer == "rees" -%}
+{%- assign _claim_key = r.claim | downcase | remove: "." | strip -%}
+{%- assign _words_key = r.his_words | downcase | remove: "." | strip -%}
+{%- if _claim_key == _words_key -%}{%- assign words_are_claim = true -%}{%- endif -%}
+{%- endif -%}
+<li class="belief" data-id="{{ r.id }}" data-voice-layer="{{ layer }}" data-stance="{{ r.stance }}">
+<div class="belief__body{% if layer != 'rees' %} voice-span voice-span--{{ layer }}{% endif %}">
+{%- if layer == "rees-edited" -%}<div class="voice-span__label">Rees, edited by Claude</div>
+{%- elsif layer == "claude" -%}<div class="voice-span__label">Written by Claude</div>
+{%- endif -%}
+<p class="belief__claim">
+{%- if words_are_claim -%}<span class="belief__text belief__text--his-words">{{ r.his_words | escape }}</span>
+{%- else -%}<span class="belief__text">{{ r.claim | escape }}</span>{%- endif -%}
+{%- if r.stance != "Endorse" and r.stance != "Wondering" and r.stance -%}{{ " " }}<span class="belief__stance">{{ r.stance | downcase }}</span>{%- endif -%}
+{%- include site-href.html url=r.source -%}
+{%- if safe_href != "" -%}{%- unless safe_href contains "/about-beliefs" -%}{{ " " }}<a class="belief__source" href="{{ safe_href }}">(I wrote about this)</a>{%- endunless -%}{%- endif -%}
+</p>
+{%- for sid in r.supersedes -%}
+{%- assign old = site.data.positions | where: "id", sid | first -%}
+{%- if old -%}
+<p class="belief__was" data-old-id="{{ old.id }}">I used to think <q class="belief__was-claim">{{ old.claim | escape }}</q>
+{%- if old.since %} (<time datetime="{{ old.since }}">{{ old.since | date: "%b %Y" }}</time>){% endif -%}
+{%- if r.moved_by -%}. What moved it: <span class="belief__moved-by">
+{%- include site-href.html url=r.moved_by_link -%}
+{%- if safe_href != "" -%}<a href="{{ safe_href }}">{{ r.moved_by | escape }}</a>{%- else -%}{{ r.moved_by | escape }}{%- endif -%}
+</span>{%- endif -%}.</p>
+{%- else -%}
+<p class="belief__was belief__was--hidden">I used to think something else; that earlier view isn't public.</p>
+{%- endif -%}
+{%- endfor -%}
+</div>
+{%- if r.his_words and words_are_claim == false -%}
+<p class="belief__his-words">In my words: <q>{{ r.his_words | escape }}</q></p>
+{%- endif -%}
+</li>
