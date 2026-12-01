@@ -33,8 +33,10 @@ Rules (decided by Rees, Dec 1):
 Public projection only: an opaque id (a hash, not the page id), label, quote,
 ``label_is_quote``, date stated, confidence (Low/Medium/High; "Unstated" is
 omitted) and a source link only when it is a public http(s) URL that is not a
-Notion URL and not the Beliefs page itself. No Notion URL, page id, Notes,
-Moved by, Area, Authorship or Concepts reach the output.
+Notion URL and not the Beliefs page itself. Shown rows (not their history)
+also carry ``areas``, the register's ``Area`` multi-select in register order,
+which the Beliefs page filters on (``[]`` when unset). No Notion URL, page id,
+Notes, Moved by, Authorship or Concepts reach the output.
 """
 
 from __future__ import annotations
@@ -90,6 +92,24 @@ def relation(row: dict, name: str) -> list[str]:
         except ValueError:
             raw = [raw]
     return [k for k in (page_key(u) for u in raw) if k]
+
+
+def multi_select(row: dict, name: str) -> list[str]:
+    """A multi-select column as a list of option names (connector gives a JSON string)."""
+    raw = row.get(name)
+    if not raw:
+        return []
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except ValueError:
+            raw = [raw]
+    out: list[str] = []
+    for value in raw if isinstance(raw, list) else [raw]:
+        value = str(value).strip()
+        if value and value not in out:
+            out.append(value)
+    return out
 
 
 def is_public(row: dict) -> bool:
@@ -230,6 +250,7 @@ def transform_beliefs(raw: Any) -> dict:
     sections: dict[str, list[dict]] = {"held": [], "taste": [], "open": []}
     for key, row in shown.items():
         item = project(row)
+        item["areas"] = multi_select(row, "Area")
         item["history"] = history_of(key)
         m = _LIST_NUMBER_RE.match(clean_text(row.get("Quote")))
         item["_list_no"] = int(m.group(0).strip().rstrip(".")) if m else None
@@ -252,6 +273,9 @@ def transform_beliefs(raw: Any) -> dict:
         logging.warning(
             "beliefs: Revised row has no shown replacement, dropped: %s", label
         )
+    no_area = sum(1 for items in sections.values() for i in items if not i["areas"])
+    if no_area:
+        logging.info("beliefs: %d shown rows have no Area", no_area)
     logging.info(
         "beliefs: %d rows, %d public; shown held=%d taste=%d open=%d; "
         "history=%d; orphans=%d",

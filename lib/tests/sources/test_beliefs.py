@@ -34,6 +34,8 @@ def row(n, claim, status="Held", public=True, kind="Substantive", quote="", **ex
         name = key.replace("_", " ")
         if name in ("Supersedes", "Superseded by", "Concepts"):
             value = json.dumps([_url(v) for v in value])
+        elif name == "Area":
+            value = json.dumps(value)
         r[name] = value
     return r
 
@@ -94,6 +96,38 @@ def test_taste_rows_get_their_own_section():
     out = B.transform_beliefs(rows)
     assert [i["label"] for i in out["taste"]] == ["A taste"]
     assert {i["label"] for i in out["held"]} == {"A belief", "Boundary one"}
+
+
+# ── Areas ───────────────────────────────────────────────────────────────────
+
+
+def test_areas_are_carried_through_in_register_order():
+    rows = [
+        row(1, "Two areas", Area=["Politics", "Society"]),
+        row(2, "No area"),
+        row(3, "Taste one", kind="Taste", Area=["Art and taste"]),
+        row(4, "Open one", status="Open question", Area=["Mind"]),
+        row(5, "Dup", Area=["Ethics", "Ethics"]),
+        row(6, "Newer", Area=["Ethics"], Supersedes=[7]),
+        row(7, "Older", status="Revised", Area=["Mind"]),
+    ]
+    out = B.transform_beliefs(rows)
+    held = {i["label"]: i for i in out["held"]}
+    assert held["Two areas"]["areas"] == ["Politics", "Society"]
+    assert held["No area"]["areas"] == []
+    assert held["Dup"]["areas"] == ["Ethics"]
+    assert out["taste"][0]["label"] == "Taste one"
+    assert out["taste"][0]["areas"] == ["Art and taste"]
+    assert out["open"][0]["areas"] == ["Mind"]
+    (old,) = held["Newer"]["history"]
+    assert "areas" not in old
+
+
+def test_multi_select_accepts_lists_and_plain_strings():
+    assert B.multi_select({"Area": ["A", "B"]}, "Area") == ["A", "B"]
+    assert B.multi_select({"Area": '["A"]'}, "Area") == ["A"]
+    assert B.multi_select({"Area": "Plain"}, "Area") == ["Plain"]
+    assert B.multi_select({}, "Area") == []
 
 
 # ── Revised chains ──────────────────────────────────────────────────────────
@@ -221,8 +255,10 @@ def test_output_has_no_notion_urls_or_page_ids_or_private_fields():
         "date",
         "confidence",
         "source",
+        "areas",
         "history",
     }
+    # History rows are projected without areas (they are filtered with their belief).
 
 
 def test_ids_are_opaque_and_stable():
