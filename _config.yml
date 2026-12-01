@@ -9,7 +9,7 @@ timezone: "America/New_York"
 # /llms.txt send people and their agents. EMPTY UNTIL REES PICKS AN ADDRESS:
 # while empty, the mailto links still open a draft with the subject filled in,
 # just with no recipient. Set it once, every surface picks it up.
-contact_email: ""
+contact_email: talk@reeswrites.com
 plugins:
   - jekyll-feed
   - jekyll-include-cache
