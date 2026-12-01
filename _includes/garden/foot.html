@@ -1,0 +1,12 @@
+{%- comment -%}
+Foot of every post and thought: the voice legend (filled by
+static/js/voice-layers.js, hidden while empty) and "Email me about this"
+(mailto from _includes/garden/setup.html).
+{%- endcomment %}
+                <footer class="garden-foot">
+                    <p id="voice-legend" class="voice-legend"></p>
+                    <p class="mb-0">
+                        ✉️ <a id="email-about-this" class="u-email" href="{{ mailto | replace: '&', '&amp;' }}">Email me about this</a>
+                        &mdash; tell me what you read and what you want to ask.
+                    </p>
+                </footer>

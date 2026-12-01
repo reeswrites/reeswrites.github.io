@@ -11,6 +11,17 @@
         %}
         {% include icons-css.html %}
 
+        {%- comment -%}
+        One rendering path with _layouts/thought.html (workstream G): voice
+        layers, mailto, supersession and JSON-LD live in _includes/garden/.
+        Maturity defaults to evergreen (_config.yml); the look is in
+        static/css/theme.css ("The garden").
+        {%- endcomment -%}
+        {%- include garden/setup.html %}
+
+        <link rel="alternate" type="text/markdown" href="{{ garden_md_url }}" title="Posts from {{ page.date | date: '%Y' }} as plain Markdown">
+{% include garden/jsonld.html %}
+
         <link rel="stylesheet" href="/static/css/friendly.css">
         <style>
             img { max-width: 100%; }
@@ -220,6 +231,7 @@
                 {% else %}
                     <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}"></time>
                 {% endif %}
+{% include garden/supersession.html %}
 
                 <h1 class="fst-italic p-name">
                     {{ page.title }}
@@ -250,6 +262,10 @@
                         {% endif %}
     
                         &bull;
+
+                        {% include garden/maturity.html %}
+
+                        &bull;
     
                         {% assign num_words = page.content | strip_html | number_of_words %}
                         {% include numberWithCommas.html number=num_words %} Words 
@@ -264,6 +280,10 @@
                         
                         {{ page.date | date: "%m/%d/%Y" }}
 
+                        {% if page.tended %}
+                            &bull; Tended {{ page.tended | date: "%m/%d/%Y" }}
+                        {% endif %}
+
                         &bull;
 
                         <a href="/posts/graph/?node={{ page.slug }}">View in graph</a>
@@ -274,6 +294,8 @@
                             ⚠️ This post contains a rougher cut of my thoughts on the topic and may be updated in the future. Please forgive any mistakes or lack of polish!
                         </p>
                     {% endif %}
+
+                    {%- include garden/ai-notice.html noun="post" %}
                     
                     {% assign bl = site.data.backlinks[filename] %}
                     {% if bl %}
@@ -353,6 +375,8 @@
                 <section class="entry e-content">
                     {{ content }}
                 </section>
+
+{% include garden/foot.html %}
             </article>
 
             {% if page.links and page.links.external.size > 0 %}
@@ -467,6 +491,8 @@
         </script>
         <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
         {%- endif -%}
+
+        <script src="/static/js/voice-layers.js"></script>
 
         <script>
             // enable all checkboxes

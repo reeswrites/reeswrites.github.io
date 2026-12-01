@@ -1,0 +1,86 @@
+{%- comment -%}
+Agent layer (thought-ecosystem plan §5C, workstream G): ONE JSON-LD record
+per post or thought. _includes/header.html drops jekyll-seo-tag's own
+JSON-LD on both, so this is the only block on the page. Needs the values
+_includes/garden/setup.html assigns.
+
+  thought → CreativeWork, datePublished = planted, dateModified = tended
+  post    → BlogPosting,  datePublished = date,
+            dateModified = tended / last_modified_at / updated_at / date
+
+Voice layers ride in additionalProperty "voiceLayers". Supersession has no
+schema.org term for creative works (schema:supersededBy is only for
+vocabulary terms), so the older entry carries additionalProperty
+"supersededBy" (value = the newer entry's URL) and the newer entry says
+"isBasedOn" the older one. additionalProperty is a single object when only
+voiceLayers is present and a list otherwise; JSON-LD reads both the same.
+{%- endcomment -%}
+{%- if garden_kind == "thought" -%}
+    {%- assign _ld_type = "CreativeWork" -%}
+    {%- assign _ld_published = page.planted -%}
+    {%- assign _ld_modified = page.tended | default: page.planted -%}
+{%- else -%}
+    {%- assign _ld_type = "BlogPosting" -%}
+    {%- assign _ld_published = page.date -%}
+    {%- assign _ld_modified = page.tended | default: page.last_modified_at | default: page.updated_at | default: page.date -%}
+{%- endif -%}
+{%- assign _ld_superseded = false -%}
+{%- if superseded_url and superseded_url != "" -%}{%- assign _ld_superseded = true -%}{%- endif %}
+        <script type="application/ld+json" id="{{ garden_kind }}-jsonld">
+        {
+            "@context": "https://schema.org",
+            "@type": "{{ _ld_type }}",
+            "@id": {{ page.url | absolute_url | append: "#" | append: garden_kind | jsonify }},
+            "url": {{ page.url | absolute_url | jsonify }},
+            "name": {{ page.title | jsonify }},
+            "headline": {{ page.title | jsonify }},
+            "description": {{ page.description | default: "" | jsonify }},
+            "inLanguage": "en",
+            "genre": {{ page.type | default: garden_kind | jsonify }},
+            "creativeWorkStatus": {{ page.maturity | jsonify }},
+            "keywords": {% if page.tags %}{{ page.tags | jsonify }}{% else %}[]{% endif %},
+            "datePublished": {{ _ld_published | date_to_xmlschema | jsonify }},
+            "dateModified": {{ _ld_modified | date_to_xmlschema | jsonify }},
+            {%- if garden_kind == "thought" %}
+            "isPartOf": { "@type": "CollectionPage", "name": "Thoughts", "url": {{ "/thought/" | absolute_url | jsonify }} },
+            {%- else %}
+            "isPartOf": { "@type": "Blog", "name": {{ site.title | jsonify }}, "url": {{ "/posts/all/" | absolute_url | jsonify }} },
+            {%- endif %}
+            {%- if supersedes_url and supersedes_url != "" %}
+            "isBasedOn": { "@type": "CreativeWork", "name": {{ supersedes_title | jsonify }}, "url": {{ supersedes_url | absolute_url | jsonify }} },
+            {%- endif %}
+            "encoding": {
+                "@type": "MediaObject",
+                "encodingFormat": "text/markdown",
+                "contentUrl": {{ garden_md_url | absolute_url | jsonify }}
+            },
+            "author": {
+                "@type": "Person",
+                "name": {{ site.author | jsonify }},
+                "url": {{ site.url | jsonify }}{% if site.contact_email and site.contact_email != "" %},
+                "email": {{ site.contact_email | jsonify }}{% endif %}
+            },
+            {%- if voice_layers contains "claude" or voice_layers contains "rees-edited" %}
+            "contributor": { "@type": "SoftwareApplication", "name": "Claude", "applicationCategory": "AI assistant" },
+            {%- endif %}
+            "additionalProperty": {% if _ld_superseded %}[{% endif %}{
+                "@type": "PropertyValue",
+                "name": "voiceLayers",
+                "description": "Who wrote which blocks. rees = Rees verbatim (unmarked text); rees-edited = Rees, edited by Claude; claude = written by Claude; quote = quoted source. AI-written text is never counted as Rees's.",
+                "value": {{ voice_layers | jsonify }}
+            }{% if _ld_superseded %}, {
+                "@type": "PropertyValue",
+                "name": "supersededBy",
+                "description": "Rees changed his mind: this entry stays up as a record, and the newer entry at this URL replaces it.",
+                "value": {{ superseded_url | absolute_url | jsonify }},
+                "valueReference": { "@type": "CreativeWork", "name": {{ superseded_title | jsonify }}, "url": {{ superseded_url | absolute_url | jsonify }} }
+            }]{% endif %},
+            "potentialAction": {
+                "@type": "CommunicateAction",
+                "name": "Email me about this",
+                "description": "Email Rees about this {{ garden_kind }}. Include which pages you read and what you want to ask.",
+                "target": {{ mailto | jsonify }},
+                "recipient": { "@type": "Person", "name": {{ site.author | jsonify }} }
+            }
+        }
+        </script>

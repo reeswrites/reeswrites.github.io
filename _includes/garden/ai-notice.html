@@ -1,0 +1,9 @@
+{%- comment -%}Meta-box note on any post or thought with Claude-written blocks. include.noun: "note" | "post".{%- endcomment -%}
+{%- if page.has_ai_spans or voice_layers contains "claude" %}
+                        <p class="mt-3 mb-0 ai-notice">
+                            🤖 Parts of this {{ include.noun }} were written by an AI assistant and are
+                            pasted here rather than written by me. Every such passage is
+                            marked and attributed inline &mdash; anything outside those
+                            blocks is mine.
+                        </p>
+{%- endif -%}

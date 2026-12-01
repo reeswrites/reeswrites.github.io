@@ -456,22 +456,57 @@ nav.navbar {
   color: var(--text);
 }
 
-/* ── Voice layers (margin rules; same values as _layouts/thought.html) ───── */
+/* ── The garden: posts and thoughts (thought-ecosystem plan §5B, G) ──────────
+   The ONE home for the voice-layer look, the maturity badge and the
+   superseded-by banner. theme.css is on every page (_includes/header.html), so
+   thoughts, posts, Beliefs, Big Questions and the taste hubs all read these.
+
+   Voice layers, "margin rules": text that is Rees verbatim carries no mark.
+   Every other layer gets a 3px square-cornered left rule and a small label:
+   rees-edited teal, claude purple with slightly muted text, quote gray
+   italic. On posts and thoughts the rule sits on a block quote promoted by
+   static/js/voice-layers.js from a `> [!layer]` marker; the About pages and
+   taste hubs render the same classes server-side. Selectors are class-only
+   (not `blockquote.`) so any element can carry them. Dark variants follow
+   [data-bs-theme] on <html>, which the site sets before paint, rather than
+   prefers-color-scheme, so a manual override stays in sync. */
 .voice-span {
   border-left: 3px solid var(--voice-rule);
   border-radius: 0;
-  padding-left: 1rem;
+  background: none;
+  padding: 0.1rem 0 0.1rem 1rem;
+  margin: 1.5rem 0;
 }
-.voice-span--claude { --voice-rule: #7F77DD; --voice-label: #5b52b8; }
+
+.voice-span--rees-edited { --voice-rule: #1D9E75; --voice-label: #157a5a; }
+.voice-span--claude      { --voice-rule: #7F77DD; --voice-label: #5b52b8; color: var(--voice-muted, #55536a); }
+.voice-span--quote       { --voice-rule: #B4B2A9; --voice-label: #6f6d66; font-style: italic; }
+
 .voice-span__label {
   font-size: 0.78rem;
   font-weight: 600;
+  font-style: normal;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--voice-label);
   margin-bottom: 0.4rem;
 }
+
+.voice-span__label a { color: inherit; text-decoration: underline; }
+
+.voice-span__cite {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  margin: 0.4rem 0 0;
+}
+
+.voice-span > *:last-child { margin-bottom: 0; }
+
+/* One-line legend on any page with marked layers. */
 .voice-legend { color: #666; margin-bottom: 0.6rem; font-size: 0.9rem; }
+.voice-legend:empty { display: none; }
+
 .voice-legend__rule {
   display: inline-block;
   width: 3px;
@@ -480,10 +515,55 @@ nav.navbar {
   vertical-align: -0.1em;
   background: var(--voice-rule);
 }
-.voice-legend__item--claude { --voice-rule: #7F77DD; }
-[data-bs-theme="dark"] .voice-span--claude { --voice-rule: #9b94ea; --voice-label: #bdb7f5; }
+.voice-legend__item--rees-edited { --voice-rule: #1D9E75; }
+.voice-legend__item--claude      { --voice-rule: #7F77DD; }
+.voice-legend__item--quote       { --voice-rule: #B4B2A9; }
+
+[data-bs-theme="dark"] .voice-span--rees-edited { --voice-rule: #3fbf93; --voice-label: #6fd6b0; }
+[data-bs-theme="dark"] .voice-span--claude      { --voice-rule: #9b94ea; --voice-label: #bdb7f5; --voice-muted: #bdbacb; }
+[data-bs-theme="dark"] .voice-span--quote       { --voice-rule: #8a887f; --voice-label: #b9b7ae; }
 [data-bs-theme="dark"] .voice-legend { color: #a9a9a9; }
-[data-bs-theme="dark"] .voice-legend__item--claude { --voice-rule: #9b94ea; }
+[data-bs-theme="dark"] .voice-legend__item--rees-edited { --voice-rule: #3fbf93; }
+[data-bs-theme="dark"] .voice-legend__item--claude      { --voice-rule: #9b94ea; }
+[data-bs-theme="dark"] .voice-legend__item--quote       { --voice-rule: #8a887f; }
+
+/* Maturity: seedling → budding → evergreen. Posts default to evergreen. */
+.maturity {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1.5px solid;
+  text-transform: lowercase;
+}
+.maturity--seedling  { color: #4a7d3f; border-color: #a8cea0; background: #f2f9f0; }
+.maturity--budding   { color: #8a6d1f; border-color: #d9c37e; background: #fdf9ec; }
+.maturity--evergreen { color: #2f6b62; border-color: #93c4bb; background: #eef7f5; }
+[data-bs-theme="dark"] .maturity--seedling  { color: #a8dfa0; border-color: #3f6b39; background: #1b2a19; }
+[data-bs-theme="dark"] .maturity--budding   { color: #e3ca85; border-color: #6b5a25; background: #2a2417; }
+[data-bs-theme="dark"] .maturity--evergreen { color: #9ad6cb; border-color: #35635a; background: #172724; }
+
+/* "Superseded by" banner + "replaces" line (revision rule: a change of mind
+   is a new entry; the old one stays up, pointing at the new one). */
+.garden-banner {
+  border: 1.5px solid #d9c37e;
+  background: #fdf9ec;
+  color: #5c4a14;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+.garden-banner a { color: inherit; font-weight: 600; }
+.garden-banner--unresolved { border-color: #d98080; background: #fdf0f0; color: #7a2020; }
+.garden-supersedes { font-size: 0.9rem; }
+[data-bs-theme="dark"] .garden-banner { border-color: #6b5a25; background: #2a2417; color: #e3ca85; }
+[data-bs-theme="dark"] .garden-banner--unresolved { border-color: #7a3030; background: #2a1717; color: #f0a8a8; }
+
+.ai-notice { font-size: 0.9rem; }
+
+/* Foot of every post and thought: legend + "Email me about this". */
+.garden-foot { margin-top: 2.5rem; font-size: 0.9rem; }
 
 /* ── Taste areas (/taste/*) ──────────────────────────────────────────────── */
 .taste-status--hub      { background: var(--type-steps);   color: #fff; }
@@ -498,7 +578,7 @@ nav.navbar {
   border-bottom: 1px solid var(--border);
 }
 .taste-principle:last-child { border-bottom: 0; }
-.taste-principle.voice-span { padding-left: 1rem; }
+.taste-principle.voice-span { padding-left: 1rem; margin: 0; }
 .taste-principle__n {
   flex: 0 0 1.75rem;
   height: 1.75rem;
