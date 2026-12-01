@@ -141,3 +141,59 @@ def test_posts_still_index_normally_without_any_thoughts(tmp_path, monkeypatch):
     assert data["2024-01-01-Target"]["links_here"] == [
         {"url": "/posts/source/", "title": "Source"}
     ]
+
+
+def test_big_questions_data_file_feeds_the_big_questions_bucket(tmp_path, monkeypatch):
+    """The Big Questions page is generated from _data/big_questions.json, so its
+    source has no {% post_url %} tags: posts (and sub-question links) listed in
+    the data file must still be indexed under big_questions, by slug, while
+    off-site and unknown URLs are ignored."""
+    import json
+
+    out = tmp_path / "_data"
+    out.mkdir()
+    monkeypatch.setattr(config, "SITE_ROOT", str(tmp_path))
+    monkeypatch.setattr(config, "OUTPUT_DATA_DIR", str(out))
+
+    _write(
+        tmp_path / "_posts" / "2024-01-01-Long-Filename-Title.md",
+        ["title: Listed", "slug: listed"],
+        "nothing here",
+    )
+    _write(
+        tmp_path / "_posts" / "2024-02-01-Linked-From-Sub.md",
+        ["title: Sub"],
+        "nothing here",
+    )
+    _write(
+        tmp_path / "pages" / "about" / "Big Questions.md",
+        ["title: Big Questions", "permalink: /about-big-questions/"],
+        "{% for q in site.data.big_questions %}{{ q.question }}{% endfor %}",
+    )
+    (out / "big_questions.json").write_text(
+        json.dumps(
+            [
+                {
+                    "question": "Q?",
+                    "posts": [
+                        {"title": "Listed", "url": "https://reeswrites.com/posts/listed/"},
+                        {"title": "Off-site", "url": "https://github.com/x/y"},
+                        {"title": "Gone", "url": "https://reeswrites.com/posts/no-such-post/"},
+                    ],
+                    "sub_questions": [
+                        {"text": "s", "wording": "rees",
+                         "links": [{"title": "Sub", "url": "/posts/Linked-From-Sub/"}]}
+                    ],
+                }
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    generate_backlinks()
+    data = load_output(out, "backlinks")
+
+    ref = {"url": "/about-big-questions/", "title": "Big Questions"}
+    assert data["2024-01-01-Long-Filename-Title"]["big_questions"] == [ref]
+    assert data["2024-02-01-Linked-From-Sub"]["big_questions"] == [ref]
+    assert "no-such-post" not in json.dumps(data)

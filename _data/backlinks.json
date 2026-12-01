@@ -896,10 +896,6 @@
             {
                 "url": "/posts/fitness-learnings-opinions/",
                 "title": "Fitness Learnings and Opinions"
-            },
-            {
-                "url": "/about-beliefs/",
-                "title": "Some Things I Believe"
             }
         ]
     },
@@ -1875,71 +1871,6 @@
             }
         ]
     },
-    "2024-06-19-Assisted-Suicide-for-Mental-Ill": {
-        "anthologies": [],
-        "big_questions": [],
-        "links_here": [
-            {
-                "url": "/about-beliefs/",
-                "title": "Some Things I Believe"
-            }
-        ]
-    },
-    "2023-12-16-Social-media-habit-not-addiction": {
-        "anthologies": [],
-        "big_questions": [],
-        "links_here": [
-            {
-                "url": "/about-beliefs/",
-                "title": "Some Things I Believe"
-            }
-        ]
-    },
-    "2024-01-26-Building-Yourself-In-Public": {
-        "anthologies": [
-            {
-                "url": "/anthologies/my-favorite-articles",
-                "title": "Favorite Articles That I've Written"
-            }
-        ],
-        "big_questions": [
-            {
-                "url": "/about-big-questions/",
-                "title": "Big Questions"
-            }
-        ],
-        "links_here": []
-    },
-    "2025-01-03-The-Effects-of-Different-Reducetarian-Splits": {
-        "anthologies": [],
-        "big_questions": [
-            {
-                "url": "/about-big-questions/",
-                "title": "Big Questions"
-            }
-        ],
-        "links_here": []
-    },
-    "2025-01-17-Gym-Rats-Are-The-Perfect-Reducetarian-Target": {
-        "anthologies": [],
-        "big_questions": [
-            {
-                "url": "/about-big-questions/",
-                "title": "Big Questions"
-            }
-        ],
-        "links_here": []
-    },
-    "2025-02-23-Teaching-Children-Ethics": {
-        "anthologies": [],
-        "big_questions": [
-            {
-                "url": "/about-big-questions/",
-                "title": "Big Questions"
-            }
-        ],
-        "links_here": []
-    },
     "2024-04-02-The-Problems-With-Romantic-Desire": {
         "anthologies": [
             {
@@ -2042,6 +1973,21 @@
             }
         ],
         "big_questions": [],
+        "links_here": []
+    },
+    "2024-01-26-Building-Yourself-In-Public": {
+        "anthologies": [
+            {
+                "url": "/anthologies/my-favorite-articles",
+                "title": "Favorite Articles That I've Written"
+            }
+        ],
+        "big_questions": [
+            {
+                "url": "/about-big-questions/",
+                "title": "Big Questions"
+            }
+        ],
         "links_here": []
     },
     "2024-05-17-Reach-Out-First": {
@@ -2166,5 +2112,115 @@
             }
         ]
     },
-    "last_updated": "2026-09-03"
+    "2026-09-03-What-would-life-look-like-when-prioritizing-pleasure": {
+        "anthologies": [],
+        "big_questions": [
+            {
+                "url": "/about-big-questions/",
+                "title": "Big Questions"
+            }
+        ],
+        "links_here": []
+    },
+    "2026-05-24-How-to-love-your-life": {
+        "anthologies": [],
+        "big_questions": [
+            {
+                "url": "/about-big-questions/",
+                "title": "Big Questions"
+            }
+        ],
+        "links_here": []
+    },
+    "2026-04-24-What-is-a-relationship-ontologically?": {
+        "anthologies": [],
+        "big_questions": [
+            {
+                "url": "/about-big-questions/",
+                "title": "Big Questions"
+            }
+        ],
+        "links_here": []
+    },
+    "2025-11-25-Thoughts-on-Polynormativity": {
+        "anthologies": [],
+        "big_questions": [
+            {
+                "url": "/about-big-questions/",
+                "title": "Big Questions"
+            }
+        ],
+        "links_here": []
+    },
+    "2025-11-19-AI-Usage-Acceptability-Spectrum": {
+        "anthologies": [],
+        "big_questions": [
+            {
+                "url": "/about-big-questions/",
+                "title": "Big Questions"
+            }
+        ],
+        "links_here": []
+    },
+    "2026-02-13-Thoughts-and-Questions-Around-AI-Adoption": {
+        "anthologies": [],
+        "big_questions": [
+            {
+                "url": "/about-big-questions/",
+                "title": "Big Questions"
+            }
+        ],
+        "links_here": []
+    },
+    "2026-03-27-More-Thoughts-on-AI-Adoption": {
+        "anthologies": [],
+        "big_questions": [
+            {
+                "url": "/about-big-questions/",
+                "title": "Big Questions"
+            }
+        ],
+        "links_here": []
+    },
+    "2025-01-03-The-Effects-of-Different-Reducetarian-Splits": {
+        "anthologies": [],
+        "big_questions": [
+            {
+                "url": "/about-big-questions/",
+                "title": "Big Questions"
+            }
+        ],
+        "links_here": []
+    },
+    "2025-01-17-Gym-Rats-Are-The-Perfect-Reducetarian-Target": {
+        "anthologies": [],
+        "big_questions": [
+            {
+                "url": "/about-big-questions/",
+                "title": "Big Questions"
+            }
+        ],
+        "links_here": []
+    },
+    "2025-02-23-Teaching-Children-Ethics": {
+        "anthologies": [],
+        "big_questions": [
+            {
+                "url": "/about-big-questions/",
+                "title": "Big Questions"
+            }
+        ],
+        "links_here": []
+    },
+    "2026-06-17-LLMs-Humor-Play": {
+        "anthologies": [],
+        "big_questions": [
+            {
+                "url": "/about-big-questions/",
+                "title": "Big Questions"
+            }
+        ],
+        "links_here": []
+    },
+    "last_updated": "2026-12-01"
 }

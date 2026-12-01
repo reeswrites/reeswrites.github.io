@@ -62,6 +62,13 @@
 
                     {% assign backlinks = '' | split: '' %}
 
+                    {% include big-question-membership.html permalink=page.permalink %}
+                    {% if in_big_question %}
+                        <p class="mt-3 mb-0">
+                            This page is part of a <a href="/about-big-questions/">Big Question</a>.
+                        </p>
+                    {% endif %}
+
                     {% assign sorted_pages = site.pages | sort: "url" %}
                     {% for entry in sorted_pages %}
                         {% unless entry.url contains ".json" %}
@@ -71,9 +78,8 @@
                                         This page is part of the <a href="{{entry.url}}">{{entry.title}}</a> Anthology.
                                     </p>
                                 {% elsif entry.url contains "/about-big-questions" %}
-                                    <p class="mt-3 mb-0">
-                                        This page is part of a <a href="{{entry.url}}">Big Question</a>.
-                                    </p>
+                                    {% comment %}Membership comes from _data/big_questions.json (above): the page is
+                                    generated from it, so its raw content no longer names this permalink.{% endcomment %}
                                 {% else %}
                                     {% assign backlinks = backlinks | push: entry %}
                                 {% endif %}

@@ -1,0 +1,32 @@
+{%- comment -%}
+Turn a URL from a Notion snapshot (_data/positions.json, _data/big_questions.json)
+into an href that is safe to publish. Sets `safe_href` in the caller's scope:
+  - "" unless the URL is http(s) and not a notion.* URL (Notion links are
+    private workspace links and never go on the site);
+  - this site's own URLs (site.url prefix) become root-relative, so they work
+    on any host the site is served from;
+  - any other public URL passes through unchanged.
+Usage: {% include site-href.html url=row.moved_by_link %}{% if safe_href != "" %}…{% endif %}
+{%- endcomment -%}
+{%- assign safe_href = "" -%}
+{%- assign _sh_url = include.url | default: "" | strip -%}
+{%- assign _sh_low = _sh_url | downcase -%}
+{%- assign _sh_h7 = _sh_low | slice: 0, 7 -%}
+{%- assign _sh_h8 = _sh_low | slice: 0, 8 -%}
+{%- if _sh_h7 == "http://" or _sh_h8 == "https://" -%}
+{%- unless _sh_low contains "notion." -%}
+{%- assign safe_href = _sh_url -%}
+{%- assign _sh_site = site.url | default: "" | downcase -%}
+{%- assign _sh_len = _sh_site | size -%}
+{%- if _sh_len > 0 -%}
+{%- assign _sh_pre = _sh_low | slice: 0, _sh_len -%}
+{%- assign _sh_next = _sh_low | slice: _sh_len, 1 -%}
+{%- if _sh_pre == _sh_site -%}
+{%- if _sh_next == "/" or _sh_next == "" -%}
+{%- assign safe_href = _sh_url | slice: _sh_len, 2000 -%}
+{%- if safe_href == "" -%}{%- assign safe_href = "/" -%}{%- endif -%}
+{%- endif -%}
+{%- endif -%}
+{%- endif -%}
+{%- endunless -%}
+{%- endif -%}

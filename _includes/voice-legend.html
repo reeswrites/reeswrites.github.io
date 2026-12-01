@@ -1,0 +1,13 @@
+{%- comment -%}
+Server-rendered twin of the legend VoiceLayerHandler builds on thoughts
+(_layouts/thought.html): one line naming only the layers present on the page.
+Params: rees_edited / claude (true when that layer appears), claude_text
+(legend wording for the claude layer; default "written by Claude").
+Renders nothing when neither layer is present.
+{%- endcomment -%}
+{%- if include.rees_edited or include.claude -%}
+<p id="voice-legend" class="voice-legend">Voices: plain text is mine, verbatim
+{%- if include.rees_edited %} · <span class="voice-legend__item voice-legend__item--rees-edited" data-voice-layer="rees-edited"><span class="voice-legend__rule" aria-hidden="true"></span>Rees, edited by Claude</span>{% endif -%}
+{%- if include.claude %} · <span class="voice-legend__item voice-legend__item--claude" data-voice-layer="claude"><span class="voice-legend__rule" aria-hidden="true"></span>{{ include.claude_text | default: "written by Claude" }}</span>{% endif -%}
+.</p>
+{%- endif -%}

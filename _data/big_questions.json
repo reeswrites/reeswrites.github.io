@@ -1,0 +1,182 @@
+[
+  {
+    "question": "What is pleasure, and why is it good?",
+    "status": "new",
+    "was": null,
+    "sub_questions": [
+      {"text": "Is pleasure good, and why? If we knew everything, would hedonism fall out?", "wording": "machine", "links": []},
+      {"text": "even if we know what we are, how we are, who we are, does that necessarily say how to live our life?", "wording": "rees", "links": []},
+      {"text": "Did pain or pleasure evolve first, and is that why avoiding and seeking feel different?", "wording": "machine", "links": []},
+      {"text": "Is pleasure the only good (the experience machine)?", "wording": "machine", "links": []}
+    ],
+    "posts": [
+      {"title": "What would life look like when prioritizing pleasure?", "url": "https://reeswrites.com/posts/what-would-life-look-like-when-prioritizing-pleasure/"},
+      {"title": "How to love your life", "url": "https://reeswrites.com/posts/how-to-love-your-life/"}
+    ]
+  },
+  {
+    "question": "Do wanting and liking explain what we do?",
+    "status": "new",
+    "was": null,
+    "sub_questions": [
+      {"text": "Is all behavior valence-driven, or only intentional action?", "wording": "machine", "links": []},
+      {"text": "Do desire, craving, compulsion and rumination run on one pipeline, and what are the levers of control?", "wording": "machine", "links": []},
+      {"text": "What is a need?", "wording": "machine", "links": []},
+      {"text": "what does need mean?", "wording": "rees", "links": []},
+      {"text": "really we need to think about this from first principles", "wording": "rees", "links": []},
+      {"text": "Could an LLM be addicted? Do wanting and liking come apart inside models?", "wording": "machine", "links": []}
+    ],
+    "posts": []
+  },
+  {
+    "question": "How can we come to like more things, and like them better?",
+    "status": "new",
+    "was": null,
+    "sub_questions": [
+      {"text": "Is expanding what you like a fundamental good?", "wording": "machine", "links": []},
+      {"text": "Breadth vs depth?", "wording": "machine", "links": []},
+      {"text": "breadth and depth may be the same thing in some ways ... its almost like fractal really", "wording": "rees", "links": []},
+      {"text": "What makes liking genuine: how high a floor, how visible a menu, how cheap an exit?", "wording": "machine", "links": []}
+    ],
+    "posts": [
+      {"title": "hedonic-expansionism-model (GitHub)", "url": "https://github.com/reeswrites/hedonic-expansionism-model"}
+    ]
+  },
+  {
+    "question": "What happens to love, sex and relationships once they're unbundled?",
+    "status": "reworded",
+    "was": "What are the possibilities of non-monogamy in transforming the way that we connect and relate to others?",
+    "sub_questions": [
+      {"text": "Is love a bundle that family and romance monopolize, and what's left once it's unbundled?", "wording": "machine", "links": []},
+      {"text": "Is unbundling sex and love necessary, and is it sufficient, to change how we connect?", "wording": "machine", "links": []},
+      {"text": "What would it mean for relationships to be a hedonic technology? Are the norms the technology?", "wording": "machine", "links": []},
+      {"text": "Is unconditional love fine for parents but not partners? Should it exist under family abolition?", "wording": "machine", "links": [
+        {"title": "Research Notes #0", "url": "https://reeswrites.substack.com/p/research_notes_00"}
+      ]}
+    ],
+    "posts": [
+      {"title": "Abolishing Romance", "url": "https://reeswrites.com/anthologies/abolishing-romance"},
+      {"title": "Reimagining Relationships", "url": "https://reeswrites.com/anthologies/reimagining-relationships"},
+      {"title": "What is a relationship ontologically?", "url": "https://reeswrites.com/posts/relationship-ontology/"},
+      {"title": "Thoughts on Polynormativity", "url": "https://reeswrites.com/posts/thoughts-on-polynormativity/"}
+    ]
+  },
+  {
+    "question": "How does liberation start, and what should change first?",
+    "status": "new",
+    "was": null,
+    "sub_questions": [
+      {"text": "i'm tryna create a general theory of liberation how it starts how to prioritize and sequence changes and predict down systems consequences as a way to better prioritize actions", "wording": "rees", "links": []},
+      {"text": "What change is most upstream?", "wording": "machine", "links": []},
+      {"text": "Can we have human liberation without non-human liberation?", "wording": "machine", "links": []},
+      {"text": "Can the marriage bundle be unbundled, one good at a time?", "wording": "machine", "links": []},
+      {"text": "Does anarchy mean no rules? Do we need institutions?", "wording": "machine", "links": []}
+    ],
+    "posts": []
+  },
+  {
+    "question": "How can we connect to people, and what does it take to center friendship?",
+    "status": "reworded",
+    "was": "How can we connect to people (at scale)?",
+    "sub_questions": [
+      {"text": "How can someone find, make, and keep friends while centering friendship in their life?", "wording": "rees", "links": [
+        {"title": "Personal Community Building", "url": "https://reeswrites.com/anthologies/personal-community-building"},
+        {"title": "Building Yourself in Public", "url": "https://reeswrites.com/posts/building-yourself-in-public/"},
+        {"title": "Hosting for Emerging Adults", "url": "https://reeswrites.com/anthologies/hosting-for-emerging-adults"}
+      ]},
+      {"text": "Is relating a craft, and is there precedent that isn't prescriptive?", "wording": "machine", "links": []},
+      {"text": "Do people need to be seen, or is it a wound?", "wording": "machine", "links": [
+        {"title": "Research Notes #0", "url": "https://reeswrites.substack.com/p/research_notes_00"}
+      ]},
+      {"text": "Does unfiltered speech or external processing hand interpretive labor to listeners?", "wording": "machine", "links": []}
+    ],
+    "posts": [
+      {"title": "Personal Community Building", "url": "https://reeswrites.com/anthologies/personal-community-building"},
+      {"title": "Building Yourself in Public", "url": "https://reeswrites.com/posts/building-yourself-in-public/"},
+      {"title": "Hosting for Emerging Adults", "url": "https://reeswrites.com/anthologies/hosting-for-emerging-adults"}
+    ]
+  },
+  {
+    "question": "What happens to thinking when we externalize it into AI?",
+    "status": "new",
+    "was": null,
+    "sub_questions": [
+      {"text": "on better thinking with ai - is it possible? or external icing thought in the most literal way", "wording": "rees", "links": []},
+      {"text": "Is it extended cognition?", "wording": "machine", "links": []},
+      {"text": "i think it's just extended cognition", "wording": "rees", "links": []},
+      {"text": "How does AI change information foraging, and why are people more skeptical of it in thinking than in other parts of life?", "wording": "machine", "links": []},
+      {"text": "When is AI use acceptable, and where's the balance against environmental cost?", "wording": "machine", "links": []}
+    ],
+    "posts": [
+      {"title": "AI Usage Acceptability Spectrum", "url": "https://reeswrites.com/posts/ai-acceptability-spectrum/"},
+      {"title": "Thoughts and Questions Around AI Adoption", "url": "https://reeswrites.com/posts/ai-adoption/"},
+      {"title": "More Thoughts on AI Adoption", "url": "https://reeswrites.com/posts/more-thoughts-on-ai-adoption/"}
+    ]
+  },
+  {
+    "question": "Can good rules be found and proven, not just trained?",
+    "status": "new",
+    "was": null,
+    "sub_questions": [
+      {"text": "Can alignment come from mechanism instead of training?", "wording": "machine", "links": []},
+      {"text": "maybe it's not provable, but surely we can get better over time, like hill climb something maybe, or like good enough", "wording": "rees", "links": []},
+      {"text": "Are multi-agent and single-agent rules really different questions?", "wording": "machine", "links": []},
+      {"text": "i am interested in single agent too - are they really different questions", "wording": "rees", "links": []},
+      {"text": "Do capable models exploit seams the proof checker missed?", "wording": "machine", "links": []}
+    ],
+    "posts": []
+  },
+  {
+    "question": "How can we get more people to eat plant-based?",
+    "status": "kept",
+    "was": "How can we get more people to eat plant-based?",
+    "sub_questions": [
+      {"text": "How can we make eating plant-based easier/less effort?", "wording": "rees", "links": [
+        {"title": "Lazy Vegan Meals", "url": "https://reeswrites.com/posts/lazy-vegan-meals/"}
+      ]},
+      {"text": "How can we categorize/organize diets that aim to reduce meat consumption in different ways?", "wording": "rees", "links": [
+        {"title": "Reducetarian Splits", "url": "https://reeswrites.com/posts/reducetarian-splits/"}
+      ]},
+      {"text": "Can we create a Reducetarian split that maximizes flexibility and control?", "wording": "rees", "links": [
+        {"title": "Vegan at Home", "url": "https://reeswrites.com/posts/vegan-at-home/"}
+      ]},
+      {"text": "How can we get people heavily involved in gym/fitness culture to eat more plant-based?", "wording": "rees", "links": [
+        {"title": "Gym Rats Are The Perfect Reducetarian Target", "url": "https://reeswrites.com/posts/gym-rats-reducetarian/"}
+      ]}
+    ],
+    "posts": [
+      {"title": "Lazy Vegan Meals", "url": "https://reeswrites.com/posts/lazy-vegan-meals/"},
+      {"title": "Reducetarian Splits", "url": "https://reeswrites.com/posts/reducetarian-splits/"},
+      {"title": "Vegan at Home", "url": "https://reeswrites.com/posts/vegan-at-home/"},
+      {"title": "Gym Rats Are The Perfect Reducetarian Target", "url": "https://reeswrites.com/posts/gym-rats-reducetarian/"}
+    ]
+  },
+  {
+    "question": "How can we teach children ethical principles in order to accelerate their own moral development and/or help them be the best members of a polite society?",
+    "status": "kept",
+    "was": "How can we teach children ethical principles in order to accelerate their own moral development and/or help them be the best members of a polite society?",
+    "sub_questions": [
+      {"text": "How can we teach children ethics in developmentally appropriate milestones?", "wording": "rees", "links": [
+        {"title": "Teaching Children Ethics", "url": "https://reeswrites.com/posts/teaching-children-ethics/"}
+      ]}
+    ],
+    "posts": [
+      {"title": "Teaching Children Ethics", "url": "https://reeswrites.com/posts/teaching-children-ethics/"}
+    ]
+  },
+  {
+    "question": "What is amusement, and why do we laugh?",
+    "status": "new",
+    "was": null,
+    "sub_questions": [
+      {"text": "Where does humor fit?", "wording": "machine", "links": [
+        {"title": "LLMs, Humor, Play", "url": "https://reeswrites.com/posts/llms-humor-play/"}
+      ]},
+      {"text": "connecting humor and hedonic expansion would be interesting", "wording": "rees", "links": []},
+      {"text": "i think amusement is the right target", "wording": "rees", "links": []}
+    ],
+    "posts": [
+      {"title": "LLMs, Humor, Play", "url": "https://reeswrites.com/posts/llms-humor-play/"}
+    ]
+  }
+]

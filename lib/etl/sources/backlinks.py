@@ -20,12 +20,16 @@ connected thinking from a pile of notes.
 Each entry has three buckets:
 
   anthologies   – pages whose URL contains ``/anthologies``
-  big_questions – pages whose URL contains ``/about-big-questions``
+  big_questions – pages whose URL contains ``/about-big-questions``, plus
+                  posts listed in ``_data/big_questions.json`` (the Big
+                  Questions page is generated from that file, so its source
+                  no longer carries ``{% post_url %}`` tags)
   links_here    – all other pages and posts that reference this post
 """
 
 from __future__ import annotations
 
+import json
 import logging
 import re
 from pathlib import Path
@@ -42,6 +46,11 @@ _POST_URL_RE = re.compile(r"\{%-?\s*post_url\s+([\w,.-]+)\s*-?%\}")
 # Anchored on the leading slash so it cannot match the /thought/ index itself,
 # an absolute URL on another host, or /thought/feed.xml.
 _THOUGHT_URL_RE = re.compile(r"(?<!\w)/thought/([a-z0-9][a-z0-9-]*)/?(?=[\s\"')\]#?]|$)", re.I)
+
+# A post URL on this site, absolute or root-relative: captures the slug.
+_BQ_POST_URL_RE = re.compile(
+    r"^(?:https?://(?:www\.)?reeswrites\.com)?/posts/([A-Za-z0-9_.-]+)/?(?:[?#].*)?$"
+)
 
 
 def _classify_url(url: str) -> str | None:
@@ -130,6 +139,46 @@ def generate_backlinks() -> None:
             target = m.group(1)
             if target in post_stems:
                 _add(target, bucket, {"url": url, "title": title})
+
+    # ── Big Questions data (the page renders it; see pages/about/) ──────────
+    # Posts and sub-question links are absolute reeswrites.com URLs, so map
+    # /posts/<slug>/ back to the post stem. The referencing page is whichever
+    # page has an /about-big-questions permalink; without one, nothing is added.
+    bq_page = None
+    for page_path in sorted(pages_dir.rglob("*.md")):
+        try:
+            doc = frontmatter.load(str(page_path))
+        except Exception:
+            continue
+        url = str(doc.get("permalink") or "").strip()
+        if _classify_url(url) == "big_questions":
+            bq_page = {"url": url, "title": str(doc.get("title") or page_path.stem)}
+            break
+    bq_data = root / "_data" / "big_questions.json"
+    if bq_page and bq_data.exists():
+        slug_to_stem: dict[str, str] = {}
+        for post_path in (root / "_posts").glob("*.md"):
+            try:
+                pdoc = frontmatter.load(str(post_path))
+            except Exception:
+                continue
+            slug = str(pdoc.get("slug") or "") or re.sub(
+                r"^\d{4}-\d{1,2}-\d{1,2}-", "", post_path.stem
+            )
+            slug_to_stem[slug] = post_path.stem
+        try:
+            questions = json.loads(bq_data.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            questions = []
+        for q in questions if isinstance(questions, list) else []:
+            urls = [p.get("url") for p in q.get("posts") or []]
+            for sub in q.get("sub_questions") or []:
+                urls += [lk.get("url") for lk in sub.get("links") or []]
+            for u in urls:
+                m = _BQ_POST_URL_RE.match(str(u or ""))
+                stem = slug_to_stem.get(m.group(1)) if m else None
+                if stem:
+                    _add(stem, "big_questions", bq_page)
 
     # ── Scan everything for links TO thoughts (plain-URL, not post_url) ─────
     sources: list[tuple[Path, str]] = (

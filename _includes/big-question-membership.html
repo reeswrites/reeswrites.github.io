@@ -1,0 +1,19 @@
+{%- comment -%}
+Sets `in_big_question` (true/false) in the caller's scope: whether
+include.permalink is one of the posts, or sub-question links, in
+_data/big_questions.json. Trailing slashes are ignored on both sides.
+{%- endcomment -%}
+{%- assign in_big_question = false -%}
+{%- assign _bqm_target = include.permalink | default: "" | append: "/" | replace: "//", "/" -%}
+{%- for _bqm_q in site.data.big_questions -%}
+{%- assign _bqm_urls = _bqm_q.posts | map: "url" -%}
+{%- for _bqm_s in _bqm_q.sub_questions -%}
+{%- assign _bqm_more = _bqm_s.links | map: "url" -%}
+{%- assign _bqm_urls = _bqm_urls | concat: _bqm_more -%}
+{%- endfor -%}
+{%- for _bqm_u in _bqm_urls -%}
+{%- include site-href.html url=_bqm_u -%}
+{%- assign _bqm_href = safe_href | append: "/" | replace: "//", "/" -%}
+{%- if safe_href != "" and _bqm_href == _bqm_target -%}{%- assign in_big_question = true -%}{%- endif -%}
+{%- endfor -%}
+{%- endfor -%}
