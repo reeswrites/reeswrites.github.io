@@ -48,7 +48,7 @@ its source chat only if Rees chooses) · *quoted source* (cited).
 | Data pages *(exists)* | `pages/data/*` (listening, movies, tv, books_read, beer, fitness…) | **What he consumed** — logs and ratings, ETL in `lib/etl/sources/` (lastfm, letterboxd, trakt, goodreads, untappd, apple, google) |
 | Inventory *(exists)* | `pages/inventory/*` | **What he owns** |
 | Anthologies *(exists)* | `pages/anthologies/*` | Hand-curated reading paths through his writing |
-| Beliefs, Big Questions *(exist)* | `pages/about/Beliefs.md`, `Big Questions.md` | Natural entry points for "what does Rees think" |
+| Beliefs, Big Questions *(exist)* | `pages/about/Beliefs.md`, `Big Questions.md` | Natural entry points for "what does Rees think"; Beliefs is generated from the Notion Beliefs register (`_data/beliefs.json`) |
 | Graph, topics, stats, backlinks *(exist)* | `pages/writing/*`, `_data/graph.json`, `backlinks.json` | Navigation across writing |
 | robots.txt *(exists)* | `/robots.txt` | Already allows all AI crawlers incl. ClaudeBot, GPTBot, PerplexityBot; `Content-Signal: search=yes, ai-train=yes, ai-input=yes`; sitemap |
 | Taste hubs *(exist, but in Notion only)* | Notion: Film and Recipes hubs (Aug 26) | Built from Exo data in his "exploration mapping" layout; not on the site |
@@ -149,12 +149,13 @@ email they send is sharper.
 | Notion | Data source | Fields this workstream reads |
 |---|---|---|
 | **Concepts** | `collection://4293f93c-a2bc-81a5-ada7-000b05f6723d` | Concept (title), Aliases, Current conception ("Rees's words where possible"), Lineage (URL of the lineage page), Split from / Split into (self-relations), Positions, Questions, Status (Proposed · Confirmed · Dormant), Authorship (Rees · Mixed · AI), **Public** |
-| **Positions** | `collection://4293f93c-a2bc-81e4-a2dd-000b85b59185` | Claim (title), Stance (Endorse · Lean yes · Wondering · Lean no · Reject), Kind (Substantive · Boundary), Since (date), His words (verbatim; may be empty), Moved by (text) + Moved by link, Supersedes / Superseded by, Concepts, Questions, Confidence, Source, Status (Proposed · Current · Superseded), Authorship, **Public** |
+| **Beliefs register** (replaces Positions, which no longer exists) | `collection://4293f93c-a2bc-81c2-96d3-000b6130c322` | Claim (title; a **label**, not his words), Status (Held · Revised · Dropped · Pending · Open question), Kind (Substantive · Boundary · Taste), Confidence (Low · Medium · High · Unstated), Quote (**his words, verbatim**; may be empty), Source link, Date stated, Concepts, Supersedes / Superseded by, **Public**. Also Area, Authorship, Source, Moved by (+ link), Notes, which the site does not read. Single source for the Beliefs page: `lib/etl/sources/beliefs.py` → `_data/beliefs.json` (shown = Public ∧ Status ∈ {Held, Open question}; Taste its own section; Revised only as history under its shown replacement, orphans dropped; Dropped/Pending never). |
 | **Questions** (Research Log) | `collection://41c3f93c-a2bc-809c-b5f1-000b9ebc1cdc` | Title, Asked on, Theme, Related / Related to, Post (published post URL), Written about? — **no Public field** |
 | Lineage pages | one Notion page per concept (e.g. "Pleasure: lineage") | Prose compiled by Claude from his notes: Now / History / Boundary beliefs / For Rees to check |
 
-At planning time: 9 Positions rows (6 Current·Public, 1 Superseded·Public, 2 Superseded·private,
-1 Proposed); seeded Concepts include Love, Pleasure, Unbundling.
+Beliefs register on Dec 1: 113 rows (45 Held·Public incl. 14 Taste, 3 Open question·Public, 5 Revised·Public,
+3 Revised·private, 5 Open question·private, 51 Pending, 1 Dropped); seeded Concepts include Love, Pleasure, Unbundling.
+Where F1–F3 below say "Positions", read "Beliefs register" (Stance → Status, His words → Quote, Since → Date stated).
 
 #### F1. Export: Notion → `_data/lineage.json` (+ generated concept stubs)
 - New ETL source `lib/etl/sources/notion_lineage.py`, run **locally** like the other sources

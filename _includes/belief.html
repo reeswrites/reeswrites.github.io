@@ -1,53 +1,38 @@
 {%- comment -%}
-One row of _data/positions.json as a list item on the Beliefs page.
-Voice layer from `authorship` (thought-ecosystem plan §5F1): Rees → plain,
-Mixed → rees-edited, anything else (AI, empty, unknown) → claude, because
-attribution never silently degrades to "his". The rule wraps the claim and the
-"I used to think" line (whose "what moved it" note carries the row's
-authorship); `his_words` sits outside the rule, plain and quoted, because it
-is always his verbatim. When his words are the claim give or take case and a
-full stop (most of the 2024 list), they are shown once, as the claim.
+One shown row of _data/beliefs.json (the Notion Beliefs register) as a list
+item on the Beliefs page.
+
+"Never show Claude's wording as mine": `quote` is Rees's words and renders
+verbatim inside <q> (his voice, plain). `label` is a short label, often worded
+by Claude: it renders as .belief__label (bold, never in quote marks, never the
+his-words style). When the quote already says the label word for word
+(`label_is_quote`, the 2024 list) the words are shown once, as his quote. A row
+with no quote shows only its label. Revised rows the ETL hung under this one
+render as "Earlier view" lines, newest first, the same way.
 Param: row.
 {%- endcomment -%}
 {%- assign r = include.row -%}
-{%- case r.authorship -%}
-{%- when "Rees" -%}{%- assign layer = "rees" -%}
-{%- when "Mixed" -%}{%- assign layer = "rees-edited" -%}
-{%- else -%}{%- assign layer = "claude" -%}
-{%- endcase -%}
-{%- assign words_are_claim = false -%}
-{%- if r.his_words and layer == "rees" -%}
-{%- assign _claim_key = r.claim | downcase | remove: "." | strip -%}
-{%- assign _words_key = r.his_words | downcase | remove: "." | strip -%}
-{%- if _claim_key == _words_key -%}{%- assign words_are_claim = true -%}{%- endif -%}
-{%- endif -%}
-<li class="belief" data-id="{{ r.id }}" data-voice-layer="{{ layer }}" data-stance="{{ r.stance }}">
-<div class="belief__body{% if layer != 'rees' %} voice-span voice-span--{{ layer }}{% endif %}">
-{%- if layer == "rees-edited" -%}<div class="voice-span__label">Rees, edited by Claude</div>
-{%- elsif layer == "claude" -%}<div class="voice-span__label">Written by Claude</div>
-{%- endif -%}
-<p class="belief__claim">
-{%- if words_are_claim -%}<span class="belief__text belief__text--his-words">{{ r.his_words | escape }}</span>
-{%- else -%}<span class="belief__text">{{ r.claim | escape }}</span>{%- endif -%}
-{%- if r.stance != "Endorse" and r.stance != "Wondering" and r.stance -%}{{ " " }}<span class="belief__stance">{{ r.stance | downcase }}</span>{%- endif -%}
+<li class="belief" data-id="{{ r.id }}">
+{%- unless r.label_is_quote -%}<p class="belief__label">{{ r.label | escape }}</p>{%- endunless -%}
+{%- if r.quote -%}
+<p class="belief__words"><q class="belief__quote">{{ r.quote | escape | newline_to_br | strip_newlines }}</q>
 {%- include site-href.html url=r.source -%}
-{%- if safe_href != "" -%}{%- unless safe_href contains "/about-beliefs" -%}{{ " " }}<a class="belief__source" href="{{ safe_href }}">(I wrote about this)</a>{%- endunless -%}{%- endif -%}
+{%- if safe_href != "" %} <a class="belief__source" href="{{ safe_href }}">(I wrote about this)</a>{%- endif -%}
 </p>
-{%- for sid in r.supersedes -%}
-{%- assign old = site.data.positions | where: "id", sid | first -%}
-{%- if old -%}
-<p class="belief__was" data-old-id="{{ old.id }}">I used to think <q class="belief__was-claim">{{ old.claim | escape }}</q>
-{%- if old.since %} (<time datetime="{{ old.since }}">{{ old.since | date: "%b %Y" }}</time>){% endif -%}
-{%- if r.moved_by -%}. What moved it: <span class="belief__moved-by">
-{%- include site-href.html url=r.moved_by_link -%}
-{%- if safe_href != "" -%}<a href="{{ safe_href }}">{{ r.moved_by | escape }}</a>{%- else -%}{{ r.moved_by | escape }}{%- endif -%}
-</span>{%- endif -%}.</p>
-{%- else -%}
-<p class="belief__was belief__was--hidden">I used to think something else; that earlier view isn't public.</p>
 {%- endif -%}
+{%- if r.date or r.confidence -%}
+<p class="belief__meta">
+{%- if r.date -%}<time datetime="{{ r.date }}">{{ r.date | date: "%b %Y" }}</time>{%- endif -%}
+{%- if r.date and r.confidence %} · {% endif -%}
+{%- if r.confidence -%}<span class="belief__confidence">confidence: {{ r.confidence }}</span>{%- endif -%}
+</p>
+{%- endif -%}
+{%- for old in r.history -%}
+<p class="belief__was" data-old-id="{{ old.id }}">Earlier view
+{%- if old.date %} (<time datetime="{{ old.date }}">{{ old.date | date: "%b %Y" }}</time>){% endif -%}
+:{{ " " }}
+{%- unless old.label_is_quote -%}<span class="belief__label">{{ old.label | escape }}</span>{%- if old.quote -%}{{ " " }}{%- endif -%}{%- endunless -%}
+{%- if old.quote -%}<q class="belief__quote">{{ old.quote | escape | newline_to_br | strip_newlines }}</q>{%- endif -%}
+</p>
 {%- endfor -%}
-</div>
-{%- if r.his_words and words_are_claim == false -%}
-<p class="belief__his-words">In my words: <q>{{ r.his_words | escape }}</q></p>
-{%- endif -%}
 </li>
