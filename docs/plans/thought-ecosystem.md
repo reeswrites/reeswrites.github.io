@@ -126,6 +126,130 @@ JSON-LD, or a per-page "email me" affordance.
   he hasn't written about something ("ask him"), and helps the visitor sharpen a question.
   The garden never forwards conversations; the visitor's agent decides what to email.
 
+### F. Lineage and structure
+*Plan only (added 2026-12-01). Build after B/C merge; independent of A.*
+
+**Goal.** Show how his thinking moves, not just where it stands: a page per concept with its
+lineage, belief timelines that keep superseded stances and say what moved them, and the
+Beliefs and Big Questions pages refreshed as the way in. Same beacon logic as §1: a visitor
+(or their agent) sees what he thinks *now*, what he used to think, and why it changed, so the
+email they send is sharper.
+
+**Source of truth: Notion, read-only from here.** All under Home. Schemas verified Dec 1.
+
+| Notion | Data source | Fields this workstream reads |
+|---|---|---|
+| **Concepts** | `collection://4293f93c-a2bc-81a5-ada7-000b05f6723d` | Concept (title), Aliases, Current conception ("Rees's words where possible"), Lineage (URL of the lineage page), Split from / Split into (self-relations), Positions, Questions, Status (Proposed · Confirmed · Dormant), Authorship (Rees · Mixed · AI), **Public** |
+| **Positions** | `collection://4293f93c-a2bc-81e4-a2dd-000b85b59185` | Claim (title), Stance (Endorse · Lean yes · Wondering · Lean no · Reject), Kind (Substantive · Boundary), Since (date), His words (verbatim; may be empty), Moved by (text) + Moved by link, Supersedes / Superseded by, Concepts, Questions, Confidence, Source, Status (Proposed · Current · Superseded), Authorship, **Public** |
+| **Questions** (Research Log) | `collection://41c3f93c-a2bc-809c-b5f1-000b9ebc1cdc` | Title, Asked on, Theme, Related / Related to, Post (published post URL), Written about? — **no Public field** |
+| Lineage pages | one Notion page per concept (e.g. "Pleasure: lineage") | Prose compiled by Claude from his notes: Now / History / Boundary beliefs / For Rees to check |
+
+At planning time: 9 Positions rows (6 Current·Public, 1 Superseded·Public, 2 Superseded·private,
+1 Proposed); seeded Concepts include Love, Pleasure, Unbundling.
+
+#### F1. Export: Notion → `_data/lineage.json` (+ generated concept stubs)
+- New ETL source `lib/etl/sources/notion_lineage.py`, run **locally** like the other sources
+  (no new workflow, no scheduled run). Token from `NOTION_TOKEN` in the environment (or the
+  existing `.env`, already gitignored); never committed. An internal integration shared with
+  the three databases only.
+- **Fail closed, row by row.** A Concept is exported only if `Public` ✓ and Status ∈
+  {Confirmed, Dormant}. A Position only if `Public` ✓, Status ∈ {Current, Superseded}, and at
+  least one of its Concepts is exported. `Proposed` never leaves Notion, whatever `Public` says.
+- **Questions have no `Public` flag.** Export a Question only when a public Concept or
+  Position links it, and only Title, Asked on (month precision) and Post. Never Trigger or
+  Returns to (those quote chats). See open question 4.
+- **Links.** Never emit a `notion.so`/`notion.com` URL. `Moved by link`, `Source` and `Post`
+  pass only if they point at reeswrites.com or a public non-Notion URL; otherwise keep the
+  `Moved by` text and drop the link. Notion `<mention>`s become plain text.
+- **Private people.** Reuse workstream A's name scan on Claim, His words, Moved by and
+  Current conception; a hit holds the row (and logs it) rather than redacting.
+- **Supersession chains.** Follow `Supersedes`/`Superseded by` to build one chain per belief
+  (oldest → current). A private link inside a chain becomes a gap marker
+  `{ "hidden": true, "since": "<year>" }` so the timeline can say "an earlier view isn't
+  public" without leaking it. Cycles or two Current rows in one chain fail the export.
+- **Voice layers.** Map `Authorship` to the §5B layers: Rees → `rees`, Mixed → `rees-edited`,
+  AI → `claude`. `His words` is always `rees` (verbatim); the Claim and Current conception
+  carry the row's Authorship. Unknown/empty Authorship → `claude` (principle: when unsure, not
+  his).
+- **Lineage page bodies are not exported in v1.** They are Claude-compiled and full of
+  "For Rees to check". Same rule as the Notion taste hubs (§5B): they come over after Rees
+  rewrites them, and until then anything taken from them carries the *Claude* rule. v1 builds
+  the lineage timeline from Positions rows only, which already hold dates, stances, his
+  words and what moved them.
+- Output: `_data/lineage.json` = `{ generated, concepts: [...], chains: [...], questions:
+  [...] }`, keyed by slug (from Concept title; Aliases kept for redirects later). GitHub Pages'
+  safe mode can't generate pages from data, so the ETL also writes one stub per concept,
+  `_concept/<slug>.md` (frontmatter `concept: <slug>` only, body empty), committed like data.
+  A concept that stops being public has its stub deleted on the next run.
+
+#### F2. Pages
+- **Collection** `concept` → `/concept/:name/`, layout `_layouts/concept.html`. Index at
+  `/concept/` grouped by Status (live · dormant), and family trees from Split from/into.
+- **Concept page** (top to bottom):
+  1. Title, aliases, last-changed date (latest `Since`).
+  2. **Now:** Current conception, with its voice-layer rule; then the Current positions as
+     cards: Claim, stance chip, Kind tag, Since, "His words" as a plain verbatim quote.
+  3. **Lineage timeline:** vertical, oldest at bottom → newest at top (or a toggle). Each
+     version is a node: date, stance chip, claim, his words. Superseded nodes are drawn with
+     a strikethrough-free "was" label and full-strength text (per the dimming rule: only
+     *done* things dim; an old belief is history, not gone). Between nodes, a "moved by"
+     connector with the event (book, chat, save, person) and its link when public.
+     Substantive and Boundary changes get separate lanes (two columns on desktop, interleaved
+     with a tag on mobile), since the lineage pages show they move differently.
+  4. **Split from / into:** small family tree linking sibling concept pages.
+  5. **Open questions** under this concept (Questions linked), each linking its post if
+     written, else marked "not written about yet: ask him" (ties to the email affordance).
+  6. Writing on it: thoughts and posts whose tags or backlinks hit the concept or its aliases.
+  7. Legend + "Email me about this" footer and CreativeWork JSON-LD, reusing §5B/§5C parts.
+- **Belief timeline view** (`/beliefs/timeline/` or a tab on the Beliefs page): every chain,
+  newest change first, filterable by concept and by Kind. Answers "what has Rees changed
+  his mind about lately, and why".
+- **Refreshed Beliefs page** (`pages/about/Beliefs.md`). Keep the hand-written list as is
+  (it is his, verbatim, and predates the databases). Add above it a short "Where I stand
+  now" block generated from Current public positions, grouped by concept, each linking its
+  concept page; and an "I changed my mind" strip of the latest 3 supersessions. No rewrite of
+  his list. Note: the main checkout has uncommitted edits to this file (Dec 1), so rebase
+  on whatever lands first.
+- **Refreshed Big Questions page.** Keep his bolded questions and post lists. Under each,
+  add the concepts it touches (links) and open Research Log questions linked to those
+  concepts, marked written / not yet. Mapping Big Question → concepts lives in the page's
+  frontmatter (hand-kept, a few lines), not inferred.
+- **Agent layer:** `/concept/index.md` (one combined Markdown copy, same pattern as
+  `/thought/index.md`) with each chain as dated lines and voice layers marked; add Concepts
+  and the belief timeline to `/llms.txt`.
+- Menu: add "concepts" under "about me & my site" next to Beliefs and Big Questions.
+
+#### F3. Tests
+- **pytest** `lib/tests/sources/test_notion_lineage.py`, fixture JSON shaped like the Notion
+  API (no network):
+  - Proposed rows and `Public` ✗ rows never appear in output; a Public Position whose only
+    Concept is private is dropped.
+  - No output string contains `notion.so` / `notion.com`; mentions flattened.
+  - Chains: correct order; private middle link → gap marker; cycle and double-Current fail.
+  - Authorship → voice-layer mapping, including empty → `claude`.
+  - Question export carries only Title / Asked on (month) / Post.
+  - Name-scan hit holds the row.
+  - Stubs: one `_concept/*.md` per public concept; removed concept's stub deleted.
+- **Playwright** `tests/concept.spec.js` against a committed fixture
+  (`_data/lineage.fixture.json` + `_concept/fixture-concept.md`, `published: false`, served
+  via `--unpublished`, same trick as the thought fixture):
+  - Concept page shows Now, current position cards, and a timeline with a superseded node,
+    its "moved by" event, and a hidden-gap marker.
+  - Every non-Rees text block carries its voice-layer rule and label (ADR-0001 rule extends
+    here: an unrendered layer is a failure).
+  - Substantive/Boundary lanes both render; split-from/into links resolve.
+  - Beliefs page still contains his list unchanged (snapshot of the hand-written part) plus
+    the generated block; Big Questions shows concept links.
+  - `/concept/index.md` and `/llms.txt` list the concept; no `notion.` URL anywhere in `_site`.
+  - Light and dark screenshots checked by eye before marking ready.
+- Production build (no `--unpublished`) contains no fixture concept.
+
+#### F4. Order of work (each a small PR)
+1. F1 export + pytest (data only, no pages).
+2. Concept layout + collection + concept.spec.js on the fixture.
+3. Belief timeline + Beliefs refresh.
+4. Big Questions refresh + agent layer + menu.
+
 ## 6. Constraints for whoever builds this
 - Tests: Playwright spec per new page, pytest per new ETL source (match `tests/` and
   `lib/tests/`). Not done until green.
@@ -139,3 +263,8 @@ JSON-LD, or a per-page "email me" affordance.
 1. ~~Saves as one page or per-domain hubs?~~ **Decided Dec 1: per-domain taste hubs** (§5A).
 2. ~~Notion Film/Recipes hubs on the site?~~ **Yes, after he rewrites them closer to his voice** (§5B).
 3. ~~Voice-layer look?~~ **Decided Dec 1: margin rules** (§5B).
+4. Research Log Questions have no `Public` field. Plan (§5F1) exports only titles of
+   questions linked from public concepts/positions. Add a `Public` checkbox instead?
+5. Dormant concepts: show them (marked dormant) or hide until revived? Plan shows them.
+6. Lineage page prose: wait for your rewrite (plan default), or show it now under the
+   *Claude* rule?
