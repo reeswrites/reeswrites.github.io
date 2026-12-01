@@ -64,6 +64,13 @@ def _classify_url(url: str) -> str | None:
     return "links_here"
 
 
+def _unpublished(doc) -> bool:
+    """`published: false` docs (the Playwright fixtures) are never built in
+    production, so a link FROM one must never become a backlink on a real
+    page."""
+    return doc.get("published") is False
+
+
 def generate_backlinks() -> None:
     """Build ``_data/backlinks.json`` reverse-link index."""
     root = Path(config.SITE_ROOT)
@@ -97,6 +104,8 @@ def generate_backlinks() -> None:
             doc = frontmatter.load(str(post_path))
         except Exception:
             continue
+        if _unpublished(doc):
+            continue
         title = str(doc.get("title") or post_path.stem)
         slug = str(doc.get("slug") or "")
         if not slug:
@@ -112,6 +121,8 @@ def generate_backlinks() -> None:
         try:
             doc = frontmatter.load(str(note_path))
         except Exception:
+            continue
+        if _unpublished(doc):
             continue
         title = str(doc.get("title") or note_path.stem)
         slug = str(doc.get("slug") or note_path.stem)
@@ -192,6 +203,8 @@ def generate_backlinks() -> None:
         try:
             doc = frontmatter.load(str(src_path))
         except Exception:
+            continue
+        if _unpublished(doc):
             continue
         title = str(doc.get("title") or src_path.stem)
         if kind == "post":
