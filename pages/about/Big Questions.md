@@ -49,7 +49,7 @@ I have the more central questions bolded, with the various articles that I have 
 
 <div class="big-questions" id="big-questions">
 {%- for q in site.data.big_questions -%}
-<section class="big-question" data-status="{{ q.status }}">
+<section class="big-question" id="{{ q.question | slugify }}" data-status="{{ q.status }}">
 <h2 class="big-question__question">{{ q.question | escape }}</h2>
 {%- if q.was and q.was != q.question -%}
 <p class="big-question__was">earlier: {{ q.was | escape }}</p>

@@ -1,0 +1,56 @@
+{%- comment -%}
+Where a belief row's `source` leads, shown by the TITLE of the page it links to
+(not "I wrote about this"), in the "→ Title" style of the Big Questions page.
+
+- A source on this site is matched to its post, thought or page by URL and
+  shown with that page's title. One that matches nothing is marked
+  data-unresolved, which tests/beliefs.spec.js fails on.
+- A source pointing at the Big Questions page is matched to its question in
+  _data/big_questions.json (by current wording or the earlier `was` wording),
+  and links that question's own writing plus its anchor on the Big Questions
+  page, instead of the page as a whole.
+- Anything else public links out with its host as the label.
+Param: row.
+{%- endcomment -%}
+{%- include site-href.html url=include.row.source -%}
+{%- assign _bs_href = safe_href -%}
+{%- if _bs_href != "" -%}
+{%- assign _bs_path = _bs_href | split: "#" | first -%}
+{%- assign _bs_first = _bs_path | slice: 0, 1 -%}
+<p class="belief__sources">→{{ " " }}
+{%- if _bs_path == "/about-big-questions/" -%}
+{%- assign _bs_text = include.row.quote | default: include.row.label | remove: "“" | remove: "”" | strip | downcase -%}
+{%- assign _bs_q = nil -%}
+{%- for q in site.data.big_questions -%}
+{%- assign _bs_cur = q.question | strip | downcase -%}
+{%- assign _bs_was = q.was | default: "" | strip | downcase -%}
+{%- if _bs_cur == _bs_text or _bs_was == _bs_text -%}{%- assign _bs_q = q -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- if _bs_q -%}
+{%- for l in _bs_q.posts -%}
+{%- include site-href.html url=l.url -%}
+{%- if safe_href != "" -%}<a class="belief__source" href="{{ safe_href }}">{{ l.title | escape }}</a>, {% endif -%}
+{%- endfor -%}
+<a class="belief__source belief__source--bq" href="/about-big-questions/#{{ _bs_q.question | slugify }}">on Big Questions</a>
+{%- else -%}
+<a class="belief__source" href="{{ _bs_href }}" data-unresolved>Big Questions</a>
+{%- endif -%}
+{%- elsif _bs_first == "/" -%}
+{%- assign _bs_alt = _bs_path | append: "/" -%}
+{%- assign _bs_bare = _bs_path | remove_last: "/" -%}
+{%- assign _bs_doc = site.posts | where: "url", _bs_path | first -%}
+{%- unless _bs_doc -%}{%- assign _bs_doc = site.thought | where: "url", _bs_path | first -%}{%- endunless -%}
+{%- unless _bs_doc -%}{%- assign _bs_doc = site.pages | where: "url", _bs_path | first -%}{%- endunless -%}
+{%- unless _bs_doc -%}{%- assign _bs_doc = site.pages | where: "url", _bs_alt | first -%}{%- endunless -%}
+{%- unless _bs_doc -%}{%- assign _bs_doc = site.pages | where: "url", _bs_bare | first -%}{%- endunless -%}
+{%- if _bs_doc and _bs_doc.title -%}
+<a class="belief__source" href="{{ _bs_href }}">{{ _bs_doc.title | escape }}</a>
+{%- else -%}
+<a class="belief__source" href="{{ _bs_href }}" data-unresolved>{{ _bs_path }}</a>
+{%- endif -%}
+{%- else -%}
+{%- assign _bs_host = _bs_href | split: "//" | last | split: "/" | first | remove_first: "www." -%}
+<a class="belief__source" href="{{ _bs_href }}" rel="noopener">{{ _bs_host }}</a>
+{%- endif -%}
+</p>
+{%- endif -%}
