@@ -1,0 +1,46 @@
+---
+title: Anime
+layout: data
+permalink: /taste/anime
+category: Taste
+taste_area: anime
+description: "What I like in anime: principles, things already liked, things ruled out, and the records behind them."
+---
+
+{% include taste/area.html key=page.taste_area %}
+
+{% assign shows = site.data.media.tv.shows | sort: "last_watched_at" | reverse %}
+<h4 class="mt-4">From my records <span class="text-muted fs-6 fw-normal">Japanese animation I have watched</span></h4>
+<p class="small text-muted mb-2">Every show tagged Animation with a Japanese origin on <a href="/data/tv">tv watched</a>. The tiers above stopped updating around 2021; this list did not.</p>
+{%- include dataFilters.html genres="true" -%}
+<table id="myTable" class="table table-striped display responsive" width="100%">
+    <thead>
+        <tr>
+            <td>Title</td>
+            <td>Year</td>
+            <td>Episodes watched</td>
+            <td>Last watched</td>
+            <td>Search</td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for show in shows %}
+        {% if show.genres contains "Animation" and show.origin_country contains "JP" %}
+        {% assign eps = 0 %}{% for s in show.seasons %}{% assign n = s.watched | size %}{% assign eps = eps | plus: n %}{% endfor %}
+        <tr data-genre="{{ show.genres | join: '|' | downcase }}">
+            <td>{{ show.title }}</td>
+            <td>{{ show.year }}</td>
+            <td class="text-center" data-order="{{ eps }}">{{ eps }}</td>
+            <td data-order="{{ show.last_watched_at }}">{{ show.last_watched_at | slice: 0, 10 }}</td>
+            <td>{{ show.genres | join: ' ' }}</td>
+        </tr>
+        {% endif %}
+        {% endfor %}
+    </tbody>
+</table>
+
+{%- include_cached datatables-cdn.html -%}
+{%
+    include_cached data-table-init.html
+    extra_opts='order: [[3, "desc"]]'
+%}

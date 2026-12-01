@@ -1,0 +1,69 @@
+{% comment %}
+  Renders one taste area (a Life Dashboard hub) from _data/taste.json.
+
+  Parameters:
+    key — the area key (e.g. "film"); matches site.data.taste.areas[].key
+
+  Renders only principles and "already liked" (tag-filterable via
+  taste-area.js). _data/taste.json is a public projection holding exactly
+  those fields, so nothing else is available to render. Principles whose
+  authorship is not "rees" get the Claude margin rule (voice layers, plan
+  §5B; CSS in theme.css) and a legend. Pages append their own "from my
+  records" table after this.
+{% endcomment %}
+{%- assign area = site.data.taste.areas | where: "key", include.key | first -%}
+
+<div class="taste-area" data-area="{{ area.key }}">
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+    <span class="badge rounded-pill text-bg-secondary">{{ area.group }}</span>
+    <span class="badge rounded-pill text-bg-secondary">Updated {{ site.data.taste.last_updated }}</span>
+  </div>
+
+  {% if area.principles.size > 0 %}
+  {%- assign claude_principles = area.principles | where_exp: "p", "p.authorship != 'rees'" -%}
+  <h4 class="mt-4">Principles</h4>
+  {% if claude_principles.size > 0 %}
+  <p class="voice-legend">Voices: plain text is mine, verbatim · <span class="voice-legend__item voice-legend__item--claude" data-voice-layer="claude"><span class="voice-legend__rule" aria-hidden="true"></span>written by Claude</span>.</p>
+  {% endif %}
+  <ol class="taste-principles list-unstyled">
+    {% for p in area.principles %}
+    {%- assign by_claude = false -%}
+    {%- if p.authorship != "rees" -%}{%- assign by_claude = true -%}{%- endif -%}
+    <li class="taste-principle{% if by_claude %} voice-span voice-span--claude{% endif %}"{% if by_claude %} data-voice-layer="claude"{% endif %}>
+      <span class="taste-principle__n">{{ forloop.index }}</span>
+      <div>
+        {% if by_claude %}<div class="voice-span__label">Written by Claude</div>{% endif %}
+        <strong class="taste-principle__title">{{ p.title }}</strong>
+        {% if p.body and p.body != "" %}<span class="taste-principle__body">{{ p.body }}</span>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+
+  {% if area.liked.size > 0 %}
+  {%- assign all_tags = "" | split: "" -%}
+  {%- for item in area.liked -%}{%- assign all_tags = all_tags | concat: item.tags -%}{%- endfor -%}
+  {%- assign all_tags = all_tags | uniq | sort -%}
+  <h4 class="mt-4">Already liked <span class="text-muted fs-6 fw-normal">({{ area.liked.size }})</span></h4>
+  {% if all_tags.size > 0 %}
+  <div class="taste-tag-bar d-flex flex-wrap gap-1 mb-2" role="group" aria-label="Filter liked items by tag">
+    {% for tag in all_tags %}
+    <button type="button" class="btn btn-sm btn-outline-secondary taste-tag" data-tag="{{ tag | downcase }}">{{ tag }}</button>
+    {% endfor %}
+    <button type="button" class="btn btn-sm btn-outline-danger taste-tag-reset d-none">Reset</button>
+  </div>
+  {% endif %}
+  <ul class="taste-liked list-unstyled">
+    {% for item in area.liked %}
+    <li class="taste-liked__item" data-tags="{{ item.tags | join: '|' | downcase }}">
+      <span class="taste-liked__name">{{ item.name }}</span>
+      {% if item.note and item.note != "" %}<span class="text-muted small">{{ item.note }}</span>{% endif %}
+      {% for tag in item.tags %}<span class="badge rounded-pill text-bg-light taste-liked__tag">{{ tag }}</span>{% endfor %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+</div>
+<script src="/static/js/taste-area.js" defer></script>

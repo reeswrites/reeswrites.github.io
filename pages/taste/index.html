@@ -1,0 +1,78 @@
+---
+title: Things I Like
+layout: page
+permalink: /taste/
+category: Taste
+description: "Principles about what I like in each area of life, the things I already like, and the records behind them."
+---
+
+<p>
+  One page per area of life, each trying to say <em>why</em> I like what I like: a set of principles, and the things
+  I already like that support them. Where the site already tracks the area, the page also shows the records of
+  consumption behind the principles.
+</p>
+
+<p class="text-muted small">Updated {{ site.data.taste.last_updated }}.</p>
+
+{% for group in site.data.taste.groups %}
+{% assign in_group = site.data.taste.areas | where: "group", group | where: "hidden", false %}
+<h4 class="mt-4">{{ group }}</h4>
+<div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-3 taste-grid" data-group="{{ group }}">
+  {% for area in in_group %}
+  <div class="col">
+    <a href="/taste/{{ area.key }}" class="taste-card d-block h-100">
+      <div class="card h-100">
+        <div class="card-body d-flex flex-column align-items-center text-center">
+          <div class="taste-card__icon">{{ area.icon }}</div>
+          <div class="fw-bold mt-1">{{ area.name | downcase }}</div>
+          <div class="text-muted small mt-2">
+            {{ area.principles.size }} principle{% if area.principles.size != 1 %}s{% endif %}
+            · {{ area.liked.size }} liked
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% endfor %}
+
+<h4 class="mt-5">Threads that cross areas</h4>
+<p class="text-muted small">The same rule keeps showing up in different areas. These are the ones I've noticed so far; the principles under each area are the evidence.</p>
+<ul class="list-unstyled taste-threads">
+  <li class="taste-thread">
+    <strong>I care more about how something is made than what story it tells.</strong>
+    Plot is a thematic delivery mechanism. What I'm actually looking for is a maker with a point of view using their medium on purpose, so that the structure is doing the meaning-work.
+    <span class="text-muted small">→ <a href="/taste/film">film</a>, <a href="/taste/anime">anime</a>, <a href="/taste/youtube">youtube</a>, <a href="/taste/books">books</a></span>
+  </li>
+  <li class="taste-thread">
+    <strong>Bitter yes, drying no. Fruit yes, flowers no.</strong>
+    I used to think these were one complaint. Bitterness is a taste and that dry-mouth feeling is a mouthfeel, and I want the first and not the second. The same two rules cover coffee, tea, wine and scent.
+    <span class="text-muted small">→ <a href="/taste/coffee">coffee</a>, <a href="/taste/tea">tea</a>, <a href="/taste/wine">wine</a>, <a href="/taste/scent">scent</a></span>
+  </li>
+  <li class="taste-thread">
+    <strong>Sincere, not mean.</strong>
+    The dealbreaker is a show being mean or hollow, not it being unironic. A host with taste and warmth beats a bit-machine every time.
+    <span class="text-muted small">→ <a href="/taste/anime">anime</a>, <a href="/taste/youtube">youtube</a></span>
+  </li>
+  <li class="taste-thread">
+    <strong>Bright, warm, illustrated. Aesthetics are a hard filter, not a tiebreak.</strong>
+    Zero grim, zero muted, zero horror. I've vetoed games on art alone after they passed on every mechanic.
+    <span class="text-muted small">→ <a href="/taste/board-games">board games</a>, <a href="/taste/video-games">video games</a></span>
+  </li>
+  <li class="taste-thread">
+    <strong>Losing shouldn't say something about me.</strong>
+    Chaotic, funny screwage is welcome. A demonstration of who plays better is not. Having to generate something that then gets judged is the same veto in puzzle form.
+    <span class="text-muted small">→ <a href="/taste/board-games">board games</a>, <a href="/taste/video-games">video games</a></span>
+  </li>
+  <li class="taste-thread">
+    <strong>Specialists beat generalists, and something has to be unstable underneath.</strong>
+    A single-dish kitchen outrates a broad menu at every price. A book passes when the structure carries the idea, not when good writing sits on top of a frame I already know.
+    <span class="text-muted small">→ <a href="/taste/restaurants">restaurants</a>, <a href="/taste/books">books</a></span>
+  </li>
+  <li class="taste-thread">
+    <strong>Wistful and slice-of-life, in whatever medium is to hand.</strong>
+    Longing for ordinary time while it passes. I named it on the film side years before I had a word for it in music.
+    <span class="text-muted small">→ <a href="/taste/music">music</a>, <a href="/taste/film">film</a></span>
+  </li>
+</ul>

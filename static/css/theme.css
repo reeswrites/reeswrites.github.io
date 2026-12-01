@@ -256,6 +256,41 @@ nav.navbar {
   height: 8px;
 }
 
+/* Nested submenus (misc > fitness, misc > collaging my writing).
+   Opened by the .open class set in menu.html; hover alone isn't enough because
+   touch devices have none, and the JS also handles the leftward flip. */
+.navbar .dropdown-submenu {
+  position: relative;
+}
+.navbar .dropdown-submenu > .dropdown-menu {
+  display: none;
+  position: absolute;
+  top: -0.5rem;
+  left: 100%;
+  margin-left: 0.1rem;
+}
+.navbar .dropdown-submenu > .dropdown-menu.dropdown-submenu-left {
+  left: auto;
+  right: 100%;
+  margin-left: 0;
+  margin-right: 0.1rem;
+}
+.navbar .dropdown-submenu.open > .dropdown-menu {
+  display: block;
+}
+/* Submenu toggles point sideways, not down. */
+.navbar .dropdown-submenu > .dropdown-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.navbar .dropdown-submenu > .dropdown-toggle::after {
+  transform: rotate(-90deg);
+}
+.navbar .dropdown-submenu.open > .dropdown-toggle::after {
+  transform: rotate(90deg);
+}
+
 /* Chevron flips on open */
 .navbar .dropdown-toggle::after {
   transition: transform 0.3s ease;
@@ -420,3 +455,86 @@ nav.navbar {
   text-align: center;
   color: var(--text);
 }
+
+/* ── Voice layers (margin rules; same values as _layouts/thought.html) ───── */
+.voice-span {
+  border-left: 3px solid var(--voice-rule);
+  border-radius: 0;
+  padding-left: 1rem;
+}
+.voice-span--claude { --voice-rule: #7F77DD; --voice-label: #5b52b8; }
+.voice-span__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--voice-label);
+  margin-bottom: 0.4rem;
+}
+.voice-legend { color: #666; margin-bottom: 0.6rem; font-size: 0.9rem; }
+.voice-legend__rule {
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  margin: 0 0.3rem 0 0.15rem;
+  vertical-align: -0.1em;
+  background: var(--voice-rule);
+}
+.voice-legend__item--claude { --voice-rule: #7F77DD; }
+[data-bs-theme="dark"] .voice-span--claude { --voice-rule: #9b94ea; --voice-label: #bdb7f5; }
+[data-bs-theme="dark"] .voice-legend { color: #a9a9a9; }
+[data-bs-theme="dark"] .voice-legend__item--claude { --voice-rule: #9b94ea; }
+
+/* ── Taste areas (/taste/*) ──────────────────────────────────────────────── */
+.taste-status--hub      { background: var(--type-steps);   color: #fff; }
+.taste-status--scaffold { background: var(--type-beer);    color: #fff; }
+.taste-status--stub     { background: var(--type-lifting); color: #fff; }
+
+.taste-principles { counter-reset: none; }
+.taste-principle {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.taste-principle:last-child { border-bottom: 0; }
+.taste-principle.voice-span { padding-left: 1rem; }
+.taste-principle__n {
+  flex: 0 0 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--link);
+}
+.taste-principle__title::after { content: " "; }
+.taste-principle__body { color: var(--text-muted, inherit); }
+
+.taste-liked__item,
+.taste-ruled-out li {
+  padding: 0.3rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+.taste-liked__item:last-child,
+.taste-ruled-out li:last-child { border-bottom: 0; }
+.taste-liked__name,
+.taste-ruled-out__name { font-weight: 600; margin-right: 0.35rem; }
+.taste-liked__tag { margin-left: 0.25rem; border: 1px solid var(--border); }
+.taste-tag.active { background: var(--bg-surface); color: var(--link); border-color: var(--link); }
+
+.taste-quote { margin-bottom: 1rem; padding-left: 0.75rem; border-left: 3px solid var(--border); }
+.taste-quote .blockquote { font-size: 1rem; }
+
+.taste-gap { display: flex; gap: 0.5rem; padding: 0.2rem 0; }
+.taste-gap--done { color: var(--text-muted, #6c757d); text-decoration: line-through; }
+
+.taste-card { text-decoration: none; }
+.taste-card .card { transition: transform 0.15s ease; }
+.taste-card:hover .card { transform: translateY(-2px); }
+.taste-card__icon { font-size: 1.75rem; line-height: 1; }
+.taste-thread { padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.taste-thread:last-child { border-bottom: 0; }

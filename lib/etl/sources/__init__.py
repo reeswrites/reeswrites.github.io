@@ -103,6 +103,14 @@ from .letterboxd import (
 )
 from .ownership import link_ownership
 from .related import generate_related
+from .taste import (
+    TASTE_OUTPUT_NAME,
+    classify_heading,
+    fetch_taste_areas,
+    get_taste_data,
+    parse_root_page,
+    transform_taste_page,
+)
 from .trakt import (
     TMDB_TV_CACHE_FILENAME,
     TRAKT_API_ROOT,
@@ -168,6 +176,8 @@ SOURCE_MAP: dict[str, Source | Callable] = {
     "fragrance_api": get_fragrance_data_api,
     "lifting_api": get_lifting_data_api,
     "music_api": get_lastfm_music_api,
+    # Notion-backed: Life Dashboard taste hubs → _data/taste.json
+    "taste": get_taste_data,
 }
 
 DEFAULT_SOURCES = [

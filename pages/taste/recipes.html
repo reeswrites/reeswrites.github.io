@@ -1,0 +1,39 @@
+---
+title: Recipes
+layout: data
+permalink: /taste/recipes
+category: Taste
+taste_area: recipes
+description: "What I like in recipes: principles, things already liked, things ruled out, and the records behind them."
+---
+
+{% include taste/area.html key=page.taste_area %}
+
+<h4 class="mt-4">From my records <span class="text-muted fs-6 fw-normal">recipes I have published</span></h4>
+<p class="small text-muted mb-2">Every recipe on the site, newest first. Browse them by tag on <a href="/posts/recipes">recipes</a>.</p>
+<table id="myTable" class="table table-striped display responsive" width="100%">
+    <thead>
+        <tr>
+            <td>Recipe</td>
+            <td>Published</td>
+            <td>Tags</td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for post in site.posts %}
+        {% if post.type == "recipe" %}
+        <tr>
+            <td><a href="{{ post.url }}">{{ post.title }}</a></td>
+            <td data-order="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y-%m-%d' }}</td>
+            <td>{{ post.tags | join: ', ' }}</td>
+        </tr>
+        {% endif %}
+        {% endfor %}
+    </tbody>
+</table>
+
+{%- include_cached datatables-cdn.html -%}
+{%
+    include_cached data-table-init.html
+    extra_opts='order: [[1, "desc"]]'
+%}

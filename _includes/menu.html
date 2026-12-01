@@ -9,6 +9,11 @@
 
         <div class="collapse navbar-collapse w-100" id="navbarSupportedContent">
             <ul class="navbar-nav mb-2 mb-lg-0 flex-wrap justify-content-center">
+                {%- comment -%} Fitness pages live under /data/ but are filed under misc > fitness, not "things i consumed". {%- endcomment -%}
+                {%- assign is_fitness = false -%}
+                {%- if include.permalink == '/data/fitness' or include.permalink == '/data/steps' or include.permalink == '/data/lifting' or include.permalink == '/data/cardio' or include.permalink == '/data/swimming-times' -%}
+                    {%- assign is_fitness = true -%}
+                {%- endif -%}
                 <li class="nav-item">
                     <a class="nav-link {% if include.title == 'Home' %}active{% endif %}" href="/">home</a>
                 </li>
@@ -43,119 +48,6 @@
                             <a class="dropdown-item text-white {% if include.title == 'Changelog' %}active{% endif %}" href="/changelog">
                                 changelog
                             </a>
-                        </li>
-                    </ul>
-                </li>
-
-                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle {% if include.title == 'Personal Data Overview' or include.permalink == '/activity' or include.layout == 'data' and include.permalink contains '/data/' %}active{% endif %}"
-                        href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        personal datasets
-                    </a>
-
-                    <ul class="dropdown-menu">
-                        <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/data/overview' or include.permalink == '/data/overview/' %}active{% endif %}"
-                                href="/data/overview">overview</a>
-                        </li>
-
-                        <li>
-                            <hr class="dropdown-divider text-white">
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/data/beer' %}active{% endif %}"
-                                href="/data/beer">beers drank</a>
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/data/books-read' %}active{% endif %}"
-                                href="/data/books-read">books read</a>
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/data/movies' %}active{% endif %}"
-                                href="/data/movies">movies watched</a>
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/data/listening' %}active{% endif %}"
-                                href="/data/listening">music listened</a>
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/data/tv' %}active{% endif %}"
-                                href="/data/tv">tv watched</a>
-                        </li>
-
-                        <li>
-                            <hr class="dropdown-divider text-white">
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/data/steps' %}active{% endif %}"
-                                href="/data/steps">daily step counts</a>
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/data/lifting' %}active{% endif %}"
-                                href="/data/lifting">lifting workouts</a>
-                        </li>
-
-                        <li>
-                            <hr class="dropdown-divider text-white">
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/data/cardio' %}active{% endif %}"
-                                href="/data/cardio">cardio workouts</a>
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/data/swimming-times' %}active{% endif %}"
-                                href="/data/swimming-times">swimming times</a>
-                        </li>
-                    </ul>
-                </li>
-
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle {% if include.title == 'Inventory Overview' or include.permalink contains '/inventory' %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        things i own
-                    </a>
-
-                    <ul class="dropdown-menu">
-                        <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/inventory/overview' %}active{% endif %}"
-                                href="/inventory/overview">overview</a>
-                        </li>
-
-                        <li>
-                            <hr class="dropdown-divider text-white">
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/inventory/board-games' %}active{% endif %}"
-                                href="/inventory/board-games">board games</a>
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/inventory/books-owned' %}active{% endif %}"
-                                href="/inventory/books-owned">books</a>
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/inventory/dvds' %}active{% endif %}"
-                                href="/inventory/dvds">dvds</a>
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/inventory/fragrance' %}active{% endif %}"
-                                href="/inventory/fragrance">fragrances</a>
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/inventory/records' %}active{% endif %}"
-                                href="/inventory/records">vinyl records</a>
                         </li>
                     </ul>
                 </li>
@@ -213,62 +105,128 @@
                 </li>
 
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle {% if include.category == 'Anthologies' %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        collaging my writing
+                    <a class="nav-link dropdown-toggle {% if include.category == 'Taste' %}active{% endif %}"
+                        href="javascript:void(0)" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                        things i like
                     </a>
 
                     <ul class="dropdown-menu">
                         <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/anthologies/abolishing-romance' %}active{% endif %}"
-                                href="/anthologies/abolishing-romance">abolishing romance</a>
+                            <a class="dropdown-item text-white {% if include.permalink == '/taste/' %}active{% endif %}"
+                                href="/taste/">overview</a>
                         </li>
 
                         <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/anthologies/my-favorite-articles' %}active{% endif %}"
-                                href="/anthologies/my-favorite-articles">favorite articles that i've written</a>
+                            <hr class="dropdown-divider text-white">
+                        </li>
+
+                        {%- comment -%} One submenu per Life Dashboard group; areas come from _data/taste.json. {%- endcomment -%}
+                        {%- for group in site.data.taste.groups -%}
+                        {%- assign group_areas = site.data.taste.areas | where: "group", group | where: "hidden", false -%}
+                        {%- assign group_active = false -%}
+                        {%- for area in group_areas -%}
+                            {%- assign area_permalink = "/taste/" | append: area.key -%}
+                            {%- if include.permalink == area_permalink -%}{%- assign group_active = true -%}{%- endif -%}
+                        {%- endfor -%}
+                        <li class="dropdown-submenu">
+                            <a class="dropdown-item dropdown-toggle text-white {% if group_active %}active{% endif %}"
+                                href="javascript:void(0)" role="button" aria-haspopup="true" aria-expanded="false">{{ group }}</a>
+
+                            <ul class="dropdown-menu">
+                                {%- for area in group_areas -%}
+                                {%- assign area_permalink = "/taste/" | append: area.key -%}
+                                <li>
+                                    <a class="dropdown-item text-white {% if include.permalink == area_permalink %}active{% endif %}"
+                                        href="{{ area_permalink }}">{{ area.icon }} {{ area.name | downcase }}</a>
+                                </li>
+                                {%- endfor -%}
+                            </ul>
+                        </li>
+                        {%- endfor -%}
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle {% if include.permalink contains '/inventory' %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        things i own
+                    </a>
+
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item text-white {% if include.permalink == '/inventory/overview' %}active{% endif %}"
+                                href="/inventory/overview">overview</a>
                         </li>
 
                         <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/anthologies/getting-into-craft-beer' %}active{% endif %}"
-                                href="/anthologies/getting-into-craft-beer">getting into craft beer
-                            </a>
+                            <hr class="dropdown-divider text-white">
                         </li>
 
                         <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/anthologies/guide-to-gift-giving' %}active{% endif %}"
-                                href="/anthologies/guide-to-gift-giving">guide to gift giving
-                            </a>
+                            <a class="dropdown-item text-white {% if include.permalink == '/inventory/board-games' %}active{% endif %}"
+                                href="/inventory/board-games">board games</a>
                         </li>
 
                         <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/anthologies/hosting-for-emerging-adults' %}active{% endif %}"
-                                href="/anthologies/hosting-for-emerging-adults">hosting for emerging adults</a>
+                            <a class="dropdown-item text-white {% if include.permalink == '/inventory/books-owned' %}active{% endif %}"
+                                href="/inventory/books-owned">books</a>
                         </li>
 
                         <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/anthologies/life-system-development' %}active{% endif %}"
-                                href="/anthologies/life-system-development">life system development</a>
+                            <a class="dropdown-item text-white {% if include.permalink == '/inventory/dvds' %}active{% endif %}"
+                                href="/inventory/dvds">dvds</a>
                         </li>
 
                         <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/anthologies/normative-relationships' %}active{% endif %}"
-                                href="/anthologies/normative-relationships">normative relationships</a>
+                            <a class="dropdown-item text-white {% if include.permalink == '/inventory/fragrance' %}active{% endif %}"
+                                href="/inventory/fragrance">fragrances</a>
                         </li>
 
                         <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/anthologies/perspectives-on-a-spec-identity' %}active{% endif %}"
-                                href="/anthologies/perspectives-on-a-spec-identity">perspectives on a-spec identity
-                            </a>
+                            <a class="dropdown-item text-white {% if include.permalink == '/inventory/records' %}active{% endif %}"
+                                href="/inventory/records">vinyl records</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle {% if include.permalink contains '/data/' and is_fitness == false %}active{% endif %}"
+                        href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        things i consumed
+                    </a>
+
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item text-white {% if include.permalink == '/data/overview' or include.permalink == '/data/overview/' %}active{% endif %}"
+                                href="/data/overview">overview</a>
                         </li>
 
                         <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/anthologies/personal-community-building' %}active{% endif %}"
-                                href="/anthologies/personal-community-building">personal community building</a>
+                            <hr class="dropdown-divider text-white">
                         </li>
 
                         <li>
-                            <a class="dropdown-item text-white {% if include.permalink == '/anthologies/reimagining-relationships' %}active{% endif %}"
-                                href="/anthologies/reimagining-relationships">reimagining relationships</a>
+                            <a class="dropdown-item text-white {% if include.permalink == '/data/beer' %}active{% endif %}"
+                                href="/data/beer">beers drank</a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item text-white {% if include.permalink == '/data/books-read' %}active{% endif %}"
+                                href="/data/books-read">books read</a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item text-white {% if include.permalink == '/data/movies' %}active{% endif %}"
+                                href="/data/movies">movies watched</a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item text-white {% if include.permalink == '/data/listening' %}active{% endif %}"
+                                href="/data/listening">music listened</a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item text-white {% if include.permalink == '/data/tv' %}active{% endif %}"
+                                href="/data/tv">tv watched</a>
                         </li>
                     </ul>
                 </li>
@@ -338,6 +296,116 @@
                     <a class="nav-link {% if include.title == 'Photos' %}active{% endif %}" href="/photos">photos</a>
                 </li>
 
+                <li class="nav-item dropdown">
+                    <!-- data-bs-auto-close="outside": clicking a submenu toggle must not close the whole menu. -->
+                    <a class="nav-link dropdown-toggle {% if is_fitness or include.category == 'Anthologies' %}active{% endif %}"
+                        href="javascript:void(0)" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                        misc
+                    </a>
+
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-submenu">
+                            <a class="dropdown-item dropdown-toggle text-white {% if is_fitness %}active{% endif %}"
+                                href="javascript:void(0)" role="button" aria-haspopup="true" aria-expanded="false">fitness</a>
+
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item text-white {% if include.permalink == '/data/fitness' %}active{% endif %}"
+                                        href="/data/fitness">overview</a>
+                                </li>
+
+                                <li>
+                                    <hr class="dropdown-divider text-white">
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item text-white {% if include.permalink == '/data/steps' %}active{% endif %}"
+                                        href="/data/steps">daily step counts</a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item text-white {% if include.permalink == '/data/lifting' %}active{% endif %}"
+                                        href="/data/lifting">lifting workouts</a>
+                                </li>
+
+                                <li>
+                                    <hr class="dropdown-divider text-white">
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item text-white {% if include.permalink == '/data/cardio' %}active{% endif %}"
+                                        href="/data/cardio">cardio workouts</a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item text-white {% if include.permalink == '/data/swimming-times' %}active{% endif %}"
+                                        href="/data/swimming-times">swimming times</a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="dropdown-submenu">
+                            <a class="dropdown-item dropdown-toggle text-white {% if include.category == 'Anthologies' %}active{% endif %}"
+                                href="javascript:void(0)" role="button" aria-haspopup="true" aria-expanded="false">collaging my writing</a>
+
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item text-white {% if include.permalink == '/anthologies/abolishing-romance' %}active{% endif %}"
+                                        href="/anthologies/abolishing-romance">abolishing romance</a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item text-white {% if include.permalink == '/anthologies/my-favorite-articles' %}active{% endif %}"
+                                        href="/anthologies/my-favorite-articles">favorite articles that i've written</a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item text-white {% if include.permalink == '/anthologies/getting-into-craft-beer' %}active{% endif %}"
+                                        href="/anthologies/getting-into-craft-beer">getting into craft beer
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item text-white {% if include.permalink == '/anthologies/guide-to-gift-giving' %}active{% endif %}"
+                                        href="/anthologies/guide-to-gift-giving">guide to gift giving
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item text-white {% if include.permalink == '/anthologies/hosting-for-emerging-adults' %}active{% endif %}"
+                                        href="/anthologies/hosting-for-emerging-adults">hosting for emerging adults</a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item text-white {% if include.permalink == '/anthologies/life-system-development' %}active{% endif %}"
+                                        href="/anthologies/life-system-development">life system development</a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item text-white {% if include.permalink == '/anthologies/normative-relationships' %}active{% endif %}"
+                                        href="/anthologies/normative-relationships">normative relationships</a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item text-white {% if include.permalink == '/anthologies/perspectives-on-a-spec-identity' %}active{% endif %}"
+                                        href="/anthologies/perspectives-on-a-spec-identity">perspectives on a-spec identity
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item text-white {% if include.permalink == '/anthologies/personal-community-building' %}active{% endif %}"
+                                        href="/anthologies/personal-community-building">personal community building</a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item text-white {% if include.permalink == '/anthologies/reimagining-relationships' %}active{% endif %}"
+                                        href="/anthologies/reimagining-relationships">reimagining relationships</a>
+                                </li>
+                    </ul>
+                        </li>
+                    </ul>
+                </li>
+
                 <li class="nav-item">
                     <a class="nav-link" href="/feed.xml">subscribe to me via rss!</a>
                 </li>
@@ -391,6 +459,72 @@
                 li.style.transformOrigin = '';
             });
         });
+    });
+
+    // Nested submenus (misc > fitness, misc > collaging my writing).
+    // Bootstrap 5 dropped submenu support, so: hover opens on mouse, click/Enter
+    // toggles for touch + keyboard, and a submenu that would run off the right
+    // edge flips to open leftward. Submenu <li>s are .dropdown-submenu (not
+    // .dropdown) so the top-level hover logic below leaves them alone.
+    document.querySelectorAll('.navbar .dropdown-submenu').forEach(function(sub) {
+        var toggle = sub.querySelector(':scope > .dropdown-toggle');
+        var menu = sub.querySelector(':scope > .dropdown-menu');
+        if (!toggle || !menu) return;
+
+        function setOpen(open) {
+            sub.classList.toggle('open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            menu.classList.remove('dropdown-submenu-left');
+            if (open) {
+                var rect = menu.getBoundingClientRect();
+                if (rect.right > document.documentElement.clientWidth) {
+                    menu.classList.add('dropdown-submenu-left');
+                }
+            }
+        }
+
+        function closeSiblings() {
+            var parent = sub.parentElement;
+            if (!parent) return;
+            parent.querySelectorAll(':scope > .dropdown-submenu.open').forEach(function(other) {
+                if (other !== sub) {
+                    other.classList.remove('open');
+                    var t = other.querySelector(':scope > .dropdown-toggle');
+                    if (t) t.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        toggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            closeSiblings();
+            setOpen(!sub.classList.contains('open'));
+        });
+
+        // Hover: open at once, close on a delay so a diagonal move from the
+        // toggle into the flyout (which briefly leaves the <li>) does not
+        // dismiss it. Re-entering cancels the pending close.
+        var hideTimer = null;
+        sub.addEventListener('pointerenter', function(e) {
+            if (e.pointerType !== 'mouse') return;
+            if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+            closeSiblings();
+            setOpen(true);
+        });
+
+        sub.addEventListener('pointerleave', function(e) {
+            if (e.pointerType !== 'mouse') return;
+            if (hideTimer) clearTimeout(hideTimer);
+            hideTimer = setTimeout(function() {
+                hideTimer = null;
+                if (!sub.matches(':hover')) setOpen(false);
+            }, 300);
+        });
+
+        // Reset whenever the parent dropdown closes.
+        var top = sub.closest('.dropdown');
+        if (top) top.addEventListener('hidden.bs.dropdown', function() { setOpen(false); });
     });
 
     // Bootstrap's dropdowns don't support hover by default, so we have to add that behavior ourselves. This script also ensures that only one dropdown can be open at a time, and it adds some logic to prevent dropdowns from going off the screen.

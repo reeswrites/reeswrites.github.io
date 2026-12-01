@@ -1,0 +1,44 @@
+---
+title: Board Games
+layout: data
+permalink: /taste/board-games
+category: Taste
+taste_area: board-games
+description: "What I like in board games: principles, things already liked, things ruled out, and the records behind them."
+---
+
+{% include taste/area.html key=page.taste_area %}
+
+{% assign games = site.data.inventory.games.games | sort: "rating" | reverse %}
+<h4 class="mt-4">From my records <span class="text-muted fs-6 fw-normal">games on the shelf I rated 4 or 5</span></h4>
+<p class="small text-muted mb-2">{{ site.data.inventory.games._rating_scale }} The full shelf is on <a href="/inventory/board-games">board games</a>.</p>
+{%- include dataFilters.html type="true" type_label="Type" mechanism="true" mechanism_label="Mechanism" -%}
+<table id="myTable" class="table table-striped display responsive" width="100%">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Type</td>
+            <td>Mechanisms</td>
+            <td>Rating</td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for game in games %}
+        {% assign r = game.rating | plus: 0 %}
+        {% if r >= 4 %}
+        <tr data-rating="{{ game.rating }}" data-type="{{ game.type | downcase }}" data-mechanism="{{ game.mechanism | join: '|' | downcase }}">
+            <td><a href="{{ game.game_information }}" target="_blank" rel="noopener">{{ game.name }}</a></td>
+            <td>{{ game.type }}</td>
+            <td>{{ game.mechanism | join: ", " }}</td>
+            <td class="text-nowrap" data-order="{{ game.rating }}">{% for i in (1..r) %}⭐️{% endfor %}{% if game.rating_note != "" %} <span class="text-muted small">{{ game.rating_note }}</span>{% endif %}</td>
+        </tr>
+        {% endif %}
+        {% endfor %}
+    </tbody>
+</table>
+
+{%- include_cached datatables-cdn.html -%}
+{%
+    include_cached data-table-init.html
+    extra_opts='order: [[3, "desc"]]'
+%}
