@@ -87,6 +87,10 @@ JSON-LD, or a per-page "email me" affordance.
   in Chrome).
 
 ### B. Thoughts v2
+*Built 2026-12-01 (draft PR, branch `thoughts-v2-agent-layer`): callouts, margin rules + dark
+variants, legend, "Email me about this" (address in `_config.yml` `contact_email`, empty until
+Rees picks one), `voice_layers` + "mixed voices" index badge, fixture with all four layers.
+Not done: taste hubs from Notion (waits on Rees's rewrite).*
 - Extend the `[!ai]` callout grammar to the four voice layers, e.g. `> [!rees-edited]`,
   `> [!claude] <model> · <date> · <chat link?>`, `> [!quote] <source>`; unmarked text = Rees
   verbatim. Keep `[!ai]` working as an alias of `[!claude]`.
@@ -105,6 +109,11 @@ JSON-LD, or a per-page "email me" affordance.
   closer to his voice; until then that text carries the *Claude* rule.
 
 ### C. Agent layer
+*Built 2026-12-01 for thoughts (same draft PR): `/thought/index.md` (one combined Markdown copy,
+since GitHub Pages' safe mode allows no per-document generator plugin; built from the raw
+source via `include_relative` in root `thoughts-as-markdown.txt`), CreativeWork JSON-LD with a
+`CommunicateAction` (schema.org has no `ContactAction`), `/llms.txt`. Not done: Markdown copies
+of posts, saves in llms.txt (A not built), Beliefs/Big Questions linking into thoughts.*
 - A plain Markdown copy of each thought and post (e.g. `/thought/:name/index.md`).
 - JSON-LD on thoughts: `CreativeWork` with `author`, `dateModified` (last tended), voice
   layers, and the contact action.

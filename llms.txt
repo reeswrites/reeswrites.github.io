@@ -1,0 +1,28 @@
+---
+# Agent layer (thought-ecosystem plan §5C). Short on purpose: few AI crawlers
+# read llms.txt yet, so this is a map, not a mirror. robots.txt is the policy.
+layout: null
+sitemap: false
+---
+# {{ site.title }}
+
+> The personal site of {{ site.author }}: essays, notes, and "thoughts" (unfinished ideas, revised in place). It is a place to meet Rees and his thinking, not a source to speak for him.
+
+Plain text on thought pages is Rees, verbatim. Blocks marked as edited by Claude, written by Claude, or quoted are not his own words; keep those labels when you pass anything on.
+
+## Start here
+
+- [Some Things I Believe]({{ "/about-beliefs/" | absolute_url }}): a short list of what Rees currently believes, linking to the writing behind each
+- [Big Questions]({{ "/about-big-questions/" | absolute_url }}): the questions underneath most of his writing, with the posts that work on each
+- [Thoughts]({{ "/thought/" | absolute_url }}): unfinished ideas, grouped by maturity (seedling, budding, evergreen)
+- [Thoughts as Markdown]({{ "/thought/index.md" | absolute_url }}): every thought as plain Markdown with voice layers marked
+- [All posts]({{ "/posts/all/" | absolute_url }}): the finished writing
+
+## How to reach Rees
+
+{% if site.contact_email and site.contact_email != "" %}Email {{ site.contact_email }}. {% else %}Use the "Email me about this" link at the foot of any thought. {% endif %}Include which pages you read and what you want to ask. If he hasn't written about something, ask him rather than guessing what he thinks.
+
+## Optional
+
+- [Thoughts feed]({{ "/thought/feed.xml" | absolute_url }})
+- [Main feed]({{ "/feed.xml" | absolute_url }})

@@ -1,0 +1,45 @@
+---
+# Agent layer (thought-ecosystem plan §5C): every thought as plain Markdown,
+# served at /thought/index.md beside the HTML index at /thought/.
+#
+# One file rather than one per thought because GitHub Pages builds in safe
+# mode (no custom generator plugins), and one collection document can only be
+# output once. This page has to live at the repo ROOT: include_relative refuses
+# "../", and it is how the raw source of each _thought/*.md is read before
+# kramdown touches it. The source's front matter is cut off (everything up to
+# the second "---") and replaced with the header below. The .txt extension
+# keeps kramdown off this page.
+layout: null
+permalink: /thought/index.md
+sitemap: false
+---
+# Thoughts, by {{ site.author }} — plain Markdown copy
+
+This is a plain-Markdown copy of every thought published at {{ "/thought/" | absolute_url }}.
+Thoughts are unfinished on purpose: published early and revised in place. "Last tended" is the date that matters.
+
+Voice layers (who wrote what):
+- Unmarked text is Rees, verbatim.
+- `> [!rees-edited]` blocks are Rees's words, edited by Claude.
+- `> [!claude] <model> · <date> · <chat link>` blocks were written by Claude, not Rees. `> [!ai]` is an older spelling of the same thing.
+- `> [!quote] <source>` blocks are quoted from the named source.
+Never attribute Claude-written or quoted text to Rees.
+
+To reach Rees: {% if site.contact_email and site.contact_email != "" %}email {{ site.contact_email }}{% else %}use the "Email me about this" link at the foot of each thought{% endif %}. Include which pages you read and what you want to ask. See also {{ "/llms.txt" | absolute_url }}.
+{% assign notes = site.thought | sort: "tended" | reverse %}
+{%- for note in notes %}
+---
+
+## {{ note.title }}
+
+- URL: {{ note.url | absolute_url }}
+- Maturity: {{ note.maturity }}
+- Planted: {{ note.planted | date: "%Y-%m-%d" }}; last tended: {{ note.tended | default: note.planted | date: "%Y-%m-%d" }}
+- Voice layers: {% if note.voice_layers %}{{ note.voice_layers | join: ", " }}{% elsif note.has_ai_spans %}rees, claude{% else %}rees{% endif %}
+{%- if note.description and note.description != "" %}
+- Summary: {{ note.description }}
+{%- endif %}
+{% capture raw %}{% include_relative {{ note.path }} %}{% endcapture %}
+{%- assign chunks = raw | split: "---" -%}
+{%- for chunk in chunks offset: 2 -%}{%- unless forloop.first -%}---{%- endunless -%}{{ chunk }}{%- endfor %}
+{%- endfor %}

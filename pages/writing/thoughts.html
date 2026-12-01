@@ -46,6 +46,14 @@ prose: true
         font-size: 0.8rem;
         margin-left: 0.3rem;
     }
+
+    .thought-list__voices {
+        font-size: 0.75rem;
+        margin-left: 0.3rem;
+        padding-left: 0.35rem;
+        border-left: 3px solid #7F77DD;
+        color: #666;
+    }
 </style>
 
 <p>
@@ -56,8 +64,11 @@ prose: true
 </p>
 
 <p>
-    Some contain passages written by an AI assistant. Those are always marked and
-    attributed inline, and flagged 🤖 in the lists below.
+    Some contain passages written by an AI assistant, or my words edited by one,
+    or quotes. Those are always marked and attributed inline (plain text is mine,
+    verbatim), and flagged 🤖 or &ldquo;mixed voices&rdquo; in the lists below.
+    There is also a <a href="/thought/index.md">plain-Markdown copy</a> of every
+    thought, for reading tools and agents.
 </p>
 
 <p>
@@ -84,7 +95,10 @@ prose: true
                 {% for note in notes %}
                     <li>
                         <a href="{{ note.url }}">{{ note.title }}</a>
-                        {% if note.has_ai_spans %}<span class="thought-list__ai" title="Contains attributed AI-written passages">🤖</span>{% endif %}
+                        {% if note.has_ai_spans or note.voice_layers contains "claude" %}<span class="thought-list__ai" title="Contains attributed AI-written passages">🤖</span>{% endif %}
+                        {%- assign mixed = false -%}
+                        {%- for l in note.voice_layers -%}{%- if l != "rees" -%}{%- assign mixed = true -%}{%- endif -%}{%- endfor -%}
+                        {% if mixed %}<span class="thought-list__voices" title="Mixed voices: {{ note.voice_layers | join: ', ' }}">mixed voices</span>{% endif %}
 
                         <span class="thought-list__meta">
                             {% if note.description and note.description != "" %}
