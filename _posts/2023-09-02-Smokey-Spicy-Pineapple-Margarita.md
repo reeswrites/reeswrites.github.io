@@ -1,9 +1,7 @@
 ---
-cuisine: "Mexican (Margarita)"
-time: 5
-effort: 1
-yield: 1
+cuisine: Mexican (Margarita)
 description: A fruity, smokey, and spicy Margarita that is sure to delight.
+effort: 1
 layout: post
 links:
   citations: []
@@ -14,8 +12,10 @@ slug: pineapple-marg
 tags:
 - Cocktails/Mocktails
 - '2023'
+time: 5
 title: Smokey Spicy Pineapple Margarita
 type: recipe
+yield: 1
 ---
 
 **Ingredients:**

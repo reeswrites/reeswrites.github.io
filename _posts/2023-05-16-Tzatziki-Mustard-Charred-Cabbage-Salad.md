@@ -1,10 +1,8 @@
 ---
-cuisine: "Greek (Salad)"
-time: 25
-effort: 2
-yield: 4
+cuisine: Greek (Salad)
 description: A salad with charred cabbage + romaine lettuce for balance with a tangy
   tzatziki mustard dressing.
+effort: 2
 layout: post
 links:
   citations: []
@@ -15,8 +13,10 @@ slug: charred-cabbage-salad
 tags:
 - Side Dishes
 - '2023'
+time: 25
 title: Tzatziki Mustard Charred Cabbage Salad
 type: recipe
+yield: 4
 ---
 
 Ingredients:

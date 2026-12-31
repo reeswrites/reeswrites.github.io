@@ -1,9 +1,7 @@
 ---
-cuisine: "Filipino-Mexican (Quesadilla)"
-time: 30
-effort: 2
-yield: 2
+cuisine: Filipino-Mexican (Quesadilla)
 description: Converting Spam into chorizo for a nice cheesy, salty, fatty quesadilla.
+effort: 2
 layout: post
 links:
   citations: []
@@ -14,8 +12,10 @@ slug: spam-chorizo-quesadilla
 tags:
 - Main Courses
 - '2023'
+time: 30
 title: Spam Chorizo Quesadilla
 type: recipe
+yield: 2
 ---
 
 Spam is a kitchen staple in many Asian countries (probably others places too where the American military had a prolonged presence). I like Spam, just not really the taste, so I always try to season it heavily. I think that it takes to seasonings very well, and I thought that I would try to turn this Spam into another delicious pork product, chorizo. I think that this yields something amazing that you can put in quesadilla, over eggs, rice, etc, it is so versatile.

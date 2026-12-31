@@ -7,6 +7,7 @@ links:
   internal:
   - title: Developing Taste in Art
     url: /posts/developing-taste-in-art
+publish_datetime: '2026-07-04T16:30:17-04:00'
 slug: systematizing-art-exploration
 tags:
 - Art

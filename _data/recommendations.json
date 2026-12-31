@@ -134,6 +134,33 @@
       "description": ""
     }
   ],
+  "fixture-superseded-post": [
+    {
+      "slug": "fixture-garden-post",
+      "title": "Fixture Garden Post",
+      "description": "Test fixture. Not a real post; excluded from production builds."
+    },
+    {
+      "slug": "overhauling-garden-search",
+      "title": "Overhauling Garden Search",
+      "description": "A look at how I worked over two years to improve content search and discovery interactivity in my digital garden on this site."
+    },
+    {
+      "slug": "reflecting-on-50-posts",
+      "title": "Reflecting on 50 Posts",
+      "description": "A look at how my blog and I have changed over 50 posts to my blog."
+    },
+    {
+      "slug": "imagining-a-post-romantic-world",
+      "title": "Imagining a post-romantic world",
+      "description": "What would a world that goes beyond romance look like?"
+    },
+    {
+      "slug": "2024-home-updates",
+      "title": "A Year of Home Updates - 2024",
+      "description": "A list and description of all the home updates that I did during 2024."
+    }
+  ],
   "2020-01-14-hardModeCode": [
     {
       "slug": "2020-06-02-Parsons2Play",
@@ -384,6 +411,11 @@
       "description": "In this paper, I will first explain Platonism and its relation to mathematics and reconstruct arguments against it to show how mathematical objects ultimately cannot exist. I will then explore logicism and formalism in order to critically evaluate how they create truth for mathematical propositions and the problems that they have that could or should prevent mainstream philosophical adoption. Finally, I will explain Benacerraf\u2019s structuralism and why I think it is the best Anti-Platonist explanation for the philosophical foundation of mathematics."
     },
     {
+      "slug": "how-do-we-relate-to-each-other-what-are-possible-future-ways",
+      "title": "How do we relate to each other? What are possible future ways?",
+      "description": "research_notes_00"
+    },
+    {
       "slug": "what-love-is",
       "title": "What Love Is: And What It Can Be by Carrie Ichikawa Jenkins",
       "description": "A rising star in philosophy examines the cultural, social, and scientific interpretations of love to answer one of our most enduring questions What is love?"
@@ -397,11 +429,6 @@
       "slug": "meaning-of-travel",
       "title": "The Meaning of Travel by Emily Thomas",
       "description": "How can we think more deeply about travel? This was the thought that inspired Emily Thomas to journey into the philosophy of travel, to explore the places where philosophy and travel intersect."
-    },
-    {
-      "slug": "what-is-play",
-      "title": "What is play?",
-      "description": "An exploration into what play is (and isn't)."
     }
   ],
   "2020-5-1-Syntax-Tutor": [
@@ -1344,12 +1371,17 @@
       "description": "My submission to August 2024's IndieWeb Carnival topic: Rituals."
     },
     {
-      "slug": "2023-year-of-intention",
-      "title": "2023: My Year of Intention",
-      "description": "A reflection of my 2023 Word of the Year: Intention."
+      "slug": "2027-goals",
+      "title": "My Goals for 2027",
+      "description": "A reflection on my 2026 goals and a list of my goals for 2027."
     }
   ],
   "love-languages": [
+    {
+      "slug": "how-do-we-relate-to-each-other-what-are-possible-future-ways",
+      "title": "How do we relate to each other? What are possible future ways?",
+      "description": "research_notes_00"
+    },
     {
       "slug": "what-love-is",
       "title": "What Love Is: And What It Can Be by Carrie Ichikawa Jenkins",
@@ -1369,11 +1401,6 @@
       "slug": "can-we-reimagine-romance",
       "title": "Can we reimagine romance?",
       "description": "The concept of romance doesn't always serve everyone. Can we rehabilitate this concept or are we better off abandoning it entirely?"
-    },
-    {
-      "slug": "partner-shouldnt-complete-you",
-      "title": "Your partner shouldn't complete you",
-      "description": "Soulmates and perfect halves don't exist and the idea may cause more harm than good."
     }
   ],
   "compatibility-discrete-continuous": [
@@ -3418,14 +3445,14 @@
       "description": "I believe that part of the reason why the modern romantic relationship collapses the therapist, roommate, partner, and more into one is because it is an easier social structure. It is not the easiest to maintain however."
     },
     {
+      "slug": "how-do-we-relate-to-each-other-what-are-possible-future-ways",
+      "title": "How do we relate to each other? What are possible future ways?",
+      "description": "research_notes_00"
+    },
+    {
       "slug": "teasing-play-flirtation",
       "title": "Teasing, Play, and Flirtation",
       "description": "Developing an actual definition of flirting and linking it to teasing/play."
-    },
-    {
-      "slug": "a-spec-attraction-relationships",
-      "title": "A-Spec Identity & Sexual Attraction Within Relationships",
-      "description": "How can we understand sexual attraction and its relation to A-Spec identity within the context of relationships?"
     }
   ],
   "romantic-abolitionism": [
@@ -4525,14 +4552,14 @@
       "description": "You should own your tools, and why I don't (yet)."
     },
     {
+      "slug": "how-do-we-relate-to-each-other-what-are-possible-future-ways",
+      "title": "How do we relate to each other? What are possible future ways?",
+      "description": "research_notes_00"
+    },
+    {
       "slug": "more-thoughts-on-ai-adoption",
       "title": "More Thoughts on AI Adoption",
       "description": "The various facets of when we do/do not want to adopt AI and why this happens."
-    },
-    {
-      "slug": "ai-acceptability-spectrum",
-      "title": "AI Usage Acceptability Spectrum",
-      "description": "A write-up of my own intuitions about what (potentially) makes certain usages of AI more acceptable than others."
     }
   ],
   "friends-event-preferences-part-two": [
@@ -5897,6 +5924,11 @@
       "description": "A panel discussion with trailblazing AANHPI DMV-based content creators as they reflect on how identity and culture influence their digital content creation and messaging to a global network of followers."
     },
     {
+      "slug": "how-do-we-relate-to-each-other-what-are-possible-future-ways",
+      "title": "How do we relate to each other? What are possible future ways?",
+      "description": "research_notes_00"
+    },
+    {
       "slug": "quarterlife",
       "title": "Quarterlife: The Search for Self in Early Adulthood by Satya Doyle Byock",
       "description": "Quarterlife is a defining work that offers a compassionate roadmap toward finding understanding, happiness, and wholeness in adulthood."
@@ -5905,11 +5937,6 @@
       "slug": "tteokboki",
       "title": "I Want to Die But I Want to Eat Tteokboki by Baek Seehee",
       "description": "Recording her dialogues with her psychiatrist over a twelve-week period, and expanding on each session with her own reflective micro-essays, Baek begins to disentangle the feedback loops, knee-jerk reactions, and harmful behaviors that keep her locked in a cycle of self-abuse. Part memoir, part self-help book, I Want to Die but I Want to Eat Tteokbokki is a book to keep close and to reach for in times of darkness. It will appeal to anyone who has ever felt alone or unjustified in their everyday despair."
-    },
-    {
-      "slug": "thoughts-on-polynormativity",
-      "title": "Thoughts on Polynormativity",
-      "description": "Drawing together my thoughts on polynormativity through a few different articles; some that I've written, some that I have not."
     }
   ],
   "conspiracy-contrapoints": [
@@ -5924,6 +5951,11 @@
       "description": "The various facets of when we do/do not want to adopt AI and why this happens."
     },
     {
+      "slug": "how-do-we-relate-to-each-other-what-are-possible-future-ways",
+      "title": "How do we relate to each other? What are possible future ways?",
+      "description": "research_notes_00"
+    },
+    {
       "slug": "philosophy-mentioned-in-katabasis",
       "title": "Philosophical Concepts Mentioned in R.F. Kuang's Katabasis",
       "description": "A list of philosophical concepts in R.F. Kuang's Katabasis, augmented by my recommended further readings."
@@ -5932,11 +5964,6 @@
       "slug": "incongruity-theory-humor",
       "title": "Incongruity Theory in the Philosophy of Humor",
       "description": "In this paper, I will first explain Platonism and its relation to mathematics and reconstruct arguments against it to show how mathematical objects ultimately cannot exist. I will then explore logicism and formalism in order to critically evaluate how they create truth for mathematical propositions and the problems that they have that could or should prevent mainstream philosophical adoption. Finally, I will explain Benacerraf\u2019s structuralism and why I think it is the best Anti-Platonist explanation for the philosophical foundation of mathematics."
-    },
-    {
-      "slug": "right-wing-grifters",
-      "title": "Why are there so many right-wing grifters?",
-      "description": "Conservative media seems to always involve fearmongering people and taking advantage of that. Why?"
     }
   ],
   "mechanisms-of-socialization": [
@@ -5973,6 +6000,11 @@
       "description": "Thrilling, sharp, and deeply humane, philosopher Amia Srinivasan's The Right to Sex: Feminism in the Twenty-First Century upends the way we discuss\u2014or avoid discussing\u2014the problems and politics of sex."
     },
     {
+      "slug": "how-do-we-relate-to-each-other-what-are-possible-future-ways",
+      "title": "How do we relate to each other? What are possible future ways?",
+      "description": "research_notes_00"
+    },
+    {
       "slug": "on-training-boyfriends",
       "title": "On Training Men To Be Boyfriends",
       "description": "An attempt to explain and ameloriate the experience of \"training\" your boyfriend."
@@ -5986,11 +6018,6 @@
       "slug": "ace-angela-chen",
       "title": "Ace: What Asexuality Reveals About Desire, Society, and the Meaning of Sex by Angela Chen",
       "description": "An engaging exploration of what it means to be asexual in a world that\u2019s obsessed with sexual attraction, and what the ace perspective can teach all of us about desire and identity."
-    },
-    {
-      "slug": "the-art-of-gathering",
-      "title": "The Art of Gathering by Priya Parker",
-      "description": "A transformative exploration of the power, purpose, and benefits of gatherings in our lives: at work, at school, at home and beyond."
     }
   ],
   "attached": [
@@ -6010,14 +6037,14 @@
       "description": "Quarterlife is a defining work that offers a compassionate roadmap toward finding understanding, happiness, and wholeness in adulthood."
     },
     {
+      "slug": "how-do-we-relate-to-each-other-what-are-possible-future-ways",
+      "title": "How do we relate to each other? What are possible future ways?",
+      "description": "research_notes_00"
+    },
+    {
       "slug": "vulnerability-intimacy-love",
       "title": "Vulnerability, Intimacy, and Love",
       "description": "My take on how vulnerability creates intimacy, which is the key part of love."
-    },
-    {
-      "slug": "what-love-is",
-      "title": "What Love Is: And What It Can Be by Carrie Ichikawa Jenkins",
-      "description": "A rising star in philosophy examines the cultural, social, and scientific interpretations of love to answer one of our most enduring questions What is love?"
     }
   ],
   "finding-right-personal-exercises": [
@@ -6582,9 +6609,9 @@
       "description": "Outlining a model of social media usage that maximizes social interaction and engagement from close friends."
     },
     {
-      "slug": "more-thoughts-on-ai-adoption",
-      "title": "More Thoughts on AI Adoption",
-      "description": "The various facets of when we do/do not want to adopt AI and why this happens."
+      "slug": "how-do-we-relate-to-each-other-what-are-possible-future-ways",
+      "title": "How do we relate to each other? What are possible future ways?",
+      "description": "research_notes_00"
     }
   ],
   "dont-break-links": [
@@ -6783,6 +6810,11 @@
       "description": "Exploring a model separate from partnership to ascribing importance to certain relationships in our lives."
     },
     {
+      "slug": "how-do-we-relate-to-each-other-what-are-possible-future-ways",
+      "title": "How do we relate to each other? What are possible future ways?",
+      "description": "research_notes_00"
+    },
+    {
       "slug": "double-edged-sword-sharing-interests",
       "title": "The Double Edged Sword of Sharing Interests With Someone",
       "description": "Are common interests/hobbies necessary for a relationship? Are they net positive?"
@@ -6796,11 +6828,6 @@
       "slug": "relationships-are-about-sharing-life",
       "title": "Relationships Are About Sharing Life",
       "description": "Sharing is caring!"
-    },
-    {
-      "slug": "on-training-boyfriends",
-      "title": "On Training Men To Be Boyfriends",
-      "description": "An attempt to explain and ameloriate the experience of \"training\" your boyfriend."
     }
   ],
   "intentionally-search-for-job": [
@@ -7171,14 +7198,14 @@
       "description": "A personal exploration into Relationship Anarchy as a practice of Consensual Non-Monogamy."
     },
     {
+      "slug": "how-do-we-relate-to-each-other-what-are-possible-future-ways",
+      "title": "How do we relate to each other? What are possible future ways?",
+      "description": "research_notes_00"
+    },
+    {
       "slug": "thoughts-on-polynormativity",
       "title": "Thoughts on Polynormativity",
       "description": "Drawing together my thoughts on polynormativity through a few different articles; some that I've written, some that I have not."
-    },
-    {
-      "slug": "ace-angela-chen",
-      "title": "Ace: What Asexuality Reveals About Desire, Society, and the Meaning of Sex by Angela Chen",
-      "description": "An engaging exploration of what it means to be asexual in a world that\u2019s obsessed with sexual attraction, and what the ace perspective can teach all of us about desire and identity."
     }
   ],
   "the-worksheetification-of-ra": [
@@ -7203,9 +7230,9 @@
       "description": "Drawing together my thoughts on polynormativity through a few different articles; some that I've written, some that I have not."
     },
     {
-      "slug": "non-hierarchical-friendships",
-      "title": "Developing A Non-Hierarchical View of Friendships",
-      "description": "Friendships are one of the most important things in our life, and I think that we could all benefit from re-evaluating how we think about them."
+      "slug": "how-do-we-relate-to-each-other-what-are-possible-future-ways",
+      "title": "How do we relate to each other? What are possible future ways?",
+      "description": "research_notes_00"
     }
   ],
   "compatibility-meeting-needs-enm": [
@@ -7247,6 +7274,11 @@
       "description": "Yes/No vs % compatibility with a romantic partner."
     },
     {
+      "slug": "how-do-we-relate-to-each-other-what-are-possible-future-ways",
+      "title": "How do we relate to each other? What are possible future ways?",
+      "description": "research_notes_00"
+    },
+    {
       "slug": "commitment-without-escalation",
       "title": "Commitment Without Escalation",
       "description": "Exploring a model separate from partnership to ascribing importance to certain relationships in our lives."
@@ -7255,11 +7287,6 @@
       "slug": "my-take-ra-worksheet",
       "title": "My Take on a Relationship Anarchy Worksheet",
       "description": "A look at what a RA worksheet designed by me might look like."
-    },
-    {
-      "slug": "allure-of-convenience",
-      "title": "The Allure of Convenience",
-      "description": "I believe that part of the reason why the modern romantic relationship collapses the therapist, roommate, partner, and more into one is because it is an easier social structure. It is not the easiest to maintain however."
     }
   ],
   "caught-by-the-tides": [
@@ -7431,6 +7458,11 @@
       "description": "Setting my new word of the year for 2025: Whimsy."
     },
     {
+      "slug": "how-do-we-relate-to-each-other-what-are-possible-future-ways",
+      "title": "How do we relate to each other? What are possible future ways?",
+      "description": "research_notes_00"
+    },
+    {
       "slug": "celebrating-100-articles-essays",
       "title": "Celebrating 100 Articles and Essays",
       "description": "A look at how my blog and I have changed over 50 posts to my blog."
@@ -7444,14 +7476,14 @@
       "slug": "celebrating-150-articles-essays",
       "title": "Celebrating 150 Articles and Essays",
       "description": "A look at how my blog and site have changed from 100-150 articles/essays posted on my blog."
-    },
-    {
-      "slug": "2026-goals",
-      "title": "My Goals for 2026",
-      "description": "A list of my goals for 2026 (and beyond)."
     }
   ],
   "2026-goals": [
+    {
+      "slug": "2027-goals",
+      "title": "My Goals for 2027",
+      "description": "A reflection on my 2026 goals and a list of my goals for 2027."
+    },
     {
       "slug": "2023-year-of-intention",
       "title": "2023: My Year of Intention",
@@ -7471,11 +7503,6 @@
       "slug": "2024-wrapped",
       "title": "My 2024 Wrapped",
       "description": "My third year wrapped article where I take a look back at the year in data."
-    },
-    {
-      "slug": "2023-intentional",
-      "title": "Living Slower and More Intentionally",
-      "description": "A reflection on how in 2023, I want to live more intentionally."
     }
   ],
   "the-end-of-the-tour": [
@@ -7684,14 +7711,14 @@
       "description": "Guy who just got a Sonos\u2026"
     },
     {
+      "slug": "2027-goals",
+      "title": "My Goals for 2027",
+      "description": "A reflection on my 2026 goals and a list of my goals for 2027."
+    },
+    {
       "slug": "2026-goals",
       "title": "My Goals for 2026",
       "description": "A list of my goals for 2026 (and beyond)."
-    },
-    {
-      "slug": "happyend-2024",
-      "title": "Happyend (2024): Review",
-      "description": "Friends Yuta and Kou, about to graduate, sneak into school. They pull off a terrible prank and face unforeseen consequences as graduation approaches."
     }
   ],
   "kink-or-disorder": [
@@ -7711,14 +7738,14 @@
       "description": "An engaging exploration of what it means to be asexual in a world that\u2019s obsessed with sexual attraction, and what the ace perspective can teach all of us about desire and identity."
     },
     {
+      "slug": "how-do-we-relate-to-each-other-what-are-possible-future-ways",
+      "title": "How do we relate to each other? What are possible future ways?",
+      "description": "research_notes_00"
+    },
+    {
       "slug": "attached",
       "title": "Attached by Amir Levine and Rachel S. F. Heller",
       "description": "Based on the science of attachment, the book looks at the three basic types of attachment: avoidant, anxious, and secure."
-    },
-    {
-      "slug": "my-take-ra-worksheet",
-      "title": "My Take on a Relationship Anarchy Worksheet",
-      "description": "A look at what a RA worksheet designed by me might look like."
     }
   ],
   "thoughts-on-vertical-dramas": [
@@ -7873,14 +7900,14 @@
       "description": "Movies, YouTube, Podcasts, and more!"
     },
     {
+      "slug": "how-do-we-relate-to-each-other-what-are-possible-future-ways",
+      "title": "How do we relate to each other? What are possible future ways?",
+      "description": "research_notes_00"
+    },
+    {
       "slug": "relationships-are-about-sharing-life",
       "title": "Relationships Are About Sharing Life",
       "description": "Sharing is caring!"
-    },
-    {
-      "slug": "happyend-2024",
-      "title": "Happyend (2024): Review",
-      "description": "Friends Yuta and Kou, about to graduate, sneak into school. They pull off a terrible prank and face unforeseen consequences as graduation approaches."
     }
   ],
   "hard-to-love": [
@@ -8187,6 +8214,11 @@
       "description": "Can we create a definition of situationship that captures ordinary linguistic usage?"
     },
     {
+      "slug": "how-do-we-relate-to-each-other-what-are-possible-future-ways",
+      "title": "How do we relate to each other? What are possible future ways?",
+      "description": "research_notes_00"
+    },
+    {
       "slug": "commitment-without-escalation",
       "title": "Commitment Without Escalation",
       "description": "Exploring a model separate from partnership to ascribing importance to certain relationships in our lives."
@@ -8200,11 +8232,6 @@
       "slug": "relationships-are-about-sharing-life",
       "title": "Relationships Are About Sharing Life",
       "description": "Sharing is caring!"
-    },
-    {
-      "slug": "partnership-vs-companionship",
-      "title": "Relationships, Partnership, And Companionship",
-      "description": "What is the difference between partnership and companionship, if anything? Does it matter?"
     }
   ],
   "expanding-market-for-phil": [
@@ -8408,6 +8435,11 @@
       "description": "Philosophy doesn't have to be hard or boring!"
     },
     {
+      "slug": "how-do-we-relate-to-each-other-what-are-possible-future-ways",
+      "title": "How do we relate to each other? What are possible future ways?",
+      "description": "research_notes_00"
+    },
+    {
       "slug": "meaning-of-travel",
       "title": "The Meaning of Travel by Emily Thomas",
       "description": "How can we think more deeply about travel? This was the thought that inspired Emily Thomas to journey into the philosophy of travel, to explore the places where philosophy and travel intersect."
@@ -8416,11 +8448,6 @@
       "slug": "expanding-market-for-phil",
       "title": "Expanding The Market for Philosophy",
       "description": "Applying Celine Nguyen\u2019s mission to expand the market for literature to philosophy by instilling philosophical thinking and encouraging reading philosophy in the general public."
-    },
-    {
-      "slug": "quarterlife",
-      "title": "Quarterlife: The Search for Self in Early Adulthood by Satya Doyle Byock",
-      "description": "Quarterlife is a defining work that offers a compassionate roadmap toward finding understanding, happiness, and wholeness in adulthood."
     }
   ],
   "evolving-as-a-beer-drinker": [
@@ -8722,14 +8749,14 @@
   ],
   "small-things-that-have-made-it-a-joy-to-work": [
     {
-      "slug": "the-librarian-i-want-to-be",
-      "title": "The Librarian I Want To Be",
-      "description": "Thinking about libraries + makerspaces and teaching/helping people create things."
-    },
-    {
       "slug": "apartment-remodeling",
       "title": "Apartment Remodeling",
       "description": "A retrospective on my recent apartment overhaul."
+    },
+    {
+      "slug": "the-librarian-i-want-to-be",
+      "title": "The Librarian I Want To Be",
+      "description": "Thinking about libraries + makerspaces and teaching/helping people create things."
     },
     {
       "slug": "paper-computing",
@@ -8754,6 +8781,11 @@
       "description": "A simple argument on how to love your life."
     },
     {
+      "slug": "how-do-we-relate-to-each-other-what-are-possible-future-ways",
+      "title": "How do we relate to each other? What are possible future ways?",
+      "description": "research_notes_00"
+    },
+    {
       "slug": "meaning-of-travel",
       "title": "The Meaning of Travel by Emily Thomas",
       "description": "How can we think more deeply about travel? This was the thought that inspired Emily Thomas to journey into the philosophy of travel, to explore the places where philosophy and travel intersect."
@@ -8767,11 +8799,87 @@
       "slug": "quarterlife",
       "title": "Quarterlife: The Search for Self in Early Adulthood by Satya Doyle Byock",
       "description": "Quarterlife is a defining work that offers a compassionate roadmap toward finding understanding, happiness, and wholeness in adulthood."
+    }
+  ],
+  "how-do-we-relate-to-each-other-what-are-possible-future-ways": [
+    {
+      "slug": "my-take-ra-worksheet",
+      "title": "My Take on a Relationship Anarchy Worksheet",
+      "description": "A look at what a RA worksheet designed by me might look like."
     },
     {
-      "slug": "expanding-market-for-phil",
-      "title": "Expanding The Market for Philosophy",
-      "description": "Applying Celine Nguyen\u2019s mission to expand the market for literature to philosophy by instilling philosophical thinking and encouraging reading philosophy in the general public."
+      "slug": "what-i-wrote-2025",
+      "title": "What I Thought (And Wrote) About This Year - 2025",
+      "description": "A reflection of what I wrote about and what that said about what was on my mind this year."
+    },
+    {
+      "slug": "thoughts-on-polynormativity",
+      "title": "Thoughts on Polynormativity",
+      "description": "Drawing together my thoughts on polynormativity through a few different articles; some that I've written, some that I have not."
+    },
+    {
+      "slug": "ace-angela-chen",
+      "title": "Ace: What Asexuality Reveals About Desire, Society, and the Meaning of Sex by Angela Chen",
+      "description": "An engaging exploration of what it means to be asexual in a world that\u2019s obsessed with sexual attraction, and what the ace perspective can teach all of us about desire and identity."
+    },
+    {
+      "slug": "one-love",
+      "title": "One Love",
+      "description": "My argument for there not being any different types of love."
+    }
+  ],
+  "fixture-garden-post": [
+    {
+      "slug": "fixture-superseded-post",
+      "title": "Fixture Superseded Post",
+      "description": "Test fixture. Not a real post; excluded from production builds."
+    },
+    {
+      "slug": "overhauling-garden-search",
+      "title": "Overhauling Garden Search",
+      "description": "A look at how I worked over two years to improve content search and discovery interactivity in my digital garden on this site."
+    },
+    {
+      "slug": "search-with-simplejekyllsearch",
+      "title": "Search with SimpleJekyllSearch",
+      "description": "My modifications to Jake Lee's configuration of SimpleJekyllSearch to fit my Digital Garden."
+    },
+    {
+      "slug": "celebrating-150-articles-essays",
+      "title": "Celebrating 150 Articles and Essays",
+      "description": "A look at how my blog and site have changed from 100-150 articles/essays posted on my blog."
+    },
+    {
+      "slug": "llms-humor-play",
+      "title": "LLMs, Humor & Play",
+      "description": "Why LLMs aren\u2019t funny and the possible future of play"
+    }
+  ],
+  "2027-goals": [
+    {
+      "slug": "2026-goals",
+      "title": "My Goals for 2026",
+      "description": "A list of my goals for 2026 (and beyond)."
+    },
+    {
+      "slug": "2023-year-of-intention",
+      "title": "2023: My Year of Intention",
+      "description": "A reflection of my 2023 Word of the Year: Intention."
+    },
+    {
+      "slug": "2023-intentional",
+      "title": "Living Slower and More Intentionally",
+      "description": "A reflection on how in 2023, I want to live more intentionally."
+    },
+    {
+      "slug": "finding-my-groove-2024",
+      "title": "Finding My Groove in 2024",
+      "description": "Setting my new word of year for 2024: Groove."
+    },
+    {
+      "slug": "being-whimsical-in-2025",
+      "title": "Being Whimsical in 2025",
+      "description": "Setting my new word of the year for 2025: Whimsy."
     }
   ]
 }

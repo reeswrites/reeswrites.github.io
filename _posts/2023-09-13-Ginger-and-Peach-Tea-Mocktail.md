@@ -1,9 +1,7 @@
 ---
-cuisine: "American (Mocktail)"
-time: 5
-effort: 1
-yield: 1
+cuisine: American (Mocktail)
 description: A fruity, carbonated mocktail with nice ginger flavor.
+effort: 1
 layout: post
 links:
   citations: []
@@ -14,8 +12,10 @@ slug: ginger-peach-tea-mocktail
 tags:
 - Cocktails/Mocktails
 - '2023'
+time: 5
 title: Ginger and Peach Tea Mocktail
 type: recipe
+yield: 1
 ---
 
 This fizzy, fruity, and sweet mocktail goes great with a picnic or any kind of summer vibe.

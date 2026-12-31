@@ -1,9 +1,7 @@
 ---
-cuisine: "American (Coffee Cocktail)"
-time: 5
-effort: 1
-yield: 1
+cuisine: American (Coffee Cocktail)
 description: My take on a Coke with coffee in a cocktail with cream liqueur.
+effort: 1
 layout: post
 links:
   citations: []
@@ -16,8 +14,10 @@ slug: coke-with-coffee
 tags:
 - Cocktails/Mocktails
 - '2023'
+time: 5
 title: Coke Latte
 type: recipe
+yield: 1
 ---
 
 I was drawing inspiration from the idea of mixing Coke with coffee, which is not a new idea. Take the [Fat Americano](https://www.homegrounds.co/fat-americano/) for example, which is a coffee beverage made by putting espresso over Coke.

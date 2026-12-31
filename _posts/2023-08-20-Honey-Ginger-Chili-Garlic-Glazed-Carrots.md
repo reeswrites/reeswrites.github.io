@@ -1,9 +1,7 @@
 ---
-cuisine: "Asian (Glazed Carrots)"
-time: 20
-effort: 1
-yield: 3
+cuisine: Asian (Glazed Carrots)
 description: A carrot full of lively flavors!
+effort: 1
 layout: post
 links:
   citations: []
@@ -14,8 +12,10 @@ slug: spicy-sweet-carrots
 tags:
 - Side Dishes
 - '2023'
+time: 20
 title: Honey Ginger Chili Garlic Glazed Carrots
 type: recipe
+yield: 3
 ---
 
 ## Ingredients

@@ -1,9 +1,7 @@
 ---
-cuisine: "Korean (Namul)"
-time: 10
-effort: 1
-yield: 2
+cuisine: Korean (Namul)
 description: A quick and easy take on Korean namul with leftover salad greens.
+effort: 1
 layout: post
 links:
   citations: []
@@ -18,8 +16,10 @@ slug: namul
 tags:
 - Side Dishes
 - '2023'
+time: 10
 title: Salad Greens Namul
 type: recipe
+yield: 2
 ---
 
 ![Namul](https://res.cloudinary.com/dvqeiswvr/image/upload/v1672587425/namul.jpg)

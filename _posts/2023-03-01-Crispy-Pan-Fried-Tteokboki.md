@@ -1,10 +1,8 @@
 ---
-cuisine: "Korean (Tteokbokki)"
-time: 20
-effort: 1
-yield: 2
+cuisine: Korean (Tteokbokki)
 description: A spicy, sweet, and savory version of tteokboki that is pan fried and
   crispy on the outside and chewy on the inside.
+effort: 1
 layout: post
 links:
   citations: []
@@ -21,8 +19,10 @@ slug: fried-tteokboki
 tags:
 - Side Dishes
 - '2023'
+time: 20
 title: Crispy Pan-Fried Tteokboki
 type: recipe
+yield: 2
 ---
 
 ![Tteokboki Without Cheese](https://res.cloudinary.com/dvqeiswvr/image/upload/v1677710391/tteok-pre-cheese.jpg)

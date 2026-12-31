@@ -1,9 +1,7 @@
 ---
-cuisine: "Italian (Gnocchi)"
-time: 35
-effort: 1
-yield: 2
+cuisine: Italian (Gnocchi)
 description: Creamy with a touch of acid on crispy, crunchy gnocchi!
+effort: 1
 layout: post
 links:
   citations: []
@@ -19,8 +17,10 @@ tags:
 - Main Courses
 - '2025'
 - Veganism
+time: 35
 title: Plant-Based Spinach Feta Crispy Gnocchi
 type: recipe
+yield: 2
 ---
 
 Ingredients:
