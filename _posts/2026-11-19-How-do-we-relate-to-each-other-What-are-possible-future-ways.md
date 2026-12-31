@@ -77,7 +77,7 @@ But at the same time, maybe after too much [Nagel](https://en.wikipedia.org/wiki
 
 I think that we should strive to be ourselves and not try to make ourselves legible to other people. Being unseen is a potentially evolutionarily averse stimuli because early human survival happened in groups, and being ignored meant losing those vital resources. In this way, there could be something primal almost that leads us to be activated by being actively ignored or willfully misunderstood, or wanting to be understood by a specific person/persons. We can’t fully get rid of this need without changing our neurobiology, but we can attach less importance to the goal and remove some of the wanting.
 
-Understanding someone or having someone understand you is a an [intimate process that requires vulnerability, disclosure]({% post_url 2026-01-05-Vulnerability-Intimacy-and-Love %}), interpretation, and more. If you are able to be curious about yourself and others without judgement, you will be so much closer to understanding than with any other way. You are an active participant in both understanding and creating yourself and sharing that with another person. To help someone understand you is to help create your image within someone else.
+Understanding someone or having someone understand you is an [intimate process that requires vulnerability, disclosure]({% post_url 2026-01-05-Vulnerability-Intimacy-and-Love %}), interpretation, and more. If you are able to be curious about yourself and others without judgement, you will be so much closer to understanding than with any other way. You are an active participant in both understanding and creating yourself and sharing that with another person. To help someone understand you is to help create your image within someone else.
 
 ### Is unconditional love truly possible? What does it look like?
 
@@ -89,7 +89,7 @@ In [Abolish the Family](https://www.goodreads.com/book/show/59893962-abolish-the
 
 If we eliminated those kinds of dependency relations, would there be any need or want for unconditional love? Why not try to cultivate something like [Unconditional Positive Regard](https://en.wikipedia.org/wiki/Unconditional_positive_regard) instead? While a good idea in theory, love is distinctive compared to other things, as it comes with a sense of being cherished because you are you ([love as bestowal of value](https://plato.stanford.edu/entries/love/#LoveBestValu)).
 
-So while I don’t believe in unconditional love in its mythologized form, I do believe in commitment to specific people. I still have to think about my ideals of what love is/could be, because I used to think of love as care before reading Abolish the Family and realizing that its in large part because love and care have been equated over time in the capitalist society.
+So while I don’t believe in unconditional love in its mythologized form, I do believe in commitment to specific people. I still have to think about my ideals of what love is/could be, because I used to think of love as care before reading Abolish the Family and realizing that it’s in large part because love and care have been equated over time in the capitalist society.
 
 ### Are relationships coordination technology, not just hedonic technology?
 
